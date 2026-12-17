@@ -1,0 +1,1695 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maki POS — El control de tu negocio al alcance de tu mano</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="27a6433679ba5f56===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-deep': '#003B2A',
+        'forest-card': '#1C4F3D',
+        'sage-muted': '#9DD2BA',
+        'lime-electric': '#BBF43B',
+        'emerald-brand': '#13D066',
+        'coral-accent': '#FF925A',
+        'surface-white': '#FFFFFF',
+        'surface-neutral': '#F6F8F7',
+        'surface-mint': '#E8FAD8',
+        'vertical-pos': '#13D066',
+        'vertical-vendor': '#68EAC8',
+        'vertical-delivery': '#FFE54A',
+        'vertical-seller': '#FF88C1',
+        'vertical-go': '#FF7373',
+        'vertical-ecommerce': '#71A4FF',
+        'light-primary': '#003B2A',
+        'light-on-primary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#003B2A',
+        'light-surface-variant': '#F6F8F7',
+        'light-on-surface-variant': '#2D5446',
+        'light-outline': '#B8D2C6',
+        'dark-primary': '#BBF43B',
+        'dark-on-primary': '#003B2A',
+        'dark-surface': '#003B2A',
+        'dark-on-surface': '#FFFFFF',
+        'dark-surface-variant': '#1C4F3D',
+        'dark-on-surface-variant': '#9DD2BA',
+        'dark-outline': '#2E6954',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '64px',
+        'section-lg': '88px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Mulish"', 'sans-serif'],
+        'label': ['"Mulish"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['52px', { lineHeight: '56px', letterSpacing: '-1.3px', fontWeight: '900' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '900' }],
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.1px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '500ms',
+        'tab-slide': '280ms',
+        'float-subtle': '4000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-slide': '0ms',
+        'float-subtle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'tab-slide': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'float-subtle': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Apple-grade scroll reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle float for Signature Frame pills & wireframes */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-soft {
+      animation: floatSoft 4.5s ease-in-out infinite;
+    }
+    .animate-float-soft-delayed {
+      animation: floatSoft 5.2s ease-in-out 1.1s infinite;
+    }
+
+    /* Dual-row marquee */
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .marquee-track-left {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 32s linear infinite;
+    }
+    .marquee-track-right {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 36s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track-left,
+    .marquee-wrapper:hover .marquee-track-right {
+      animation-play-state: paused;
+    }
+
+    /* Hero slide fade */
+    .hero-slide {
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Signature Frame A (P6 Stepped Mask) */
+    .p6-stepped-mask {
+      clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 42%, 30% 42%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item { opacity: 1; transform: none; transition: none; }
+      .animate-float-soft, .animate-float-soft-delayed, .marquee-track-left, .marquee-track-right { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+
+  <!-- STICKY GLASSMORPHIC HEADER (ONLY 6 LINKS + 2 BUTTONS) -->
+  <header id="main-navbar" class="fixed top-0 inset-x-0 z-50 h-[72px] bg-forest-deep/90 backdrop-blur-md border-b border-dark-outline transition-colors duration-state-change">
+    <div class="max-w-[1240px] mx-auto h-full px-gutter-md md:px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <!-- Official Maki Logo -->
+      <a href="#inicio" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-electric rounded-sm" aria-label="Maki POS Inicio">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-lime-electric">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18V12.5C4 11.4 4.9 10.5 6 10.5C7.1 10.5 8 9.6 8 8.5V6H10.5V10.5C10.5 11.6 9.6 12.5 8.5 12.5C7.4 12.5 6.5 13.4 6.5 14.5V18H4Z" fill="#003B2A"></path>
+            <rect x="10.75" y="10.5" width="2.5" height="7.5" rx="1.25" fill="#003B2A"></rect>
+            <path d="M20 18V12.5C20 11.4 19.1 10.5 18 10.5C16.9 10.5 16 9.6 16 8.5V6H13.5V10.5C13.5 11.6 14.4 12.5 15.5 12.5C16.6 12.5 17.5 13.4 17.5 14.5V18H20Z" fill="#003B2A"></path>
+          </svg>
+        </span>
+        <span data-design-text-token="title-lg" class="font-display text-title-lg text-surface-white tracking-tight">maki</span>
+      </a>
+
+      <!-- Center Navigation Links (6 exact items) -->
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="#inicio" class="nav-link font-label text-label-lg text-lime-electric transition-colors duration-state-change hover:text-lime-electric">Inicio</a>
+        <a href="#servicios" class="nav-link font-label text-label-lg text-sage-muted transition-colors duration-state-change hover:text-surface-white">Servicios</a>
+        <a href="#nosotros" class="nav-link font-label text-label-lg text-sage-muted transition-colors duration-state-change hover:text-surface-white">Nosotros</a>
+        <a href="#planes" class="nav-link font-label text-label-lg text-sage-muted transition-colors duration-state-change hover:text-surface-white">Planes</a>
+        <a href="#integraciones" class="nav-link font-label text-label-lg text-sage-muted transition-colors duration-state-change hover:text-surface-white">Integraciones</a>
+        <a href="#contacto" class="nav-link font-label text-label-lg text-sage-muted transition-colors duration-state-change hover:text-surface-white">Contacto</a>
+      </nav>
+
+      <!-- Right Actions (2 exact buttons) -->
+      <div class="hidden md:flex items-center gap-gutter-sm shrink-0">
+        <button id="open-login-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-dark-outline text-surface-white font-label text-label-lg transition-colors duration-state-change hover:bg-forest-card">
+          <span data-design-text-token="label-lg">Ingresar</span>
+        </button>
+        <a href="#contacto" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg transition-transform duration-state-change hover:scale-[1.02] active:scale-[0.98]">
+          <span data-design-text-token="label-lg">Agendar Demo</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-toggle" type="button" aria-label="Abrir menú" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-forest-card text-surface-white">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" hidden class="lg:hidden bg-forest-deep border-b border-dark-outline px-gutter-md py-gutter-lg">
+      <div class="flex flex-col gap-gutter-md">
+        <a href="#inicio" class="mobile-nav-link font-label text-label-lg text-surface-white py-1">Inicio</a>
+        <a href="#servicios" class="mobile-nav-link font-label text-label-lg text-sage-muted py-1">Servicios</a>
+        <a href="#nosotros" class="mobile-nav-link font-label text-label-lg text-sage-muted py-1">Nosotros</a>
+        <a href="#planes" class="mobile-nav-link font-label text-label-lg text-sage-muted py-1">Planes</a>
+        <a href="#integraciones" class="mobile-nav-link font-label text-label-lg text-sage-muted py-1">Integraciones</a>
+        <a href="#contacto" class="mobile-nav-link font-label text-label-lg text-sage-muted py-1">Contacto</a>
+        <div class="flex items-center gap-gutter-sm pt-2 border-t border-dark-outline">
+          <button id="mobile-login-btn" type="button" class="flex-1 py-2.5 rounded-full border border-dark-outline text-surface-white font-label text-label-lg">Ingresar</button>
+          <a href="#contacto" class="mobile-nav-link flex-1 text-center py-2.5 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg">Agendar Demo</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO — BANNER PRINCIPAL (4 INTERACTIVE SLIDES, ABOVE THE FOLD) -->
+    <section id="inicio" class="bg-forest-deep text-surface-white pt-[88px] pb-gutter-lg min-h-[660px] lg:h-[100svh] lg:max-h-[840px] flex flex-col justify-between relative overflow-hidden">
+      <div class="max-w-[1240px] w-full mx-auto px-gutter-md md:px-gutter-lg my-auto">
+        <!-- Slide Container -->
+        <div id="hero-slides-container" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Copy Column (6 cols) -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
+            <span id="hero-eyebrow" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-card border border-dark-outline text-lime-electric font-label text-label-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-brand"></span>
+              <span data-design-text-token="label-sm">FACTURACIÓN ELECTRÓNICA SRI</span>
+            </span>
+
+            <h1 id="hero-title" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-surface-white text-balance">
+              Control total de tu negocio en segundos
+            </h1>
+
+            <p id="hero-subtitle" data-design-text-token="body-lg" class="font-body text-body-lg text-sage-muted max-w-prose text-pretty">
+              Cobra más rápido, emite facturas electrónicas autorizadas por el SRI y controla inventarios en tiempo real desde la nube.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-1">
+              <a href="#contacto" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg transition-transform duration-state-change hover:scale-[1.02] active:scale-[0.98]">
+                <span data-design-text-token="label-lg">Agendar Demo Gratis</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="#planes" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-forest-card border border-dark-outline text-surface-white font-label text-label-lg transition-colors duration-state-change hover:bg-forest-card/80">
+                <span data-design-text-token="label-lg">Ver planes</span>
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-lg pt-2 text-sage-muted">
+              <div class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-lime-electric text-[18px]" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Respaldo FENIX Corp desde 1997</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-lime-electric text-[18px]" aria-hidden="true">cloud_done</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Ecuador y Perú · 99.9% Uptime</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual Stage (6 cols) -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-xl overflow-hidden bg-forest-card border border-dark-outline aspect-[4/3] max-h-[430px] w-full shadow-2xl">
+              <img id="hero-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBqwW44YIPta86txzw75gIsv-enxgOnIvfnijoUBeX1O1BeHK7fyFaDqYgfod8qNv0Kdjj-o9O6XMrY7p53mqNmAbvumZLFNhPm2uve0yqequofdHx1DZjh54KRgWX_mP_co_OxhCie13J37RcG8hWYe-WDRTCUGW80B_BdSwm7TI-DhXROMgEY6ltoEz8suxFO5xyhGqRaRfGWhxHM61sxYl5FkfYsCZEZ5f1nDA2m7uFs9eoQ8oZLMZdg" alt="Comerciante latinoamericano operando punto de venta Maki POS" class="w-full h-full object-cover transition-opacity duration-surface-enter" data-stitch-original-src="941dfdb3a9ad2375===../../images/hero_merchant_pos.jpg">
+              <!-- Floating Metric Chip 1 -->
+              <div class="absolute top-4 left-4 bg-forest-deep/90 backdrop-blur-md border border-dark-outline rounded-md px-4 py-2.5 flex items-center gap-3 shadow-lg">
+                <span class="w-9 h-9 rounded-full bg-lime-electric text-forest-deep inline-flex items-center justify-center">
+                  <span id="hero-chip1-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+                </span>
+                <div>
+                  <p id="hero-chip1-label" data-design-text-token="label-sm" class="font-label text-label-sm text-sage-muted">SRI AUTORIZADO</p>
+                  <p id="hero-chip1-val" data-design-text-token="title-md" class="font-title text-title-md text-surface-white tabular-nums">0.8 seg / factura</p>
+                </div>
+              </div>
+
+              <!-- Floating Metric Chip 2 -->
+              <div class="hidden sm:flex absolute bottom-4 right-4 bg-surface-white text-forest-deep rounded-md px-4 py-2.5 items-center gap-3 shadow-xl">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-brand"></span>
+                <div>
+                  <p id="hero-chip2-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">VENTAS DEL DÍA</p>
+                  <p id="hero-chip2-val" data-design-text-token="title-md" class="font-title text-title-md text-forest-deep tabular-nums">+34% conversión</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Compact 4-Banner Switcher Bar -->
+      <div class="max-w-[1240px] w-full mx-auto px-gutter-md md:px-gutter-lg pt-gutter-md">
+        <div role="tablist" aria-label="Banners principales" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm bg-forest-card/80 p-1.5 rounded-lg border border-dark-outline">
+          <button type="button" role="tab" aria-selected="true" data-hero-slide="0" class="hero-tab text-left px-3.5 py-2 rounded-md bg-forest-deep text-surface-white transition-colors duration-tab-slide">
+            <span class="block font-label text-label-sm text-lime-electric">01 · POS &amp; SRI</span>
+            <span class="block font-label text-label-sm truncate">Facturación en segundos</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-hero-slide="1" class="hero-tab text-left px-3.5 py-2 rounded-md text-sage-muted hover:text-surface-white transition-colors duration-tab-slide">
+            <span class="block font-label text-label-sm text-vertical-vendor">02 · Restaurantes</span>
+            <span class="block font-label text-label-sm truncate">Comandas y mesas sin fricción</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-hero-slide="2" class="hero-tab text-left px-3.5 py-2 rounded-md text-sage-muted hover:text-surface-white transition-colors duration-tab-slide">
+            <span class="block font-label text-label-sm text-lime-electric">03 · Omnicanal</span>
+            <span class="block font-label text-label-sm truncate">POS, App y E-commerce</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-hero-slide="3" class="hero-tab text-left px-3.5 py-2 rounded-md text-sage-muted hover:text-surface-white transition-colors duration-tab-slide">
+            <span class="block font-label text-label-sm text-vertical-delivery">04 · FENIX Corp</span>
+            <span class="block font-label text-label-sm truncate">+28 años de respaldo</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CLIENTES — SOCIAL PROOF MARQUEE -->
+    <section aria-label="Clientes y sectores" class="bg-surface-white py-gutter-xl border-b border-light-outline overflow-hidden">
+      <div class="max-w-[1240px] mx-auto px-gutter-md md:px-gutter-lg mb-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+        <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">
+          Empresas e industrias que crecen con Maki en Ecuador y Perú
+        </p>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-forest-deep bg-surface-mint px-3 py-1 rounded-full self-start sm:self-auto">
+          +4,500 NEGOCIOS ACTIVOS
+        </span>
+      </div>
+
+      <!-- Dual-Row Marquee -->
+      <div class="marquee-wrapper flex flex-col gap-gutter-sm">
+        <!-- Row 1: Client Logo Cards -->
+        <div class="marquee-track-left gap-gutter-md">
+          <div class="flex items-center gap-gutter-md pr-gutter-md">
+            <div class="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-forest-deep"></span>
+              <span class="font-title text-title-md text-forest-deep">FENIX Corp</span>
+            </div>
+            <div class="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-brand"></span>
+              <span class="font-title text-title-md text-forest-deep">Café Andino</span>
+            </div>
+            <div class="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-vertical-ecommerce"></span>
+              <span class="font-title text-title-md text-forest-deep">FarmaVida</span>
+            </div>
+            <div class="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-coral-accent"></span>
+              <span class="font-title text-title-md text-forest-deep">Mercado Express</span>
+            </div>
+            <div class="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-vertical-vendor"></span>
+              <span class="font-title text-title-md text-forest-deep">DistriNorte</span>
+            </div>
+            <div class="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-vertical-seller"></span>
+              <span class="font-title text-title-md text-forest-deep">Feedback</span>
+            </div>
+          </div>
+          <!-- Duplicate for seamless loop -->
+          <div class="flex items-center gap-gutter-md pr-gutter-md" aria-hidden="true">
+            <div class="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-forest-deep"></span>
+              <span class="font-title text-title-md text-forest-deep">FENIX Corp</span>
+            </div>
+            <div class="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-brand"></span>
+              <span class="font-title text-title-md text-forest-deep">Café Andino</span>
+            </div>
+            <div class="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-vertical-ecommerce"></span>
+              <span class="font-title text-title-md text-forest-deep">FarmaVida</span>
+            </div>
+            <div class="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-coral-accent"></span>
+              <span class="font-title text-title-md text-forest-deep">Mercado Express</span>
+            </div>
+            <div class="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-vertical-vendor"></span>
+              <span class="font-title text-title-md text-forest-deep">DistriNorte</span>
+            </div>
+            <div class="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-vertical-seller"></span>
+              <span class="font-title text-title-md text-forest-deep">Feedback</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Industry Vertical Pills -->
+        <div class="marquee-track-right gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm pr-gutter-sm">
+            <span class="px-4 py-1.5 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm">Restaurantes</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-neutral border border-light-outline text-forest-deep font-label text-label-sm">Retail y Moda</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm">Farmacias</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-neutral border border-light-outline text-forest-deep font-label text-label-sm">Minimarkets</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm">Ferreterías</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-neutral border border-light-outline text-forest-deep font-label text-label-sm">Distribuidoras</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm">Cafeterías</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-neutral border border-light-outline text-forest-deep font-label text-label-sm">Servicios Profesionales</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm pr-gutter-sm" aria-hidden="true">
+            <span class="px-4 py-1.5 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm">Restaurantes</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-neutral border border-light-outline text-forest-deep font-label text-label-sm">Retail y Moda</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm">Farmacias</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-neutral border border-light-outline text-forest-deep font-label text-label-sm">Minimarkets</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm">Ferreterías</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-neutral border border-light-outline text-forest-deep font-label text-label-sm">Distribuidoras</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm">Cafeterías</span>
+            <span class="px-4 py-1.5 rounded-full bg-surface-neutral border border-light-outline text-forest-deep font-label text-label-sm">Servicios Profesionales</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICIOS PRINCIPALES (#servicios) — 5-TAB INTERACTIVE BENTO GRID -->
+    <section id="servicios" class="bg-surface-neutral py-section-md lg:py-section-lg">
+      <div class="max-w-[1240px] mx-auto px-gutter-md md:px-gutter-lg">
+        <div class="reveal-item flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div class="max-w-2xl">
+            <span data-design-text-token="label-sm" class="inline-block font-label text-label-sm text-forest-deep bg-surface-mint px-3.5 py-1 rounded-full mb-gutter-sm">
+              ECOSISTEMA MODULAR
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep text-balance">
+              Un sistema diseñado para cada etapa de tu operación
+            </h2>
+          </div>
+
+          <!-- 5 Interactive Service Tabs -->
+          <div role="tablist" aria-label="Servicios de Maki POS" class="inline-flex flex-wrap items-center gap-1.5 bg-surface-white p-1.5 rounded-full border border-light-outline shadow-sm">
+            <button type="button" role="tab" aria-selected="true" data-service-tab="pos" class="service-tab px-4 py-2 rounded-full bg-forest-deep text-surface-white font-label text-label-lg transition-colors duration-tab-slide">POS</button>
+            <button type="button" role="tab" aria-selected="false" data-service-tab="vendor" class="service-tab px-4 py-2 rounded-full text-light-on-surface-variant hover:text-forest-deep font-label text-label-lg transition-colors duration-tab-slide">Vendor</button>
+            <button type="button" role="tab" aria-selected="false" data-service-tab="contable" class="service-tab px-4 py-2 rounded-full text-light-on-surface-variant hover:text-forest-deep font-label text-label-lg transition-colors duration-tab-slide">Contable</button>
+            <button type="button" role="tab" aria-selected="false" data-service-tab="app" class="service-tab px-4 py-2 rounded-full text-light-on-surface-variant hover:text-forest-deep font-label text-label-lg transition-colors duration-tab-slide">App</button>
+            <button type="button" role="tab" aria-selected="false" data-service-tab="reseller" class="service-tab px-4 py-2 rounded-full text-light-on-surface-variant hover:text-forest-deep font-label text-label-lg transition-colors duration-tab-slide">Reseller</button>
+          </div>
+        </div>
+
+        <!-- Asymmetric Bento Grid -->
+        <div class="reveal-item grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Left Main Feature Card (7 cols) -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <!-- Hero Bento Card -->
+            <article class="sm:col-span-2 bg-surface-white border border-light-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div>
+                  <span id="srv-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm mb-3">
+                    <span id="srv-dot" class="w-2 h-2 rounded-full bg-vertical-pos"></span>
+                    <span id="srv-badge-text">MAKI POS</span>
+                  </span>
+                  <h3 id="srv-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-forest-deep text-balance">
+                    Punto de venta ágil con facturación SRI instantánea
+                  </h3>
+                </div>
+                <span class="w-12 h-12 rounded-md bg-forest-deep text-lime-electric inline-flex items-center justify-center shrink-0">
+                  <span id="srv-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">point_of_sale</span>
+                </span>
+              </div>
+              <p id="srv-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Opera en caja desde computadora, tablet o celular. Emite facturas, notas de crédito y retenciones sin demoras, incluso si tu conexión es intermitente.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm pt-2 border-t border-light-outline">
+                <div class="p-3 rounded-md bg-surface-neutral">
+                  <p id="srv-f1-title" class="font-label text-label-lg text-forest-deep">Caja ultrarrápida</p>
+                  <p id="srv-f1-desc" class="font-body text-label-sm text-light-on-surface-variant">Cobros mixtos y QR</p>
+                </div>
+                <div class="p-3 rounded-md bg-surface-neutral">
+                  <p id="srv-f2-title" class="font-label text-label-lg text-forest-deep">Stock en vivo</p>
+                  <p id="srv-f2-desc" class="font-body text-label-sm text-light-on-surface-variant">Alertas de reposición</p>
+                </div>
+                <div class="p-3 rounded-md bg-surface-neutral">
+                  <p id="srv-f3-title" class="font-label text-label-lg text-forest-deep">Multisucursal</p>
+                  <p id="srv-f3-desc" class="font-body text-label-sm text-light-on-surface-variant">Cierres centralizados</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Secondary Bento Card 1 -->
+            <article class="bg-surface-white border border-light-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-transform duration-state-change hover:-translate-y-1">
+              <span class="material-symbols-outlined text-forest-deep text-[28px]" aria-hidden="true">analytics</span>
+              <div>
+                <h4 id="srv-sub1-title" class="font-title text-title-md text-forest-deep mb-1">Reportes gerenciales</h4>
+                <p id="srv-sub1-desc" class="font-body text-body-md text-light-on-surface-variant">Visualiza utilidad bruta, productos estrella y rendimiento por cajero en segundos.</p>
+              </div>
+            </article>
+
+            <!-- Secondary Bento Card 2 -->
+            <article class="bg-surface-white border border-light-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-transform duration-state-change hover:-translate-y-1">
+              <span class="material-symbols-outlined text-forest-deep text-[28px]" aria-hidden="true">devices</span>
+              <div>
+                <h4 id="srv-sub2-title" class="font-title text-title-md text-forest-deep mb-1">Compatible con tu hardware</h4>
+                <p id="srv-sub2-desc" class="font-body text-body-md text-light-on-surface-variant">Conecta impresoras térmicas de 58mm/80mm, gavetas de dinero y lectores de barras.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right: Signature Frame C (P5.webp Floating Logo Tab Card) (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col">
+            <div class="relative bg-forest-deep rounded-xl border-2 border-lime-electric/70 p-gutter-lg pt-12 flex flex-col justify-between h-full shadow-xl mt-4 lg:mt-0">
+              <!-- Overlapping White Rounded Maki Logo Badge straddling top-right border -->
+              <div class="absolute -top-6 right-6 bg-surface-white border-2 border-forest-deep rounded-md px-4 py-2.5 flex items-center gap-2 shadow-lg">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-forest-deep">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 18V12.5C4 11.4 4.9 10.5 6 10.5C7.1 10.5 8 9.6 8 8.5V6H10.5V10.5C10.5 11.6 9.6 12.5 8.5 12.5C7.4 12.5 6.5 13.4 6.5 14.5V18H4Z" fill="#BBF43B"></path>
+                    <rect x="10.75" y="10.5" width="2.5" height="7.5" rx="1.25" fill="#BBF43B"></rect>
+                    <path d="M20 18V12.5C20 11.4 19.1 10.5 18 10.5C16.9 10.5 16 9.6 16 8.5V6H13.5V10.5C13.5 11.6 14.4 12.5 15.5 12.5C16.6 12.5 17.5 13.4 17.5 14.5V18H20Z" fill="#BBF43B"></path>
+                  </svg>
+                </span>
+                <span class="font-display text-title-md text-forest-deep tracking-tight">maki</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <h3 class="font-display text-headline-md text-surface-white leading-tight text-balance">
+                  <span class="text-lime-electric">Crecemos contigo</span> para que tengas el control de tu negocio
+                </h3>
+                <p id="srv-p5-note" class="font-body text-body-md text-sage-muted">
+                  Activa módulos adicionales cuando los necesites sin cambiar de plataforma ni perder tu historial.
+                </p>
+                <div class="pt-1">
+                  <a href="#planes" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg transition-transform duration-state-change hover:scale-[1.02]">
+                    <span>Compara planes ahora</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- 5 Isometric Lime Wireframe Icons (1.jpg / 2.jpg style) -->
+              <div class="grid grid-cols-5 gap-2 pt-gutter-lg mt-gutter-lg border-t border-dark-outline" aria-label="Iconos del ecosistema Maki">
+                <!-- Pin -->
+                <div class="flex flex-col items-center gap-1" title="Ubicaciones">
+                  <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" stroke="#BBF43B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="24" cy="14" r="7"></circle>
+                    <path d="M24 21V31"></path>
+                    <polygon points="14,33 24,28 34,33 24,38"></polygon>
+                    <path d="M14 33V37L24 42L34 37V33"></path>
+                  </svg>
+                </div>
+                <!-- Scooter -->
+                <div class="flex flex-col items-center gap-1" title="Delivery">
+                  <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" stroke="#BBF43B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="14" cy="34" r="4"></circle>
+                    <circle cx="34" cy="34" r="4"></circle>
+                    <path d="M14 34L18 22H26L30 34"></path>
+                    <path d="M26 22L29 14H33"></path>
+                    <rect x="10" y="18" width="9" height="6" rx="1"></rect>
+                  </svg>
+                </div>
+                <!-- Isometric Cube -->
+                <div class="flex flex-col items-center gap-1" title="Inventario">
+                  <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" stroke="#BBF43B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="24,8 38,16 38,32 24,40 10,32 10,16"></polygon>
+                    <path d="M10 16L24 24L38 16"></path>
+                    <path d="M24 24V40"></path>
+                    <path d="M17 12L31 20"></path>
+                    <path d="M31 12L17 20"></path>
+                  </svg>
+                </div>
+                <!-- Delivery Truck -->
+                <div class="flex flex-col items-center gap-1" title="Logística">
+                  <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" stroke="#BBF43B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="8,20 22,12 34,19 20,27"></polygon>
+                    <path d="M8 20V31L20 38V27"></path>
+                    <path d="M20 38L34 30V19"></path>
+                    <path d="M34 24L40 27V33L34 36"></path>
+                  </svg>
+                </div>
+                <!-- Shopping Basket -->
+                <div class="flex flex-col items-center gap-1" title="Tienda">
+                  <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none" stroke="#BBF43B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="10,22 24,14 38,22 24,30"></polygon>
+                    <path d="M10 22L14 34L24 40L34 34L38 22"></path>
+                    <path d="M18 18V10L30 17V25"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPACIO PUBLICITARIO 1 -->
+    <section aria-label="Promoción destacada Kit POS" class="bg-surface-white py-section-md overflow-hidden">
+      <div class="max-w-[1240px] mx-auto px-gutter-md md:px-gutter-lg">
+        <div class="reveal-item grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left: Signature Frame A (P6.webp Stepped Square + Rectangle Mask) -->
+          <div class="lg:col-span-6 relative flex justify-center">
+            <div class="relative w-full max-w-[460px] pt-4 pb-6 pr-6">
+              <!-- Solid Emerald (#13D066) Geometric Backing Block -->
+              <div class="absolute top-0 right-0 w-[68%] h-[92%] bg-emerald-brand rounded-xl"></div>
+
+              <!-- Stepped Silhouette Photo Frame -->
+              <div class="relative z-10 w-[90%] aspect-[4/5] p6-stepped-mask rounded-lg overflow-hidden shadow-2xl bg-forest-deep">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFC0chc4yivjnZonC3y12GXASJ0qeiFnb7VwjUD8HERtfN3q4X4uw24Hj1ez04zgZ8eKyfF0Z18KLp_iPBpmNFdGnLm8WVbp897OBrHJ3vdwcnE83Lzu4b1-q-MVtdSdwKg9rTkARMALqowUhcJL5qpsNoAbcr7prhbx4QUYVKjdkh3w45X9OOtRz4aPWl7I6z7Oeo7SOVbeGE5cRAT2VAEdaaZawaR6V45Eo9mQOTRPXQ1JbElMT-x26_10C7N3yu" alt="Emprendedor recibiendo su kit de punto de venta Maki POS" class="w-full h-full object-cover" data-stitch-original-src="6f66131d787a243b===../../images/promo_hardware_merchant.jpg">
+              </div>
+
+              <!-- 3 Floating Lime (#BBF43B) Pill Tags -->
+              <span class="animate-float-soft absolute top-[26%] left-0 z-20 px-5 py-2 rounded-full bg-lime-electric text-forest-deep font-label text-label-sm tracking-wider shadow-lg">
+                OPTIMIZA
+              </span>
+              <span class="animate-float-soft-delayed absolute top-[52%] left-[38%] z-20 px-5 py-2 rounded-full bg-lime-electric text-forest-deep font-label text-label-sm tracking-wider shadow-lg">
+                CRECE
+              </span>
+              <span class="animate-float-soft absolute bottom-[14%] right-0 z-20 px-5 py-2 rounded-full bg-lime-electric text-forest-deep font-label text-label-sm tracking-wider shadow-lg">
+                GESTIONA
+              </span>
+            </div>
+          </div>
+
+          <!-- Right: Promo Copy & CTA -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-coral-accent text-forest-deep font-label text-label-sm">
+              OFERTA DE LANZAMIENTO · KIT EMPRENDEDOR
+            </span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-forest-deep text-balance">
+              Equipa tu local hoy con software + hardware listo para vender
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Inicia tu punto de venta sin complicaciones técnicas: incluye configuración SRI, capacitación personalizada y soporte técnico local en Ecuador y Perú.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm w-full pt-1">
+              <li class="flex items-center gap-2 text-forest-deep font-label text-label-lg">
+                <span class="material-symbols-outlined text-forest-deep" aria-hidden="true">check_circle</span>
+                <span>Instalación en 24 horas</span>
+              </li>
+              <li class="flex items-center gap-2 text-forest-deep font-label text-label-lg">
+                <span class="material-symbols-outlined text-forest-deep" aria-hidden="true">check_circle</span>
+                <span>Migración de catálogo gratis</span>
+              </li>
+              <li class="flex items-center gap-2 text-forest-deep font-label text-label-lg">
+                <span class="material-symbols-outlined text-forest-deep" aria-hidden="true">check_circle</span>
+                <span>Firma electrónica incluida</span>
+              </li>
+              <li class="flex items-center gap-2 text-forest-deep font-label text-label-lg">
+                <span class="material-symbols-outlined text-forest-deep" aria-hidden="true">check_circle</span>
+                <span>Soporte directo por WhatsApp</span>
+              </li>
+            </ul>
+            <div class="pt-2">
+              <a href="#contacto" data-preselect-plan="Kit Emprendedor + Software POS" class="plan-select-btn inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg transition-transform duration-state-change hover:scale-[1.02]">
+                <span>Solicitar promoción ahora</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. QUIÉNES SOMOS MAKI (#nosotros) -->
+    <section id="nosotros" class="bg-surface-mint py-section-md lg:py-section-lg">
+      <div class="max-w-[1240px] mx-auto px-gutter-md md:px-gutter-lg">
+        <div class="reveal-item grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Storytelling + KPIs (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div>
+              <span class="inline-block px-3.5 py-1 rounded-full bg-surface-white text-forest-deep font-label text-label-sm mb-gutter-sm">
+                RESPALDADOS POR FENIX CORP DESDE 1997
+              </span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep text-balance mb-gutter-sm">
+                Tecnología empresarial diseñada para el ritmo real de tu comercio
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+                Nacimos de la experiencia de FENIX Corp impulsando miles de empresas en Ecuador y Perú. Maki traduce más de dos décadas de ingeniería contable y tributaria en una plataforma ágil, intuitiva y lista para escalar contigo.
+              </p>
+            </div>
+
+            <!-- Animated KPI Counters -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+              <div class="bg-surface-white rounded-lg p-4 border border-light-outline">
+                <p class="font-display text-headline-md text-forest-deep tabular-nums"><span class="kpi-counter" data-target="28">0</span>+</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">Años de respaldo</p>
+              </div>
+              <div class="bg-surface-white rounded-lg p-4 border border-light-outline">
+                <p class="font-display text-headline-md text-forest-deep tabular-nums"><span class="kpi-counter" data-target="4500">0</span>+</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">Negocios activos</p>
+              </div>
+              <div class="bg-surface-white rounded-lg p-4 border border-light-outline">
+                <p class="font-display text-headline-md text-forest-deep tabular-nums"><span class="kpi-counter" data-target="12">0</span>M+</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">Docs SRI emitidos</p>
+              </div>
+              <div class="bg-surface-white rounded-lg p-4 border border-light-outline">
+                <p class="font-display text-headline-md text-forest-deep tabular-nums">99.9%</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant">Disponibilidad nube</p>
+              </div>
+            </div>
+
+            <!-- Mission & Vision + 3 Pillars -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <article class="bg-surface-white rounded-lg p-gutter-md border border-light-outline">
+                <h3 class="font-title text-title-md text-forest-deep mb-1">Nuestra Misión</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Empoderar a dueños de negocios centralizando ventas, contabilidad y operación diaria en una plataforma simple.</p>
+              </article>
+              <article class="bg-surface-white rounded-lg p-gutter-md border border-light-outline">
+                <h3 class="font-title text-title-md text-forest-deep mb-1">Nuestra Visión</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Ser el ecosistema comercial líder para PYMES en Latinoamérica, acompañando cada paso desde la primera caja hasta múltiples sucursales.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right Isometric Visual Showcase (P1/S3 style, clean text-free) (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="rounded-xl overflow-hidden border-2 border-forest-deep/15 bg-surface-mint shadow-lg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBamWcF_nH7zmd62QIQz9JnFYvgYxvxnCXGEcrUZn9N7xTYRdURXsEGPIpgu5QOyRvkH7L3Dot7P_Pfw3Mukzw9DUwtzMMqE-h_SwQR3zg-GKT04fpIaIjioa9fnNzhOT6qRuhwvg_QqL0xRguP251z3uFnj0XFclAGTZPgg_3FUiUHEy00HTepoEnykKP6W9J8Hr25quJb6GWPdFot5FIpYNKKW2m-WqelLSqBwu8XgXGegqjwsLy1IVQaLw" alt="Ilustración isométrica del ecosistema comercial Maki POS" class="w-full h-auto object-cover" data-stitch-original-src="3201f669a4c0701f===../../images/about_isometric_hub.jpg">
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm text-center">
+              <div class="bg-forest-deep text-surface-white rounded-md py-3 px-2">
+                <p class="font-label text-label-sm text-lime-electric">INTEGRAL</p>
+                <p class="font-body text-label-sm text-sage-muted">Todo en un lugar</p>
+              </div>
+              <div class="bg-forest-deep text-surface-white rounded-md py-3 px-2">
+                <p class="font-label text-label-sm text-lime-electric">INTUITIVA</p>
+                <p class="font-body text-label-sm text-sage-muted">Cero curva larga</p>
+              </div>
+              <div class="bg-forest-deep text-surface-white rounded-md py-3 px-2">
+                <p class="font-label text-label-sm text-lime-electric">SEGURA</p>
+                <p class="font-body text-label-sm text-sage-muted">Respaldo continuo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PLANES PRINCIPALES (#planes) — 3 INTERACTIVE TABS + PRICING TOGGLE -->
+    <section id="planes" class="bg-surface-neutral py-section-md lg:py-section-lg">
+      <div class="max-w-[1240px] mx-auto px-gutter-md md:px-gutter-lg">
+        <div class="reveal-item text-center max-w-2xl mx-auto mb-gutter-xl">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm mb-gutter-sm">
+            PLANES TRANSPARENTES
+          </span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep text-balance mb-gutter-sm">
+            Elige el plan ideal para la etapa de tu negocio
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Precios claros en USD (+ IVA). Cambia de categoría para comparar Facturación Electrónica, Restaurantes o Vendor.
+          </p>
+
+          <!-- 3 Plan Tabs -->
+          <div role="tablist" aria-label="Categorías de planes" class="inline-flex flex-wrap justify-center items-center gap-1.5 bg-surface-white p-1.5 rounded-full border border-light-outline shadow-sm mt-gutter-lg max-w-full">
+            <button type="button" role="tab" aria-selected="true" data-plan-tab="facturacion" class="plan-tab px-5 py-2.5 rounded-full bg-forest-deep text-surface-white font-label text-label-lg transition-colors duration-tab-slide">Facturación</button>
+            <button type="button" role="tab" aria-selected="false" data-plan-tab="restaurante" class="plan-tab px-5 py-2.5 rounded-full text-light-on-surface-variant hover:text-forest-deep font-label text-label-lg transition-colors duration-tab-slide">Restaurante</button>
+            <button type="button" role="tab" aria-selected="false" data-plan-tab="vendor" class="plan-tab px-5 py-2.5 rounded-full text-light-on-surface-variant hover:text-forest-deep font-label text-label-lg transition-colors duration-tab-slide">Vendor</button>
+          </div>
+        </div>
+
+        <!-- PANEL 1: FACTURACIÓN -->
+        <div id="plan-panel-facturacion" class="plan-panel">
+          <!-- Animated Pill Toggle: Solo Facturación vs Facturación + Firma Electrónica -->
+          <div class="flex justify-center mb-gutter-xl">
+            <div class="inline-flex items-center gap-2 bg-surface-white p-1.5 rounded-full border border-light-outline shadow-sm">
+              <button type="button" id="toggle-solo-fact" aria-pressed="true" class="px-5 py-2 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg transition-colors duration-state-change">
+                Solo Facturación
+              </button>
+              <button type="button" id="toggle-con-firma" aria-pressed="false" class="px-5 py-2 rounded-full text-light-on-surface-variant hover:text-forest-deep font-label text-label-lg transition-colors duration-state-change">
+                Facturación + Firma Electrónica
+              </button>
+            </div>
+          </div>
+
+          <!-- 5 Facturación Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+            <!-- Promo -->
+            <article class="bg-surface-white border border-light-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1">
+              <div>
+                <h3 class="font-title text-title-md text-forest-deep">Promo</h3>
+                <p class="font-body text-label-sm text-light-on-surface-variant mb-4">Para iniciar hoy</p>
+                <p class="font-display text-headline-lg text-forest-deep tabular-nums">
+                  <span class="fact-price" data-solo="$15.99" data-firma="$36.99">$15.99</span>
+                </p>
+                <p class="font-label text-label-sm text-light-on-surface-variant mb-4">+ IVA / año</p>
+                <ul class="space-y-2 text-body-md text-light-on-surface-variant">
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-forest-deep">check</span><span>50 comprobantes SRI</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-forest-deep">check</span><span>1 usuario web y móvil</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-forest-deep">check</span><span>Catálogo básico</span></li>
+                </ul>
+              </div>
+              <a href="#contacto" data-preselect-plan="Facturación — Plan Promo" class="plan-select-btn w-full text-center py-2.5 rounded-full border border-forest-deep text-forest-deep font-label text-label-lg hover:bg-surface-mint transition-colors">Elegir plan</a>
+            </article>
+
+            <!-- Smart -->
+            <article class="bg-surface-white border border-light-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1">
+              <div>
+                <h3 class="font-title text-title-md text-forest-deep">Smart</h3>
+                <p class="font-body text-label-sm text-light-on-surface-variant mb-4">Profesionales y servicios</p>
+                <p class="font-display text-headline-lg text-forest-deep tabular-nums">
+                  <span class="fact-price" data-solo="$35.99" data-firma="$59.99">$35.99</span>
+                </p>
+                <p class="font-label text-label-sm text-light-on-surface-variant mb-4">+ IVA / año</p>
+                <ul class="space-y-2 text-body-md text-light-on-surface-variant">
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-forest-deep">check</span><span>300 comprobantes SRI</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-forest-deep">check</span><span>2 usuarios activos</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-forest-deep">check</span><span>Reportes de ventas</span></li>
+                </ul>
+              </div>
+              <a href="#contacto" data-preselect-plan="Facturación — Plan Smart" class="plan-select-btn w-full text-center py-2.5 rounded-full border border-forest-deep text-forest-deep font-label text-label-lg hover:bg-surface-mint transition-colors">Elegir plan</a>
+            </article>
+
+            <!-- Platino (Destacado) -->
+            <article class="bg-forest-deep text-surface-white border-2 border-lime-electric rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md shadow-xl relative transition-transform duration-state-change hover:-translate-y-1">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-lime-electric text-forest-deep font-label text-label-sm mb-2">MÁS POPULAR</span>
+                <h3 class="font-title text-title-md text-surface-white">Platino</h3>
+                <p class="font-body text-label-sm text-sage-muted mb-4">Comercios en expansión</p>
+                <p class="font-display text-headline-lg text-lime-electric tabular-nums">
+                  <span class="fact-price" data-solo="$45.99" data-firma="$66.99">$45.99</span>
+                </p>
+                <p class="font-label text-label-sm text-sage-muted mb-4">+ IVA / año</p>
+                <ul class="space-y-2 text-body-md text-sage-muted">
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-lime-electric">check</span><span>1,000 comprobantes SRI</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-lime-electric">check</span><span>Control de inventario</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-lime-electric">check</span><span>Soporte prioritario</span></li>
+                </ul>
+              </div>
+              <a href="#contacto" data-preselect-plan="Facturación — Plan Platino" class="plan-select-btn w-full text-center py-2.5 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg hover:opacity-95 transition-opacity">Elegir plan</a>
+            </article>
+
+            <!-- Plus -->
+            <article class="bg-surface-white border border-light-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1">
+              <div>
+                <h3 class="font-title text-title-md text-forest-deep">Plus</h3>
+                <p class="font-body text-label-sm text-light-on-surface-variant mb-4">Alto volumen diario</p>
+                <p class="font-display text-headline-lg text-forest-deep tabular-nums">
+                  <span class="fact-price" data-solo="$65.99" data-firma="$86.99">$65.99</span>
+                </p>
+                <p class="font-label text-label-sm text-light-on-surface-variant mb-4">+ IVA / año</p>
+                <ul class="space-y-2 text-body-md text-light-on-surface-variant">
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-forest-deep">check</span><span>2,500 comprobantes SRI</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-forest-deep">check</span><span>Múltiples bodegas</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-forest-deep">check</span><span>Cuentas por cobrar</span></li>
+                </ul>
+              </div>
+              <a href="#contacto" data-preselect-plan="Facturación — Plan Plus" class="plan-select-btn w-full text-center py-2.5 rounded-full border border-forest-deep text-forest-deep font-label text-label-lg hover:bg-surface-mint transition-colors">Elegir plan</a>
+            </article>
+
+            <!-- Ilimitado -->
+            <article class="bg-surface-white border border-light-outline rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md transition-transform duration-state-change hover:-translate-y-1">
+              <div>
+                <h3 class="font-title text-title-md text-forest-deep">Ilimitado</h3>
+                <p class="font-body text-label-sm text-light-on-surface-variant mb-4">Sin límite de emisión</p>
+                <p class="font-display text-headline-lg text-forest-deep tabular-nums">
+                  <span class="fact-price" data-solo="$89.99" data-firma="$110.99">$89.99</span>
+                </p>
+                <p class="font-label text-label-sm text-light-on-surface-variant mb-4">+ IVA / año</p>
+                <ul class="space-y-2 text-body-md text-light-on-surface-variant">
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-forest-deep">check</span><span>Comprobantes ilimitados</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-forest-deep">check</span><span>Usuarios y cajas libres</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-forest-deep">check</span><span>API e integraciones</span></li>
+                </ul>
+              </div>
+              <a href="#contacto" data-preselect-plan="Facturación — Plan Ilimitado" class="plan-select-btn w-full text-center py-2.5 rounded-full border border-forest-deep text-forest-deep font-label text-label-lg hover:bg-surface-mint transition-colors">Elegir plan</a>
+            </article>
+          </div>
+        </div>
+
+        <!-- PANEL 2: RESTAURANTE -->
+        <div id="plan-panel-restaurante" class="plan-panel" hidden>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-surface-white border border-light-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div>
+                <h3 class="font-title text-title-lg text-forest-deep">Despegar</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mb-4">Cafeterías y food trucks</p>
+                <p class="font-display text-display-lg text-forest-deep tabular-nums">$569.99</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant mb-6">+ IVA / año</p>
+                <ul class="space-y-2.5 text-body-md text-light-on-surface-variant">
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-forest-deep">check</span><span>Gestión de hasta 15 mesas</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-forest-deep">check</span><span>Comandas digitales a cocina</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-forest-deep">check</span><span>Facturación SRI ilimitada</span></li>
+                </ul>
+              </div>
+              <a href="#contacto" data-preselect-plan="Restaurante — Plan Despegar ($569.99)" class="plan-select-btn w-full text-center py-3 rounded-full border border-forest-deep text-forest-deep font-label text-label-lg hover:bg-surface-mint">Solicitar demo</a>
+            </article>
+
+            <article class="bg-forest-deep text-surface-white border-2 border-lime-electric rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg shadow-xl">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-lime-electric text-forest-deep font-label text-label-sm mb-2">DESTACADO</span>
+                <h3 class="font-title text-title-lg text-surface-white">Emprendedor</h3>
+                <p class="font-body text-body-md text-sage-muted mb-4">Restaurantes y bares activos</p>
+                <p class="font-display text-display-lg text-lime-electric tabular-nums">$769.99</p>
+                <p class="font-label text-label-sm text-sage-muted mb-6">+ IVA / año</p>
+                <ul class="space-y-2.5 text-body-md text-sage-muted">
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-lime-electric">check</span><span>Mesas y salones ilimitados</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-lime-electric">check</span><span>División de cuentas y propinas</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-lime-electric">check</span><span>Control de recetas e insumos</span></li>
+                </ul>
+              </div>
+              <a href="#contacto" data-preselect-plan="Restaurante — Plan Emprendedor ($769.99)" class="plan-select-btn w-full text-center py-3 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg">Solicitar demo</a>
+            </article>
+
+            <article class="bg-surface-white border border-light-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div>
+                <h3 class="font-title text-title-lg text-forest-deep">Mega</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mb-4">Cadenas y franquicias</p>
+                <p class="font-display text-display-lg text-forest-deep tabular-nums">$1,069.99</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant mb-6">+ IVA / año</p>
+                <ul class="space-y-2.5 text-body-md text-light-on-surface-variant">
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-forest-deep">check</span><span>Múltiples sucursales y cocinas</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-forest-deep">check</span><span>Integración delivery y menú QR</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-forest-deep">check</span><span>Contabilidad y costos avanzados</span></li>
+                </ul>
+              </div>
+              <a href="#contacto" data-preselect-plan="Restaurante — Plan Mega ($1,069.99)" class="plan-select-btn w-full text-center py-3 rounded-full border border-forest-deep text-forest-deep font-label text-label-lg hover:bg-surface-mint">Solicitar demo</a>
+            </article>
+          </div>
+        </div>
+
+        <!-- PANEL 3: VENDOR -->
+        <div id="plan-panel-vendor" class="plan-panel" hidden>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-surface-white border border-light-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div>
+                <h3 class="font-title text-title-lg text-forest-deep">Despegar</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mb-4">Equipos de venta en ruta</p>
+                <p class="font-display text-display-lg text-forest-deep tabular-nums">$569.99</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant mb-6">+ IVA / año</p>
+                <ul class="space-y-2.5 text-body-md text-light-on-surface-variant">
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-forest-deep">check</span><span>Hasta 3 vendedores móviles</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-forest-deep">check</span><span>Toma de pedidos offline</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-forest-deep">check</span><span>Catálogo con precios por cliente</span></li>
+                </ul>
+              </div>
+              <a href="#contacto" data-preselect-plan="Vendor — Plan Despegar ($569.99)" class="plan-select-btn w-full text-center py-3 rounded-full border border-forest-deep text-forest-deep font-label text-label-lg hover:bg-surface-mint">Solicitar demo</a>
+            </article>
+
+            <article class="bg-forest-deep text-surface-white border-2 border-lime-electric rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg shadow-xl">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-lime-electric text-forest-deep font-label text-label-sm mb-2">DESTACADO</span>
+                <h3 class="font-title text-title-lg text-surface-white">Emprendedor</h3>
+                <p class="font-body text-body-md text-sage-muted mb-4">Distribuidoras en crecimiento</p>
+                <p class="font-display text-display-lg text-lime-electric tabular-nums">$769.99</p>
+                <p class="font-label text-label-sm text-sage-muted mb-6">+ IVA / año</p>
+                <ul class="space-y-2.5 text-body-md text-sage-muted">
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-lime-electric">check</span><span>Hasta 10 vendedores con GPS</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-lime-electric">check</span><span>Cobranza y recibos en sitio</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-lime-electric">check</span><span>Rutas y metas por zona</span></li>
+                </ul>
+              </div>
+              <a href="#contacto" data-preselect-plan="Vendor — Plan Emprendedor ($769.99)" class="plan-select-btn w-full text-center py-3 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg">Solicitar demo</a>
+            </article>
+
+            <article class="bg-surface-white border border-light-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div>
+                <h3 class="font-title text-title-lg text-forest-deep">Mega</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant mb-4">Operación mayorista nacional</p>
+                <p class="font-display text-display-lg text-forest-deep tabular-nums">$1,069.99</p>
+                <p class="font-label text-label-sm text-light-on-surface-variant mb-6">+ IVA / año</p>
+                <ul class="space-y-2.5 text-body-md text-light-on-surface-variant">
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-forest-deep">check</span><span>Fuerza de ventas ilimitada</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-forest-deep">check</span><span>Despacho y logística integrada</span></li>
+                  <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-forest-deep">check</span><span>Sincronización con FENIX ERP</span></li>
+                </ul>
+              </div>
+              <a href="#contacto" data-preselect-plan="Vendor — Plan Mega ($1,069.99)" class="plan-select-btn w-full text-center py-3 rounded-full border border-forest-deep text-forest-deep font-label text-label-lg hover:bg-surface-mint">Solicitar demo</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPACIO PUBLICITARIO 2 -->
+    <section aria-label="Campaña y eventos Maki" class="bg-surface-white py-section-md overflow-hidden">
+      <div class="max-w-[1240px] mx-auto px-gutter-md md:px-gutter-lg">
+        <div class="reveal-item grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left: Editorial Campaign Copy & Mini-Switcher (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm">
+              COMUNIDAD &amp; CAPACITACIÓN
+            </span>
+            <h2 id="promo2-headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep text-balance">
+              Gestiona tu negocio sin complicaciones
+            </h2>
+            <p id="promo2-body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Participa en nuestros talleres virtuales en vivo, descubre nuevas automatizaciones tributarias y optimiza tus márgenes con expertos de Maki.
+            </p>
+
+            <!-- 3-Slide Campaign Mini-Switcher -->
+            <div class="flex items-center gap-2 pt-1" role="tablist" aria-label="Campañas destacadas">
+              <button type="button" role="tab" aria-selected="true" data-promo2-slide="0" class="promo2-btn px-4 py-2 rounded-full bg-forest-deep text-surface-white font-label text-label-sm transition-colors">Taller en Vivo</button>
+              <button type="button" role="tab" aria-selected="false" data-promo2-slide="1" class="promo2-btn px-4 py-2 rounded-full bg-surface-neutral text-light-on-surface-variant font-label text-label-sm hover:text-forest-deep transition-colors">Migración SRI</button>
+              <button type="button" role="tab" aria-selected="false" data-promo2-slide="2" class="promo2-btn px-4 py-2 rounded-full bg-surface-neutral text-light-on-surface-variant font-label text-label-sm hover:text-forest-deep transition-colors">Aliados</button>
+            </div>
+          </div>
+
+          <!-- Right: Signature Frame B (P3.webp Offset Wireframe Squares + Overlapping Card) (7 cols) -->
+          <div class="lg:col-span-7 relative flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[560px] pt-6 pb-8 pl-4 sm:pl-16 pr-6">
+              <!-- Offset Thin Lime-Green (#BBF43B) Rounded Square Outline behind subject -->
+              <div class="animate-float-soft absolute top-0 right-0 w-[52%] h-[58%] rounded-xl border-2 border-lime-electric pointer-events-none"></div>
+
+              <!-- Clean Merchant Photo -->
+              <div class="relative z-10 ml-auto w-[86%] aspect-[4/3] rounded-xl overflow-hidden shadow-xl bg-forest-deep">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHx7jbVeFAnzgXo0wvslLltrLHb78WrAh1VeJVxMHOLmmo333rQCzmq2VyuyGJ4_tKn6g8sy9X_YvbXcRVFJNRMprjEZ1sQBt-ZaK8KNsDTeV6sFW7jPX5VnuagSt3xlJockq_J830fEmEb4R8uLKNpkU1E24BbwECaaToH69JMAvmN_HZlJHaq1lXupIyC7V3hooIFc7rCNQ2sZWpDkXEbBmaJVLtMgQpIgM5rLJBSNkO910MxxECEwUTaA0oCsoG" alt="Emprendedor participando en taller virtual Maki POS" class="w-full h-full object-cover" data-stitch-original-src="98cf4e2f04e15081===../../images/promo_workshop_merchant.jpg">
+              </div>
+
+              <!-- Overlapping #003B2A Card with Thin White Border & Coral (#FF925A) Badge -->
+              <div class="relative sm:absolute sm:top-10 sm:left-0 z-20 mt-4 sm:mt-0 w-full sm:w-[270px] bg-forest-deep text-surface-white rounded-xl border border-surface-white/80 p-gutter-md shadow-2xl flex flex-col gap-3">
+                <span id="promo2-eyebrow" class="font-label text-label-sm text-sage-muted tracking-wider">TALLER VIRTUAL</span>
+                <h3 id="promo2-card-title" class="font-title text-title-lg text-lime-electric leading-snug">
+                  Gestiona tu negocio sin complicaciones
+                </h3>
+                <div class="border-t border-dark-outline pt-2 flex items-center justify-between text-surface-white font-label text-label-lg">
+                  <span id="promo2-date">TODOS LOS JUEVES</span>
+                  <span id="promo2-time" class="text-sage-muted">17H00</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <span id="promo2-badge" class="inline-flex px-3.5 py-1 rounded-full bg-coral-accent text-forest-deep font-label text-label-sm">GRATUITO</span>
+                  <a href="#contacto" class="font-label text-label-sm text-lime-electric underline underline-offset-4 hover:text-surface-white">Reservar cupo</a>
+                </div>
+              </div>
+
+              <!-- Floating White Pill with Green Border (makipos.la) at Bottom-Left -->
+              <div class="animate-float-soft-delayed hidden sm:inline-flex absolute bottom-2 left-8 z-30 bg-surface-white border-2 border-emerald-brand rounded-full px-5 py-2 shadow-lg">
+                <span class="font-title text-title-md text-forest-deep tracking-tight">makipos.la</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. INTEGRACIONES CORPORATIVAS (#integraciones) -->
+    <section id="integraciones" class="bg-forest-deep text-surface-white py-section-md lg:py-section-lg">
+      <div class="max-w-[1240px] mx-auto px-gutter-md md:px-gutter-lg">
+        <div class="reveal-item text-center max-w-2xl mx-auto mb-gutter-xl">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-forest-card border border-dark-outline text-lime-electric font-label text-label-sm mb-gutter-sm">
+            CONECTIVIDAD TOTAL
+          </span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-surface-white text-balance mb-gutter-sm">
+            Integrado con las herramientas y hardware que ya usas
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-sage-muted">
+            Conecta tu operación comercial con facturación tributaria, tiendas online, mensajería, bancos y periféricos de punto de venta.
+          </p>
+        </div>
+
+        <div class="reveal-item grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <article class="bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2 transition-transform duration-state-change hover:-translate-y-1">
+            <span class="material-symbols-outlined text-lime-electric text-[26px]" aria-hidden="true">account_balance</span>
+            <h3 class="font-title text-title-md text-surface-white">SRI Ecuador</h3>
+            <p class="font-body text-label-sm text-sage-muted text-balance">Emisión y autorización electrónica en tiempo real.</p>
+          </article>
+          <article class="bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2 transition-transform duration-state-change hover:-translate-y-1">
+            <span class="material-symbols-outlined text-lime-electric text-[26px]" aria-hidden="true">shopping_bag</span>
+            <h3 class="font-title text-title-md text-surface-white">Shopify &amp; WooCommerce</h3>
+            <p class="font-body text-label-sm text-sage-muted text-balance">Sincroniza catálogo, precios y pedidos online.</p>
+          </article>
+          <article class="bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2 transition-transform duration-state-change hover:-translate-y-1">
+            <span class="material-symbols-outlined text-lime-electric text-[26px]" aria-hidden="true">chat</span>
+            <h3 class="font-title text-title-md text-surface-white">WhatsApp Business</h3>
+            <p class="font-body text-label-sm text-sage-muted text-balance">Envía comprobantes y recibe pedidos directos.</p>
+          </article>
+          <article class="bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2 transition-transform duration-state-change hover:-translate-y-1">
+            <span class="material-symbols-outlined text-lime-electric text-[26px]" aria-hidden="true">hub</span>
+            <h3 class="font-title text-title-md text-surface-white">FENIX ERP</h3>
+            <p class="font-body text-label-sm text-sage-muted text-balance">Contabilidad corporativa y anexos automáticos.</p>
+          </article>
+          <article class="bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2 transition-transform duration-state-change hover:-translate-y-1">
+            <span class="material-symbols-outlined text-lime-electric text-[26px]" aria-hidden="true">print</span>
+            <h3 class="font-title text-title-md text-surface-white">Hardware POS</h3>
+            <p class="font-body text-label-sm text-sage-muted text-balance">Impresoras térmicas, lectores QR, Bluetooth y RFID.</p>
+          </article>
+          <article class="bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2 transition-transform duration-state-change hover:-translate-y-1">
+            <span class="material-symbols-outlined text-lime-electric text-[26px]" aria-hidden="true">credit_card</span>
+            <h3 class="font-title text-title-md text-surface-white">Bancos y Pagos</h3>
+            <p class="font-body text-label-sm text-sage-muted text-balance">Conciliación de tarjetas, transferencias y cobros.</p>
+          </article>
+          <article class="bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2 transition-transform duration-state-change hover:-translate-y-1">
+            <span class="material-symbols-outlined text-lime-electric text-[26px]" aria-hidden="true">android</span>
+            <h3 class="font-title text-title-md text-surface-white">Google Play</h3>
+            <p class="font-body text-label-sm text-sage-muted">App oficial para Android smartphones y tablets.</p>
+          </article>
+          <article class="bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2 transition-transform duration-state-change hover:-translate-y-1">
+            <span class="material-symbols-outlined text-lime-electric text-[26px]" aria-hidden="true">phone_iphone</span>
+            <h3 class="font-title text-title-md text-surface-white">App Store</h3>
+            <p class="font-body text-label-sm text-sage-muted">Gestión móvil nativa en iPhone y iPad.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACTO & FORMULARIO CLIENTIFY (#contacto) -->
+    <section id="contacto" class="bg-surface-white py-section-md lg:py-section-lg">
+      <div class="max-w-[1240px] mx-auto px-gutter-md md:px-gutter-lg">
+        <div class="reveal-item grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left Direct Contact Info (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div>
+              <span class="inline-block px-3.5 py-1 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm mb-gutter-sm">
+                ASESORÍA PERSONALIZADA
+              </span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep text-balance mb-gutter-sm">
+                Agenda tu demo gratuita hoy
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Conversa con un especialista de Maki y descubre cómo simplificar tus ventas, inventarios y facturación electrónica.
+              </p>
+            </div>
+
+            <div class="space-y-gutter-md">
+              <div class="flex items-start gap-3">
+                <span class="w-10 h-10 rounded-full bg-surface-mint text-forest-deep inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+                </span>
+                <div>
+                  <h3 class="font-title text-title-md text-forest-deep">Oficinas Ecuador</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Quito y Latacunga · Atención presencial y remota en todo Ecuador y Perú.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-10 h-10 rounded-full bg-surface-mint text-forest-deep inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+                </span>
+                <div>
+                  <h3 class="font-title text-title-md text-forest-deep">Horario de atención</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant">Lunes a Viernes de 08:30 a 18:00 · Soporte técnico continuo.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <a href="https://wa.me/593990765575" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-emerald-brand text-forest-deep font-label text-label-lg transition-transform duration-state-change hover:scale-[1.02]">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                <span>Escribir por WhatsApp directo</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Lead-Capture Form (Clientify) (7 cols) -->
+          <div class="lg:col-span-7">
+            <form id="clientify-lead-form" data-clientify-endpoint="https://api.clientify.net/web-marketing" class="bg-surface-neutral border border-light-outline rounded-xl p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md shadow-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="lead-nombre" class="block font-label text-label-lg text-forest-deep mb-1.5">Nombre completo *</label>
+                  <input id="lead-nombre" name="nombre" type="text" required placeholder="Ej. Valeria Mendoza" class="w-full rounded-md border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 focus:border-forest-deep focus:ring-forest-deep">
+                </div>
+                <div>
+                  <label for="lead-empresa" class="block font-label text-label-lg text-forest-deep mb-1.5">Empresa o negocio *</label>
+                  <input id="lead-empresa" name="empresa" type="text" required placeholder="Ej. Café Andino S.A." class="w-full rounded-md border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 focus:border-forest-deep focus:ring-forest-deep">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="lead-correo" class="block font-label text-label-lg text-forest-deep mb-1.5">Correo electrónico *</label>
+                  <input id="lead-correo" name="correo" type="email" required placeholder="tu@empresa.com" class="w-full rounded-md border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 focus:border-forest-deep focus:ring-forest-deep">
+                </div>
+                <div>
+                  <label for="lead-telefono" class="block font-label text-label-lg text-forest-deep mb-1.5">Teléfono / WhatsApp *</label>
+                  <input id="lead-telefono" name="telefono" type="tel" required placeholder="+593 99 000 0000" class="w-full rounded-md border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 focus:border-forest-deep focus:ring-forest-deep">
+                </div>
+              </div>
+
+              <div>
+                <label for="lead-plan" class="block font-label text-label-lg text-forest-deep mb-1.5">Plan o solución de interés</label>
+                <select id="lead-plan" name="plan" class="w-full rounded-md border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 focus:border-forest-deep focus:ring-forest-deep">
+                  <option value="Asesoría general Maki POS">Asesoría general Maki POS</option>
+                  <option value="Kit Emprendedor + Software POS">Kit Emprendedor + Software POS</option>
+                  <option value="Facturación — Plan Promo">Facturación — Plan Promo</option>
+                  <option value="Facturación — Plan Smart">Facturación — Plan Smart</option>
+                  <option value="Facturación — Plan Platino">Facturación — Plan Platino</option>
+                  <option value="Facturación — Plan Plus">Facturación — Plan Plus</option>
+                  <option value="Facturación — Plan Ilimitado">Facturación — Plan Ilimitado</option>
+                  <option value="Restaurante — Plan Despegar ($569.99)">Restaurante — Plan Despegar ($569.99)</option>
+                  <option value="Restaurante — Plan Emprendedor ($769.99)">Restaurante — Plan Emprendedor ($769.99)</option>
+                  <option value="Restaurante — Plan Mega ($1,069.99)">Restaurante — Plan Mega ($1,069.99)</option>
+                  <option value="Vendor — Plan Despegar ($569.99)">Vendor — Plan Despegar ($569.99)</option>
+                  <option value="Vendor — Plan Emprendedor ($769.99)">Vendor — Plan Emprendedor ($769.99)</option>
+                  <option value="Vendor — Plan Mega ($1,069.99)">Vendor — Plan Mega ($1,069.99)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="lead-mensaje" class="block font-label text-label-lg text-forest-deep mb-1.5">Cuéntanos sobre tu negocio</label>
+                <textarea id="lead-mensaje" name="mensaje" rows="3" placeholder="Número de sucursales, cajas o requerimientos especiales..." class="w-full rounded-md border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 focus:border-forest-deep focus:ring-forest-deep"></textarea>
+              </div>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg transition-transform duration-state-change hover:scale-[1.01]">
+                <span>Enviar solicitud de demo</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+              </button>
+
+              <!-- Form Confirmation State -->
+              <div id="form-success-banner" hidden class="rounded-md bg-surface-mint border border-emerald-brand p-4 flex items-center gap-3 text-forest-deep">
+                <span class="material-symbols-outlined text-forest-deep" aria-hidden="true">check_circle</span>
+                <p class="font-body text-body-md">¡Gracias! Recibimos tu solicitud. Un asesor de Maki te contactará muy pronto.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="bg-forest-deep text-surface-white border-t border-dark-outline py-section-sm">
+    <div class="max-w-[1240px] mx-auto px-gutter-md md:px-gutter-lg">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-dark-outline">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-lime-electric">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 18V12.5C4 11.4 4.9 10.5 6 10.5C7.1 10.5 8 9.6 8 8.5V6H10.5V10.5C10.5 11.6 9.6 12.5 8.5 12.5C7.4 12.5 6.5 13.4 6.5 14.5V18H4Z" fill="#003B2A"></path>
+                <rect x="10.75" y="10.5" width="2.5" height="7.5" rx="1.25" fill="#003B2A"></rect>
+                <path d="M20 18V12.5C20 11.4 19.1 10.5 18 10.5C16.9 10.5 16 9.6 16 8.5V6H13.5V10.5C13.5 11.6 14.4 12.5 15.5 12.5C16.6 12.5 17.5 13.4 17.5 14.5V18H20Z" fill="#003B2A"></path>
+              </svg>
+            </span>
+            <span class="font-display text-title-lg text-surface-white">maki</span>
+          </div>
+          <p class="font-body text-body-md text-sage-muted max-w-sm">
+            El control de tu negocio al alcance de tu mano. Ecosistema comercial y facturación electrónica respaldado por FENIX Corp desde 1997.
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <h3 class="font-label text-label-sm text-lime-electric uppercase tracking-wider mb-3">Navegación</h3>
+          <ul class="grid grid-cols-2 gap-2 font-body text-body-md text-sage-muted">
+            <li><a href="#inicio" class="hover:text-surface-white">Inicio</a></li>
+            <li><a href="#servicios" class="hover:text-surface-white">Servicios</a></li>
+            <li><a href="#nosotros" class="hover:text-surface-white">Nosotros</a></li>
+            <li><a href="#planes" class="hover:text-surface-white">Planes</a></li>
+            <li><a href="#integraciones" class="hover:text-surface-white">Integraciones</a></li>
+            <li><a href="#contacto" class="hover:text-surface-white">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <h3 class="font-label text-label-sm text-lime-electric uppercase tracking-wider mb-1">Contacto directo</h3>
+          <p class="font-body text-body-md text-sage-muted">Quito &amp; Latacunga, Ecuador</p>
+          <a href="https://wa.me/593990765575" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-lime-electric hover:underline">+593 99 076 5575</a>
+          <p class="font-body text-label-sm text-sage-muted">hola@makipos.la</p>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-sage-muted font-body text-label-sm">
+        <p>© 2026 Maki POS · Una solución de FENIX Corp. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-gutter-lg">
+          <button type="button" data-open-modal="modal-privacidad" class="hover:text-surface-white">Políticas de Privacidad</button>
+          <button type="button" data-open-modal="modal-terminos" class="hover:text-surface-white">Términos y Condiciones</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: INGRESAR (PORTAL CLIENTES) -->
+  <div id="modal-login" hidden role="dialog" aria-modal="true" aria-labelledby="login-modal-title" class="fixed inset-0 z-50 bg-forest-deep/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface-white rounded-xl max-w-md w-full p-gutter-lg shadow-2xl border border-light-outline">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="login-modal-title" class="font-headline text-title-lg text-forest-deep">Ingresar a Maki POS</h2>
+        <button type="button" data-close-modal class="w-9 h-9 rounded-full bg-surface-neutral text-forest-deep inline-flex items-center justify-center hover:bg-surface-mint" aria-label="Cerrar modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form id="login-portal-form" class="flex flex-col gap-4">
+        <div>
+          <label for="login-email" class="block font-label text-label-lg text-forest-deep mb-1">Correo electrónico</label>
+          <input id="login-email" type="email" required placeholder="usuario@tuempresa.com" class="w-full rounded-md border-light-outline px-4 py-2.5 text-forest-deep">
+        </div>
+        <div>
+          <label for="login-pass" class="block font-label text-label-lg text-forest-deep mb-1">Contraseña</label>
+          <input id="login-pass" type="password" required placeholder="••••••••" class="w-full rounded-md border-light-outline px-4 py-2.5 text-forest-deep">
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg">Acceder al panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: POLÍTICAS DE PRIVACIDAD -->
+  <div id="modal-privacidad" hidden role="dialog" aria-modal="true" aria-labelledby="priv-modal-title" class="fixed inset-0 z-50 bg-forest-deep/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface-white rounded-xl max-w-lg w-full p-gutter-lg shadow-2xl border border-light-outline">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="priv-modal-title" class="font-headline text-title-lg text-forest-deep">Políticas de Privacidad</h2>
+        <button type="button" data-close-modal class="w-9 h-9 rounded-full bg-surface-neutral text-forest-deep inline-flex items-center justify-center" aria-label="Cerrar modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-md text-light-on-surface-variant mb-4">
+        Maki POS y FENIX Corp protegen los datos personales y tributarios de tu negocio conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador. La información enviada en formularios se utiliza exclusivamente para asesoría comercial y soporte técnico.
+      </p>
+      <button type="button" data-close-modal class="px-6 py-2.5 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg">Entendido</button>
+    </div>
+  </div>
+
+  <!-- MODAL: TÉRMINOS Y CONDICIONES -->
+  <div id="modal-terminos" hidden role="dialog" aria-modal="true" aria-labelledby="term-modal-title" class="fixed inset-0 z-50 bg-forest-deep/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-surface-white rounded-xl max-w-lg w-full p-gutter-lg shadow-2xl border border-light-outline">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="term-modal-title" class="font-headline text-title-lg text-forest-deep">Términos y Condiciones</h2>
+        <button type="button" data-close-modal class="w-9 h-9 rounded-full bg-surface-neutral text-forest-deep inline-flex items-center justify-center" aria-label="Cerrar modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-md text-light-on-surface-variant mb-4">
+        Los planes anuales de Maki POS incluyen actualizaciones continuas del sistema, alojamiento seguro en la nube y soporte técnico según la modalidad contratada. Todos los precios mostrados no incluyen IVA vigente.
+      </p>
+      <button type="button" data-close-modal class="px-6 py-2.5 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg">Cerrar</button>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="941dfdb3a9ad2375===../../images/hero_merchant_pos.jpg|||98cf4e2f04e15081===../../images/promo_workshop_merchant.jpg|||75da18ddebeb098b===../../images/hero_ecosystem_iso.jpg|||6f66131d787a243b===../../images/promo_hardware_merchant.jpg">
+    (function () {
+      // 1. Mobile Menu Toggle
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener('click', () => {
+          mobileMenu.hidden = !mobileMenu.hidden;
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => { mobileMenu.hidden = true; });
+        });
+      }
+
+      // 2. Hero 4-Slide Interactive Switcher
+      const heroSlides = [
+        {
+          eyebrow: 'FACTURACIÓN ELECTRÓNICA SRI',
+          title: 'Control total de tu negocio en segundos',
+          subtitle: 'Cobra más rápido, emite facturas electrónicas autorizadas por el SRI y controla inventarios en tiempo real desde la nube.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBqwW44YIPta86txzw75gIsv-enxgOnIvfnijoUBeX1O1BeHK7fyFaDqYgfod8qNv0Kdjj-o9O6XMrY7p53mqNmAbvumZLFNhPm2uve0yqequofdHx1DZjh54KRgWX_mP_co_OxhCie13J37RcG8hWYe-WDRTCUGW80B_BdSwm7TI-DhXROMgEY6ltoEz8suxFO5xyhGqRaRfGWhxHM61sxYl5FkfYsCZEZ5f1nDA2m7uFs9eoQ8oZLMZdg',
+          chip1Icon: 'receipt_long',
+          chip1Label: 'SRI AUTORIZADO',
+          chip1Val: '0.8 seg / factura',
+          chip2Label: 'VENTAS DEL DÍA',
+          chip2Val: '+34% conversión'
+        },
+        {
+          eyebrow: 'MAKI RESTAURANTES & VENDOR',
+          title: 'Comandas, mesas y entregas sin fricción',
+          subtitle: 'Agiliza el servicio en salón, divide cuentas al instante y sincroniza pedidos en ruta con tu cocina y bodega central.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBHx7jbVeFAnzgXo0wvslLltrLHb78WrAh1VeJVxMHOLmmo333rQCzmq2VyuyGJ4_tKn6g8sy9X_YvbXcRVFJNRMprjEZ1sQBt-ZaK8KNsDTeV6sFW7jPX5VnuagSt3xlJockq_J830fEmEb4R8uLKNpkU1E24BbwECaaToH69JMAvmN_HZlJHaq1lXupIyC7V3hooIFc7rCNQ2sZWpDkXEbBmaJVLtMgQpIgM5rLJBSNkO910MxxECEwUTaA0oCsoG',
+          chip1Icon: 'restaurant',
+          chip1Label: 'COCINA EN VIVO',
+          chip1Val: 'Comandas digitales',
+          chip2Label: 'ROTACIÓN DE MESAS',
+          chip2Val: '2x más rápida'
+        },
+        {
+          eyebrow: 'ECOSISTEMA OMNICANAL',
+          title: 'POS, Contabilidad, App y E-commerce unidos',
+          subtitle: 'Tu tienda física y tu catálogo digital comparten el mismo inventario, precios y reportes financieros en la nube.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCqOga4pdcmndxzjifKfTiwk0JN2bkY9LpvXa6aHDB16C4ZnIbVlYNWWT4i9QK5_2G0AAcqMDP6LfThp1cY-GmJhKu1451pFqJP0DeSFthEcdAd_fiFHfZjiIndHzzbvvH1HN6qS8mNV7RqdHse92Pnvltu-4JNbEs4rGgz1kRbc2KtGU1S6BWsKbUDTokLBGt3gFuzKTyowA_MmG5YnGxxBCU1Olb7eYBtCwuyS7t5jeYGcghnY1vghXudBw',
+          chip1Icon: 'sync',
+          chip1Label: 'SINCRONIZACIÓN',
+          chip1Val: 'Nube en tiempo real',
+          chip2Label: 'CANALES ACTIVOS',
+          chip2Val: 'Tienda + Web + App'
+        },
+        {
+          eyebrow: 'RESPALDO FENIX CORP (DESDE 1997)',
+          title: 'Escala con ingeniería probada por 28 años',
+          subtitle: 'Más de 4,500 empresas en Ecuador y Perú confían su operación diaria a la solidez corporativa de FENIX Corp.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAFC0chc4yivjnZonC3y12GXASJ0qeiFnb7VwjUD8HERtfN3q4X4uw24Hj1ez04zgZ8eKyfF0Z18KLp_iPBpmNFdGnLm8WVbp897OBrHJ3vdwcnE83Lzu4b1-q-MVtdSdwKg9rTkARMALqowUhcJL5qpsNoAbcr7prhbx4QUYVKjdkh3w45X9OOtRz4aPWl7I6z7Oeo7SOVbeGE5cRAT2VAEdaaZawaR6V45Eo9mQOTRPXQ1JbElMT-x26_10C7N3yu',
+          chip1Icon: 'verified_user',
+          chip1Label: 'DISPONIBILIDAD',
+          chip1Val: '99.9% garantizada',
+          chip2Label: 'COBERTURA REGIONAL',
+          chip2Val: 'Ecuador y Perú'
+        }
+      ];
+
+      const heroTabs = document.querySelectorAll('.hero-tab');
+      const heroImg = document.getElementById('hero-image');
+      function setHeroSlide(idx) {
+        const s = heroSlides[idx];
+        if (!s) return;
+        document.querySelector('#hero-eyebrow span:last-child').textContent = s.eyebrow;
+        document.getElementById('hero-title').textContent = s.title;
+        document.getElementById('hero-subtitle').textContent = s.subtitle;
+        document.getElementById('hero-chip1-icon').textContent = s.chip1Icon;
+        document.getElementById('hero-chip1-label').textContent = s.chip1Label;
+        document.getElementById('hero-chip1-val').textContent = s.chip1Val;
+        document.getElementById('hero-chip2-label').textContent = s.chip2Label;
+        document.getElementById('hero-chip2-val').textContent = s.chip2Val;
+        if (heroImg) {
+          heroImg.style.opacity = '0.65';
+          heroImg.src = s.img;
+          setTimeout(() => { heroImg.style.opacity = '1'; }, 120);
+        }
+        heroTabs.forEach((t, i) => {
+          const active = i === idx;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('bg-forest-deep', active);
+          t.classList.toggle('text-surface-white', active);
+          t.classList.toggle('text-sage-muted', !active);
+        });
+      }
+      heroTabs.forEach((tab) => {
+        tab.addEventListener('click', () => setHeroSlide(Number(tab.dataset.heroSlide)));
+      });
+
+      // 3. Servicios 5-Tab Bento Switcher
+      const serviceData = {
+        pos: {
+          badge: 'MAKI POS',
+          dotClass: 'bg-vertical-pos',
+          icon: 'point_of_sale',
+          title: 'Punto de venta ágil con facturación SRI instantánea',
+          desc: 'Opera en caja desde computadora, tablet o celular. Emite facturas, notas de crédito y retenciones sin demoras, incluso si tu conexión es intermitente.',
+          f1t: 'Caja ultrarrápida', f1d: 'Cobros mixtos y QR',
+          f2t: 'Stock en vivo', f2d: 'Alertas de reposición',
+          f3t: 'Multisucursal', f3d: 'Cierres centralizados',
+          s1t: 'Reportes gerenciales', s1d: 'Visualiza utilidad bruta, productos estrella y rendimiento por cajero en segundos.',
+          s2t: 'Compatible con tu hardware', s2d: 'Conecta impresoras térmicas de 58mm/80mm, gavetas de dinero y lectores de barras.'
+        },
+        vendor: {
+          badge: 'MAKI VENDOR',
+          dotClass: 'bg-vertical-vendor',
+          icon: 'local_shipping',
+          title: 'Fuerza de ventas en ruta y toma de pedidos móvil',
+          desc: 'Empodera a tus vendedores externos con catálogo digital, listas de precios diferenciadas, cobranza en sitio y seguimiento GPS.',
+          f1t: 'Pedidos offline', f1d: 'Sincroniza al reconectar',
+          f2t: 'Rutas con GPS', f2d: 'Control de visitas',
+          f3t: 'Despacho directo', f3d: 'Bodega conectada',
+          s1t: 'Cartera al día', s1d: 'Consulta saldos vencidos, límites de crédito y registra abonos al instante.',
+          s2t: 'Catálogo visual', s2d: 'Muestra promociones, combos y stock disponible frente al cliente.'
+        },
+        contable: {
+          badge: 'MAKI CONTABLE',
+          dotClass: 'bg-vertical-delivery',
+          icon: 'account_balance_wallet',
+          title: 'Contabilidad automatizada y anexos tributarios al día',
+          desc: 'Cada venta, compra o retención genera su asiento contable automáticamente para mantener tus estados financieros listos.',
+          f1t: 'Anexos ATS', f1d: 'Listos para el SRI',
+          f2t: 'Bancos y caja', f2d: 'Conciliación ágil',
+          f3t: 'Balance en vivo', f3d: 'Estado de resultados',
+          s1t: 'Cero digitación doble', s1d: 'Olvídate de pasar facturas a hojas de cálculo al final del mes.',
+          s2t: 'Acceso para tu contador', s2d: 'Roles y permisos seguros para tu equipo contable externo o interno.'
+        },
+        app: {
+          badge: 'MAKI APP & E-COMMERCE',
+          dotClass: 'bg-vertical-ecommerce',
+          icon: 'smartphone',
+          title: 'Tu tienda online y app móvil conectadas a tu inventario',
+          desc: 'Vende 24/7 por internet y WhatsApp sin descuadrar tu stock físico. Recibe pedidos directamente en tu caja Maki.',
+          f1t: 'Tienda en minutos', f1d: 'Dominio y catálogo propio',
+          f2t: 'Pedidos WhatsApp', f2d: 'Flujo automatizado',
+          f3t: 'iOS y Android', f3d: 'Control desde el móvil',
+          s1t: 'Stock unificado', s1d: 'Si vendes en tienda física, se descuenta automáticamente de tu catálogo web.',
+          s2t: 'Pagos digitales', s2d: 'Acepta tarjetas, transferencias y pago contra entrega.'
+        },
+        reseller: {
+          badge: 'PROGRAMA RESELLER',
+          dotClass: 'bg-vertical-seller',
+          icon: 'handshake',
+          title: 'Crece como distribuidor autorizado de Maki POS',
+          desc: 'Genera ingresos recurrentes comercializando la plataforma líder de facturación y punto de venta en tu ciudad o gremio.',
+          f1t: 'Comisiones atractivas', f1d: 'Ingresos recurrentes',
+          f2t: 'Capacitación continua', f2d: 'Certificación oficial',
+          f3t: 'Panel de aliados', f3d: 'Gestión de clientes',
+          s1t: 'Respaldo FENIX Corp', s1d: 'Acompañamiento comercial y técnico para cerrar cuentas corporativas.',
+          s2t: 'Material de marca', s2d: 'Acceso a demos, presentaciones y kits comerciales listos para usar.'
+        }
+      };
+
+      const serviceTabs = document.querySelectorAll('.service-tab');
+      serviceTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.serviceTab;
+          const d = serviceData[key];
+          if (!d) return;
+          serviceTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-forest-deep', active);
+            t.classList.toggle('text-surface-white', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          document.getElementById('srv-badge-text').textContent = d.badge;
+          const dot = document.getElementById('srv-dot');
+          dot.className = 'w-2 h-2 rounded-full ' + d.dotClass;
+          document.getElementById('srv-icon').textContent = d.icon;
+          document.getElementById('srv-title').textContent = d.title;
+          document.getElementById('srv-desc').textContent = d.desc;
+          document.getElementById('srv-f1-title').textContent = d.f1t;
+          document.getElementById('srv-f1-desc').textContent = d.f1d;
+          document.getElementById('srv-f2-title').textContent = d.f2t;
+          document.getElementById('srv-f2-desc').textContent = d.f2d;
+          document.getElementById('srv-f3-title').textContent = d.f3t;
+          document.getElementById('srv-f3-desc').textContent = d.f3d;
+          document.getElementById('srv-sub1-title').textContent = d.s1t;
+          document.getElementById('srv-sub1-desc').textContent = d.s1d;
+          document.getElementById('srv-sub2-title').textContent = d.s2t;
+          document.getElementById('srv-sub2-desc').textContent = d.s2d;
+        });
+      });
+
+      // 4. Plan Tabs & Facturación Toggle
+      const planTabs = document.querySelectorAll('.plan-tab');
+      const planPanels = document.querySelectorAll('.plan-panel');
+      planTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.planTab;
+          planTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('bg-forest-deep', active);
+            t.classList.toggle('text-surface-white', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          planPanels.forEach((p) => {
+            p.hidden = p.id !== 'plan-panel-' + target;
+          });
+        });
+      });
+
+      const btnSolo = document.getElementById('toggle-solo-fact');
+      const btnFirma = document.getElementById('toggle-con-firma');
+      const factPrices = document.querySelectorAll('.fact-price');
+      function setFactMode(withFirma) {
+        btnSolo.setAttribute('aria-pressed', !withFirma ? 'true' : 'false');
+        btnFirma.setAttribute('aria-pressed', withFirma ? 'true' : 'false');
+        btnSolo.classList.toggle('bg-lime-electric', !withFirma);
+        btnSolo.classList.toggle('text-forest-deep', !withFirma);
+        btnSolo.classList.toggle('text-light-on-surface-variant', withFirma);
+        btnFirma.classList.toggle('bg-lime-electric', withFirma);
+        btnFirma.classList.toggle('text-forest-deep', withFirma);
+        btnFirma.classList.toggle('text-light-on-surface-variant', !withFirma);
+        factPrices.forEach((el) => {
+          el.textContent = withFirma ? el.dataset.firma : el.dataset.solo;
+        });
+      }
+      if (btnSolo && btnFirma) {
+        btnSolo.addEventListener('click', () => setFactMode(false));
+        btnFirma.addEventListener('click', () => setFactMode(true));
+      }
+
+      // Auto-select plan in contact form when clicking plan CTA
+      const planSelect = document.getElementById('lead-plan');
+      document.querySelectorAll('.plan-select-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.preselectPlan;
+          if (planSelect && val) {
+            planSelect.value = val;
+          }
+        });
+      });
+
+      // 5. Espacio Publicitario 2 Mini-Switcher
+      const promo2Data = [
+        {
+          headline: 'Gestiona tu negocio sin complicaciones',
+          body: 'Participa en nuestros talleres virtuales en vivo, descubre nuevas automatizaciones tributarias y optimiza tus márgenes con expertos de Maki.',
+          eyebrow: 'TALLER VIRTUAL',
+          cardTitle: 'Gestiona tu negocio sin complicaciones',
+          date: 'TODOS LOS JUEVES',
+          time: '17H00',
+          badge: 'GRATUITO'
+        },
+        {
+          headline: 'Migra tu facturación SRI sin detener tus ventas',
+          body: 'Te acompañamos paso a paso en la transición desde tu sistema actual hacia Maki POS, importando clientes y productos en menos de 24 horas.',
+          eyebrow: 'MIGRACIÓN ASISTIDA',
+          cardTitle: 'Cambia de sistema sin perder historial',
+          date: 'EN 24 HORAS',
+          time: '100% NUBE',
+          badge: 'INCLUIDO'
+        },
+        {
+          headline: 'Conviértete en aliado comercial de Maki POS',
+          body: 'Únete a nuestra red de distribuidores en Ecuador y Perú y ofrece una plataforma robusta respaldada por FENIX Corp.',
+          eyebrow: 'PROGRAMA ALIADOS',
+          cardTitle: 'Impulsa negocios en tu ciudad',
+          date: 'ECUADOR & PERÚ',
+          time: 'RESELLERS',
+          badge: 'NUEVO'
+        }
+      ];
+      const promo2Btns = document.querySelectorAll('.promo2-btn');
+      promo2Btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = promo2Data[Number(btn.dataset.promo2Slide)];
+          if (!d) return;
+          promo2Btns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('bg-forest-deep', active);
+            b.classList.toggle('text-surface-white', active);
+            b.classList.toggle('bg-surface-neutral', !active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          document.getElementById('promo2-headline').textContent = d.headline;
+          document.getElementById('promo2-body').textContent = d.body;
+          document.getElementById('promo2-eyebrow').textContent = d.eyebrow;
+          document.getElementById('promo2-card-title').textContent = d.cardTitle;
+          document.getElementById('promo2-date').textContent = d.date;
+          document.getElementById('promo2-time').textContent = d.time;
+          document.getElementById('promo2-badge').textContent = d.badge;
+        });
+      });
+
+      // 6. Clientify Lead Form Submission
+      const leadForm = document.getElementById('clientify-lead-form');
+      const successBanner = document.getElementById('form-success-banner');
+      if (leadForm && successBanner) {
+        leadForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          successBanner.hidden = false;
+          leadForm.reset();
+        });
+      }
+
+      // 7. Modals (Login, Privacidad, Términos)
+      const openLoginBtn = document.getElementById('open-login-btn');
+      const mobileLoginBtn = document.getElementById('mobile-login-btn');
+      const loginModal = document.getElementById('modal-login');
+      if (openLoginBtn && loginModal) {
+        openLoginBtn.addEventListener('click', () => { loginModal.hidden = false; });
+      }
+      if (mobileLoginBtn && loginModal) {
+        mobileLoginBtn.addEventListener('click', () => {
+          if (mobileMenu) mobileMenu.hidden = true;
+          loginModal.hidden = false;
+        });
+      }
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = document.getElementById(btn.dataset.openModal);
+          if (m) m.hidden = false;
+        });
+      });
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dialog = btn.closest('[role="dialog"]');
+          if (dialog) dialog.hidden = true;
+        });
+      });
+      const loginForm = document.getElementById('login-portal-form');
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (loginModal) loginModal.hidden = true;
+        });
+      }
+
+      // 8. IntersectionObserver Scroll Reveals & KPI Counters
+      const revealEls = document.querySelectorAll('.reveal-item');
+      const kpiEls = document.querySelectorAll('.kpi-counter');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => observer.observe(el));
+
+        const kpiObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const target = Number(el.dataset.target || 0);
+              const duration = 900;
+              const start = performance.now();
+              function tick(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const val = Math.floor(progress * target);
+                el.textContent = val.toLocaleString('es-EC');
+                if (progress < 1) requestAnimationFrame(tick);
+              }
+              requestAnimationFrame(tick);
+              kpiObserver.unobserve(el);
+            }
+          });
+        }, { threshold: 0.4 });
+        kpiEls.forEach((el) => kpiObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+        kpiEls.forEach((el) => { el.textContent = Number(el.dataset.target || 0).toLocaleString('es-EC'); });
+      }
+    })();
+  </script>
+
+
+</body></html>

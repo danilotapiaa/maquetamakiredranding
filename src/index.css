@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-deep: #003B2A;
+  --color-forest-card: #1C4F3D;
+  --color-sage-muted: #9DD2BA;
+  --color-lime-electric: #BBF43B;
+  --color-emerald-brand: #13D066;
+  --color-coral-accent: #FF925A;
+  --color-surface-white: #FFFFFF;
+  --color-surface-neutral: #F6F8F7;
+  --color-surface-mint: #E8FAD8;
+
+  --color-vertical-pos: #13D066;
+  --color-vertical-vendor: #68EAC8;
+  --color-vertical-delivery: #FFE54A;
+  --color-vertical-seller: #FF88C1;
+  --color-vertical-go: #FF7373;
+  --color-vertical-ecommerce: #71A4FF;
+
+  --color-light-primary: #003B2A;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #003B2A;
+  --color-light-surface-variant: #F6F8F7;
+  --color-light-on-surface-variant: #2D5446;
+  --color-light-outline: #B8D2C6;
+
+  --color-dark-primary: #BBF43B;
+  --color-dark-on-primary: #003B2A;
+  --color-dark-surface: #003B2A;
+  --color-dark-on-surface: #FFFFFF;
+  --color-dark-surface-variant: #1C4F3D;
+  --color-dark-on-surface-variant: #9DD2BA;
+  --color-dark-outline: #2E6954;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-2xl: 20px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 48px;
+  --spacing-section-md: 64px;
+  --spacing-section-lg: 88px;
+
+  --font-display: "Mulish", sans-serif;
+  --font-headline: "Mulish", sans-serif;
+  --font-title: "Mulish", sans-serif;
+  --font-body: "Mulish", sans-serif;
+  --font-label: "Mulish", sans-serif;
+
+  --text-display-xl: 52px;
+  --text-display-xl--line-height: 56px;
+  --text-display-xl--letter-spacing: -1.3px;
+  --text-display-xl--font-weight: 900;
+
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 36px;
+  --text-display-xl-mobile--letter-spacing: -0.6px;
+  --text-display-xl-mobile--font-weight: 900;
+
+  --text-display-lg: 44px;
+  --text-display-lg--line-height: 48px;
+  --text-display-lg--letter-spacing: -1.1px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 28px;
+  --text-display-lg-mobile--line-height: 34px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 42px;
+  --text-headline-lg--letter-spacing: -0.8px;
+  --text-headline-lg--font-weight: 800;
+
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.4px;
+  --text-headline-lg-mobile--font-weight: 800;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 34px;
+  --text-headline-md--letter-spacing: -0.5px;
+  --text-headline-md--font-weight: 800;
+
+  --text-title-lg: 22px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.2px;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 18px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: -0.1px;
+  --text-title-md--font-weight: 700;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 500;
+
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 500;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 700;
+
+  --ease-state-change: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-surface-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tab-slide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility duration-state-change {
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility duration-surface-enter {
+  transition-duration: 500ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility duration-tab-slide {
+  transition-duration: 280ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  overflow-x: clip;
+  scroll-padding-top: 64px;
+}
+
+section {
+  overflow-x: clip;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-soft {
+  animation: floatSoft 4.5s ease-in-out infinite;
+}
+
+.animate-float-soft-delayed {
+  animation: floatSoft 5.2s ease-in-out 1.1s infinite;
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 32s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 36s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track-left,
+.marquee-wrapper:hover .marquee-track-right {
+  animation-play-state: paused;
+}
+
+.p6-stepped-mask {
+  clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 42%, 30% 42%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float-soft,
+  .animate-float-soft-delayed,
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none;
+  }
+}

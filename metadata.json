@@ -1,0 +1,6 @@
+{
+  "name": "Maki POS",
+  "description": "El control de tu negocio al alcance de tu mano. Punto de venta, facturación electrónica SRI, restaurantes y ecosistema omnicanal respaldado por FENIX Corp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
