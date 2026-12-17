@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useLayoutEffect, useCallback } from 'react';
 import type { CSSProperties } from 'react';
 import { SERVICES, ServiceTabKey } from '../data/makiData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -29,16 +29,35 @@ export function ServicesSection() {
     });
   }, [activeKey]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     updatePill();
+    let cancelled = false;
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) updatePill();
+      });
+    }
+
     const listEl = tabListRef.current;
     if (!listEl || typeof ResizeObserver === 'undefined') {
       window.addEventListener('resize', updatePill);
-      return () => window.removeEventListener('resize', updatePill);
+      return () => {
+        cancelled = true;
+        window.removeEventListener('resize', updatePill);
+      };
     }
+
     const ro = new ResizeObserver(updatePill);
     ro.observe(listEl);
-    return () => ro.disconnect();
+    SERVICES.forEach((srv) => {
+      const btn = tabRefs.current[srv.key];
+      if (btn) ro.observe(btn);
+    });
+
+    return () => {
+      cancelled = true;
+      ro.disconnect();
+    };
   }, [updatePill]);
 
   const handleTabChange = (nextKey: ServiceTabKey, nextIdx: number) => {
@@ -68,16 +87,17 @@ export function ServicesSection() {
             ref={tabListRef}
             role="tablist"
             aria-label="Servicios de Maki POS"
-            className="relative flex flex-wrap justify-center sm:inline-flex items-center gap-1.5 bg-surface-white p-1.5 rounded-2xl sm:rounded-full border border-light-outline shadow-sm w-full sm:w-auto"
+            className="relative isolate flex flex-wrap justify-center sm:inline-flex items-center gap-1.5 bg-surface-white p-1.5 rounded-2xl sm:rounded-full border border-light-outline shadow-sm w-full sm:w-auto"
           >
             {pillStyle.ready && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-0 rounded-xl sm:rounded-full bg-forest-deep shadow-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className="pointer-events-none absolute left-0 z-0 rounded-xl sm:rounded-full bg-forest-deep shadow-sm transition-[transform,width,top,height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 style={{
+                  top: `${pillStyle.top}px`,
                   width: `${pillStyle.width}px`,
                   height: `${pillStyle.height}px`,
-                  transform: `translate3d(${pillStyle.left}px, ${pillStyle.top}px, 0)`,
+                  transform: `translateX(${pillStyle.left}px)`,
                 }}
               />
             )}
@@ -93,13 +113,13 @@ export function ServicesSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleTabChange(srv.key, idx)}
-                  className={`relative z-10 min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl sm:rounded-full font-label text-xs sm:text-label-lg whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
+                  className={`relative z-10 min-h-[40px] px-4 py-2 rounded-xl sm:rounded-full font-label text-xs sm:text-label-lg whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
                     isSelected
                       ? 'text-surface-white'
                       : 'text-light-on-surface-variant hover:text-forest-deep'
                   }`}
                 >
-                  {srv.tabLabel}
+                  <span className="relative z-10">{srv.tabLabel}</span>
                 </button>
               );
             })}
@@ -178,10 +198,12 @@ export function ServicesSection() {
 
           {/* Right: Signature Frame C (Floating Logo Tab Card) (5 cols) */}
           <div className="lg:col-span-5 flex flex-col">
-            <div className="relative bg-forest-deep rounded-xl border-2 border-lime-electric/70 p-5 sm:p-6 pt-12 flex flex-col justify-between h-full shadow-xl mt-8 lg:mt-0">
+            <div className="relative bg-forest-deep rounded-xl border-2 border-lime-electric/70 p-5 sm:p-7 pt-12 flex flex-col justify-center gap-6 h-full shadow-xl mt-8 lg:mt-0">
               {/* Overlapping White Rounded Maki Logo Badge straddling top-right border */}
-              <div className="absolute -top-6 right-4 sm:right-6 bg-surface-white border-2 border-forest-deep rounded-md px-3.5 py-2 flex items-center shadow-lg transition-transform duration-300 hover:-translate-y-0.5">
-                <MakiLogo variant="badge" />
+              <div className="absolute -top-6 right-4 sm:right-6 transition-transform duration-300 hover:-translate-y-1">
+                <div className="animate-float-soft bg-surface-white border-2 border-forest-deep rounded-md px-3.5 py-2 flex items-center shadow-lg">
+                  <MakiLogo variant="badge" />
+                </div>
               </div>
 
               <div className="flex flex-col gap-4">
@@ -204,18 +226,18 @@ export function ServicesSection() {
                 </div>
               </div>
 
-              {/* 5 Isometric Lime Wireframe Icons with hover micro-interactions */}
+              {/* 5 Isometric Lime Wireframe Icons with staggered idle micro-motions & spring-lift glow */}
               <div
-                className="grid grid-cols-5 gap-1.5 sm:gap-2 pt-5 sm:pt-6 mt-6 border-t border-dark-outline"
+                className="grid grid-cols-5 gap-1.5 sm:gap-2 pt-5 mt-2 border-t border-dark-outline"
                 aria-label="Iconos del ecosistema Maki"
               >
                 <div
-                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:bg-forest-card/60"
+                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:bg-forest-card/75"
                   title="Ubicaciones"
                 >
                   <svg
                     viewBox="0 0 48 48"
-                    className="w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_rgba(187,244,59,0.65)]"
+                    className="animate-ico-pin w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:drop-shadow-[0_0_12px_rgba(187,244,59,0.85)]"
                     fill="none"
                     stroke="#BBF43B"
                     strokeWidth="1.6"
@@ -230,12 +252,12 @@ export function ServicesSection() {
                   </svg>
                 </div>
                 <div
-                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:bg-forest-card/60"
+                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:bg-forest-card/75"
                   title="Delivery"
                 >
                   <svg
                     viewBox="0 0 48 48"
-                    className="w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_rgba(187,244,59,0.65)]"
+                    className="animate-ico-scooter w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:drop-shadow-[0_0_12px_rgba(187,244,59,0.85)]"
                     fill="none"
                     stroke="#BBF43B"
                     strokeWidth="1.6"
@@ -251,12 +273,12 @@ export function ServicesSection() {
                   </svg>
                 </div>
                 <div
-                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:bg-forest-card/60"
+                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:bg-forest-card/75"
                   title="Inventario"
                 >
                   <svg
                     viewBox="0 0 48 48"
-                    className="w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_rgba(187,244,59,0.65)]"
+                    className="animate-ico-cube w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:drop-shadow-[0_0_12px_rgba(187,244,59,0.85)]"
                     fill="none"
                     stroke="#BBF43B"
                     strokeWidth="1.6"
@@ -272,12 +294,12 @@ export function ServicesSection() {
                   </svg>
                 </div>
                 <div
-                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:bg-forest-card/60"
+                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:bg-forest-card/75"
                   title="Logística"
                 >
                   <svg
                     viewBox="0 0 48 48"
-                    className="w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_rgba(187,244,59,0.65)]"
+                    className="animate-ico-truck w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:drop-shadow-[0_0_12px_rgba(187,244,59,0.85)]"
                     fill="none"
                     stroke="#BBF43B"
                     strokeWidth="1.6"
@@ -292,12 +314,12 @@ export function ServicesSection() {
                   </svg>
                 </div>
                 <div
-                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:bg-forest-card/60"
+                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:bg-forest-card/75"
                   title="Tienda"
                 >
                   <svg
                     viewBox="0 0 48 48"
-                    className="w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:drop-shadow-[0_0_10px_rgba(187,244,59,0.65)]"
+                    className="animate-ico-basket w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:drop-shadow-[0_0_12px_rgba(187,244,59,0.85)]"
                     fill="none"
                     stroke="#BBF43B"
                     strokeWidth="1.6"

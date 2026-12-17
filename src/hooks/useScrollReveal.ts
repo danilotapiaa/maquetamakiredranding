@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.12) {
+export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.05) {
   const ref = useRef<T | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -17,6 +17,8 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(threshol
       return;
     }
 
+    const effectiveThreshold = Math.min(threshold, 0.05);
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -26,7 +28,10 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(threshol
           }
         }
       },
-      { threshold },
+      {
+        threshold: effectiveThreshold,
+        rootMargin: '0px 0px -30px 0px',
+      },
     );
 
     observer.observe(el);

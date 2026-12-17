@@ -24,13 +24,15 @@ function IntegrationCard({
       <article
         ref={cardRef}
         {...tiltHandlers}
-        className="spotlight-card group bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2 h-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-lime-electric/75 hover:shadow-[0_12px_28px_rgba(19,208,102,0.18)]"
+        className="spotlight-card group bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2.5 h-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-lime-electric/75 hover:shadow-[0_14px_30px_rgba(19,208,102,0.2)]"
       >
-        <span
-          className="material-symbols-outlined text-lime-electric text-[26px] w-fit transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(187,244,59,0.55)]"
-          aria-hidden="true"
-        >
-          {item.icon}
+        <span className="w-10 h-10 rounded-lg bg-forest-deep/85 border border-dark-outline inline-flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-lime-electric/65 group-hover:bg-lime-electric/15 group-hover:shadow-[0_0_16px_rgba(187,244,59,0.28)]">
+          <span
+            className="material-symbols-outlined text-lime-electric text-[24px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:-rotate-6 group-hover:drop-shadow-[0_0_8px_rgba(187,244,59,0.65)]"
+            aria-hidden="true"
+          >
+            {item.icon}
+          </span>
         </span>
         <h3 className="font-title text-title-md text-surface-white transition-colors duration-200 group-hover:text-lime-electric">
           {item.title}

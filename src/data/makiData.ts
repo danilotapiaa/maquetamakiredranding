@@ -7,6 +7,7 @@ export interface HeroSlide {
   title: string;
   subtitle: string;
   img: string;
+  fallbackImg: string;
   imgPositionClass: string;
   alt: string;
   chip1Icon: string;
@@ -88,16 +89,28 @@ export interface IntegrationItem {
 }
 
 export const IMAGES = {
+  heroMerchantPos: 'assets/aistudio/hero-pos-sri.jpg',
+  heroRestaurants: 'assets/aistudio/hero-restaurantes.jpg',
+  heroEcosystemIso: 'assets/aistudio/hero-omnicanal.jpg',
+  heroFenixCloud: 'assets/aistudio/hero-fenix-cloud.jpg',
+  promoHardwareMerchant: 'assets/aistudio/promo-kit-hardware.jpg',
+  aboutIsometricHub: 'assets/aistudio/nosotros-ecosistema.jpg',
+  promoWorkshopMerchant: 'assets/aistudio/promo-taller-virtual.jpg',
+};
+
+export const FALLBACK_IMAGES = {
   heroMerchantPos:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBqwW44YIPta86txzw75gIsv-enxgOnIvfnijoUBeX1O1BeHK7fyFaDqYgfod8qNv0Kdjj-o9O6XMrY7p53mqNmAbvumZLFNhPm2uve0yqequofdHx1DZjh54KRgWX_mP_co_OxhCie13J37RcG8hWYe-WDRTCUGW80B_BdSwm7TI-DhXROMgEY6ltoEz8suxFO5xyhGqRaRfGWhxHM61sxYl5FkfYsCZEZ5f1nDA2m7uFs9eoQ8oZLMZdg',
-  promoWorkshopMerchant:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBHx7jbVeFAnzgXo0wvslLltrLHb78WrAh1VeJVxMHOLmmo333rQCzmq2VyuyGJ4_tKn6g8sy9X_YvbXcRVFJNRMprjEZ1sQBt-ZaK8KNsDTeV6sFW7jPX5VnuagSt3xlJockq_J830fEmEb4R8uLKNpkU1E24BbwECaaToH69JMAvmN_HZlJHaq1lXupIyC7V3hooIFc7rCNQ2sZWpDkXEbBmaJVLtMgQpIgM5rLJBSNkO910MxxECEwUTaA0oCsoG',
+    'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=85',
+  heroRestaurants:
+    'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=85',
   heroEcosystemIso:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCqOga4pdcmndxzjifKfTiwk0JN2bkY9LpvXa6aHDB16C4ZnIbVlYNWWT4i9QK5_2G0AAcqMDP6LfThp1cY-GmJhKu1451pFqJP0DeSFthEcdAd_fiFHfZjiIndHzzbvvH1HN6qS8mNV7RqdHse92Pnvltu-4JNbEs4rGgz1kRbc2KtGU1S6BWsKbUDTokLBGt3gFuzKTyowA_MmG5YnGxxBCU1Olb7eYBtCwuyS7t5jeYGcghnY1vghXudBw',
+    'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1400&q=85',
+  heroFenixCloud:
+    'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=85',
   promoHardwareMerchant:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAFC0chc4yivjnZonC3y12GXASJ0qeiFnb7VwjUD8HERtfN3q4X4uw24Hj1ez04zgZ8eKyfF0Z18KLp_iPBpmNFdGnLm8WVbp897OBrHJ3vdwcnE83Lzu4b1-q-MVtdSdwKg9rTkARMALqowUhcJL5qpsNoAbcr7prhbx4QUYVKjdkh3w45X9OOtRz4aPWl7I6z7Oeo7SOVbeGE5cRAT2VAEdaaZawaR6V45Eo9mQOTRPXQ1JbElMT-x26_10C7N3yu',
-  aboutIsometricHub:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBamWcF_nH7zmd62QIQz9JnFYvgYxvxnCXGEcrUZn9N7xTYRdURXsEGPIpgu5QOyRvkH7L3Dot7P_Pfw3Mukzw9DUwtzMMqE-h_SwQR3zg-GKT04fpIaIjioa9fnNzhOT6qRuhwvg_QqL0xRguP251z3uFnj0XFclAGTZPgg_3FUiUHEy00HTepoEnykKP6W9J8Hr25quJb6GWPdFot5FIpYNKKW2m-WqelLSqBwu8XgXGegqjwsLy1IVQaLw',
+    'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1200&q=85',
+  promoWorkshopMerchant:
+    'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=85',
 };
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -111,8 +124,9 @@ export const HERO_SLIDES: HeroSlide[] = [
     subtitle:
       'Cobra más rápido, emite facturas electrónicas autorizadas por el SRI y controla inventarios en tiempo real desde la nube.',
     img: IMAGES.heroMerchantPos,
-    imgPositionClass: 'object-[50%_14%]',
-    alt: 'Comerciante latinoamericano operando punto de venta Maki POS',
+    fallbackImg: FALLBACK_IMAGES.heroMerchantPos,
+    imgPositionClass: 'object-[50%_20%]',
+    alt: 'Maki POS con facturación electrónica SRI en tiempo real',
     chip1Icon: 'receipt_long',
     chip1Label: 'SRI AUTORIZADO',
     chip1Val: '0.8 seg / factura',
@@ -128,9 +142,10 @@ export const HERO_SLIDES: HeroSlide[] = [
     title: 'Comandas, mesas y entregas sin fricción',
     subtitle:
       'Agiliza el servicio en salón, divide cuentas al instante y sincroniza pedidos en ruta con tu cocina y bodega central.',
-    img: IMAGES.promoWorkshopMerchant,
-    imgPositionClass: 'object-[50%_18%]',
-    alt: 'Gestión de restaurantes y entregas con Maki POS',
+    img: IMAGES.heroRestaurants,
+    fallbackImg: FALLBACK_IMAGES.heroRestaurants,
+    imgPositionClass: 'object-[50%_25%]',
+    alt: 'Mapa de mesas y comandas digitales Maki Restaurantes',
     chip1Icon: 'restaurant',
     chip1Label: 'COCINA EN VIVO',
     chip1Val: 'Comandas digitales',
@@ -147,8 +162,9 @@ export const HERO_SLIDES: HeroSlide[] = [
     subtitle:
       'Tu tienda física y tu catálogo digital comparten el mismo inventario, precios y reportes financieros en la nube.',
     img: IMAGES.heroEcosystemIso,
-    imgPositionClass: 'object-center',
-    alt: 'Ecosistema omnicanal Maki POS conectado a tienda online y aplicación móvil',
+    fallbackImg: FALLBACK_IMAGES.heroEcosystemIso,
+    imgPositionClass: 'object-[50%_22%]',
+    alt: 'Panel omnicanal Maki POS sincronizado con tienda web y app móvil',
     chip1Icon: 'sync',
     chip1Label: 'SINCRONIZACIÓN',
     chip1Val: 'Nube en tiempo real',
@@ -164,9 +180,10 @@ export const HERO_SLIDES: HeroSlide[] = [
     title: 'Escala con ingeniería probada por 28 años',
     subtitle:
       'Más de 4,500 empresas en Ecuador y Perú confían su operación diaria a la solidez corporativa de FENIX Corp.',
-    img: IMAGES.promoHardwareMerchant,
-    imgPositionClass: 'object-[50%_15%]',
-    alt: 'Comerciante con equipo de punto de venta respaldado por FENIX Corp',
+    img: IMAGES.heroFenixCloud,
+    fallbackImg: FALLBACK_IMAGES.heroFenixCloud,
+    imgPositionClass: 'object-[50%_20%]',
+    alt: 'Panel multi-sucursal en la nube respaldado por FENIX Corp',
     chip1Icon: 'verified_user',
     chip1Label: 'DISPONIBILIDAD',
     chip1Val: '99.9% garantizada',

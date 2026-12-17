@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useLayoutEffect, useCallback } from 'react';
 import {
   FACTURACION_PLANS,
   RESTAURANTE_PLANS,
@@ -239,16 +239,35 @@ export function PlansSection({ onSelectPlan }: PlansSectionProps) {
     });
   }, [activeCategory]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     updateCatPill();
+    let cancelled = false;
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) updateCatPill();
+      });
+    }
+
     const listEl = catListRef.current;
     if (!listEl || typeof ResizeObserver === 'undefined') {
       window.addEventListener('resize', updateCatPill);
-      return () => window.removeEventListener('resize', updateCatPill);
+      return () => {
+        cancelled = true;
+        window.removeEventListener('resize', updateCatPill);
+      };
     }
+
     const ro = new ResizeObserver(updateCatPill);
     ro.observe(listEl);
-    return () => ro.disconnect();
+    PLAN_TABS.forEach((tab) => {
+      const btn = catRefs.current[tab.key];
+      if (btn) ro.observe(btn);
+    });
+
+    return () => {
+      cancelled = true;
+      ro.disconnect();
+    };
   }, [updateCatPill]);
 
   // Sliding thumb for Solo Facturación vs Facturación + Firma Electrónica
@@ -275,17 +294,34 @@ export function PlansSection({ onSelectPlan }: PlansSectionProps) {
     });
   }, [withFirma]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (activeCategory !== 'facturacion') return;
     updateToggleThumb();
+    let cancelled = false;
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) updateToggleThumb();
+      });
+    }
+
     const el = toggleRef.current;
     if (!el || typeof ResizeObserver === 'undefined') {
       window.addEventListener('resize', updateToggleThumb);
-      return () => window.removeEventListener('resize', updateToggleThumb);
+      return () => {
+        cancelled = true;
+        window.removeEventListener('resize', updateToggleThumb);
+      };
     }
+
     const ro = new ResizeObserver(updateToggleThumb);
     ro.observe(el);
-    return () => ro.disconnect();
+    if (soloBtnRef.current) ro.observe(soloBtnRef.current);
+    if (firmaBtnRef.current) ro.observe(firmaBtnRef.current);
+
+    return () => {
+      cancelled = true;
+      ro.disconnect();
+    };
   }, [activeCategory, updateToggleThumb]);
 
   const currentIdx = PLAN_TABS.findIndex((t) => t.key === activeCategory);
@@ -313,21 +349,22 @@ export function PlansSection({ onSelectPlan }: PlansSectionProps) {
             Precios claros en USD (+ IVA). Cambia de categoría para comparar Facturación Electrónica, Restaurantes o Vendor.
           </p>
 
-          {/* 3 Plan Tabs with gliding active pill */}
+          {/* 3 Plan Tabs with pixel-exact gliding active pill */}
           <div
             ref={catListRef}
             role="tablist"
             aria-label="Categorías de planes"
-            className="relative flex flex-wrap justify-center sm:inline-flex items-center gap-1.5 bg-surface-white p-1.5 rounded-2xl sm:rounded-full border border-light-outline shadow-sm mt-6 w-full sm:w-auto max-w-full"
+            className="relative isolate flex flex-wrap justify-center sm:inline-flex items-center gap-1.5 bg-surface-white p-1.5 rounded-2xl sm:rounded-full border border-light-outline shadow-sm mt-6 w-full sm:w-auto max-w-full"
           >
             {catPill.ready && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-0 rounded-xl sm:rounded-full bg-forest-deep shadow-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className="pointer-events-none absolute left-0 z-0 rounded-xl sm:rounded-full bg-forest-deep shadow-sm transition-[transform,width,top,height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 style={{
+                  top: `${catPill.top}px`,
                   width: `${catPill.width}px`,
                   height: `${catPill.height}px`,
-                  transform: `translate3d(${catPill.left}px, ${catPill.top}px, 0)`,
+                  transform: `translateX(${catPill.left}px)`,
                 }}
               />
             )}
@@ -343,13 +380,13 @@ export function PlansSection({ onSelectPlan }: PlansSectionProps) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleCategoryChange(tab.key, idx)}
-                  className={`relative z-10 flex-1 sm:flex-initial min-h-[42px] px-3 sm:px-5 py-2 rounded-xl sm:rounded-full font-label text-xs sm:text-label-lg whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
+                  className={`relative z-10 flex-1 sm:flex-initial min-h-[42px] px-5 py-2 rounded-xl sm:rounded-full font-label text-xs sm:text-label-lg text-center whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
                     isSelected
                       ? 'text-surface-white'
                       : 'text-light-on-surface-variant hover:text-forest-deep'
                   }`}
                 >
-                  {tab.label}
+                  <span className="relative z-10">{tab.label}</span>
                 </button>
               );
             })}
@@ -366,16 +403,17 @@ export function PlansSection({ onSelectPlan }: PlansSectionProps) {
             <div className="flex justify-center mb-7 sm:mb-8">
               <div
                 ref={toggleRef}
-                className="relative flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center gap-1.5 sm:gap-2 bg-surface-white p-1.5 rounded-2xl sm:rounded-full border border-light-outline shadow-sm"
+                className="relative isolate flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center gap-1.5 sm:gap-2 bg-surface-white p-1.5 rounded-2xl sm:rounded-full border border-light-outline shadow-sm"
               >
                 {toggleThumb.ready && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-0 left-0 rounded-xl sm:rounded-full bg-lime-electric shadow-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    className="pointer-events-none absolute left-0 z-0 rounded-xl sm:rounded-full bg-lime-electric shadow-sm transition-[transform,width,top,height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
                     style={{
+                      top: `${toggleThumb.top}px`,
                       width: `${toggleThumb.width}px`,
                       height: `${toggleThumb.height}px`,
-                      transform: `translate3d(${toggleThumb.left}px, ${toggleThumb.top}px, 0)`,
+                      transform: `translateX(${toggleThumb.left}px)`,
                     }}
                   />
                 )}
@@ -384,26 +422,26 @@ export function PlansSection({ onSelectPlan }: PlansSectionProps) {
                   type="button"
                   aria-pressed={!withFirma}
                   onClick={() => setWithFirma(false)}
-                  className={`relative z-10 w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-4 sm:px-5 py-2.5 sm:py-2 rounded-xl sm:rounded-full font-label text-label-lg text-center sm:whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                  className={`relative z-10 w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-5 py-2.5 sm:py-2 rounded-xl sm:rounded-full font-label text-label-lg text-center sm:whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
                     !withFirma
                       ? 'text-forest-deep'
                       : 'text-light-on-surface-variant hover:text-forest-deep'
                   }`}
                 >
-                  Solo Facturación
+                  <span className="relative z-10">Solo Facturación</span>
                 </button>
                 <button
                   ref={firmaBtnRef}
                   type="button"
                   aria-pressed={withFirma}
                   onClick={() => setWithFirma(true)}
-                  className={`relative z-10 w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-4 sm:px-5 py-2.5 sm:py-2 rounded-xl sm:rounded-full font-label text-label-lg text-center sm:whitespace-nowrap transition-colors duration-200 cursor-pointer ${
+                  className={`relative z-10 w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-5 py-2.5 sm:py-2 rounded-xl sm:rounded-full font-label text-label-lg text-center sm:whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
                     withFirma
                       ? 'text-forest-deep'
                       : 'text-light-on-surface-variant hover:text-forest-deep'
                   }`}
                 >
-                  Facturación + Firma Electrónica
+                  <span className="relative z-10">Facturación + Firma Electrónica</span>
                 </button>
               </div>
             </div>

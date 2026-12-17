@@ -167,54 +167,54 @@ section {
   vertical-align: middle;
 }
 
-/* Apple-grade scroll reveal with blur-to-sharp & scale-in */
+/* Apple-grade scroll reveal with crisp 480ms entrance */
 .reveal-item {
   opacity: 0;
-  transform: translate3d(0, 24px, 0) scale(0.985);
-  filter: blur(4px);
+  transform: translateY(18px);
+  filter: blur(1.5px);
   transition:
-    opacity 680ms var(--ease-apple) var(--reveal-delay, 0ms),
-    transform 680ms var(--ease-apple) var(--reveal-delay, 0ms),
-    filter 680ms var(--ease-apple) var(--reveal-delay, 0ms);
+    opacity 480ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 480ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    filter 480ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
   will-change: transform, opacity, filter;
 }
 
 .reveal-item.reveal-scale {
-  transform: scale(0.94);
+  transform: scale(0.96);
 }
 
 .reveal-item.reveal-left {
-  transform: translate3d(-24px, 0, 0) scale(0.985);
+  transform: translate3d(-18px, 0, 0);
 }
 
 .reveal-item.reveal-right {
-  transform: translate3d(24px, 0, 0) scale(0.985);
+  transform: translate3d(18px, 0, 0);
 }
 
 .reveal-item.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
   filter: blur(0);
 }
 
 .reveal-delay-1 {
-  --reveal-delay: 70ms;
+  --reveal-delay: 50ms;
 }
 
 .reveal-delay-2 {
-  --reveal-delay: 140ms;
+  --reveal-delay: 100ms;
 }
 
 .reveal-delay-3 {
-  --reveal-delay: 210ms;
+  --reveal-delay: 150ms;
 }
 
 .reveal-delay-4 {
-  --reveal-delay: 280ms;
+  --reveal-delay: 200ms;
 }
 
 .reveal-delay-5 {
-  --reveal-delay: 350ms;
+  --reveal-delay: 250ms;
 }
 
 /* Interactive cursor spotlight glow (desktop fine pointer only) */
@@ -527,13 +527,13 @@ section {
 .marquee-track-left {
   display: flex;
   width: max-content;
-  animation: marqueeLeft 32s linear infinite;
+  animation: marqueeLeft 45s linear infinite;
 }
 
 .marquee-track-right {
   display: flex;
   width: max-content;
-  animation: marqueeRight 36s linear infinite;
+  animation: marqueeRight 50s linear infinite;
 }
 
 .marquee-wrapper:hover .marquee-track-left,
@@ -543,6 +543,224 @@ section {
 
 .p6-stepped-mask {
   clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 42%, 30% 42%);
+}
+
+/* Living photography Ken Burns zoom */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Independent out-of-phase floating drifts for pills and metric chips */
+@keyframes floatDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes floatDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(3px, -5px, 0);
+  }
+}
+
+@keyframes floatDriftC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-3px, -6px, 0);
+  }
+}
+
+.animate-drift-a {
+  animation: floatDriftA 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-drift-b {
+  animation: floatDriftB 6.1s ease-in-out 0.9s infinite;
+  will-change: transform;
+}
+
+.animate-drift-c {
+  animation: floatDriftC 5.7s ease-in-out 1.7s infinite;
+  will-change: transform;
+}
+
+/* Live pulsing status ring for active indicator dots */
+@keyframes statusPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  70%,
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+.animate-status-pulse {
+  animation: statusPulseRing 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Gentle breathing shift on emerald geometric backing */
+@keyframes backingBreathe {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(3px, -3px, 0);
+  }
+}
+
+.animate-backing-breathe {
+  animation: backingBreathe 6.4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Subtle offset drift on lime wireframe square */
+@keyframes wireframeDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(4px, -5px, 0);
+  }
+}
+
+.animate-wireframe-drift {
+  animation: wireframeDrift 6.8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Isometric SVG data-flow dashed pulse & element levitation */
+@keyframes isoDashFlow {
+  0% {
+    stroke-dashoffset: 32;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes isoDashFlowReverse {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 32;
+  }
+}
+
+@keyframes isoLevitate {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-iso-flow {
+  stroke-dasharray: 6 10;
+  animation: isoDashFlow 2.2s linear infinite;
+}
+
+.animate-iso-flow-reverse {
+  stroke-dasharray: 6 10;
+  animation: isoDashFlowReverse 2.6s linear infinite;
+}
+
+.animate-iso-levitate {
+  animation: isoLevitate 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-iso-levitate-delayed {
+  animation: isoLevitate 5.4s ease-in-out 1.2s infinite;
+  will-change: transform;
+}
+
+/* Staggered idle micro-motions for Services 5 isometric wireframe icons */
+@keyframes icoPinBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes icoGlideX {
+  0%,
+  100% {
+    transform: translate3d(-2px, 0, 0);
+  }
+  50% {
+    transform: translate3d(3px, -1.5px, 0);
+  }
+}
+
+@keyframes icoCubeTilt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0) rotate(3deg);
+  }
+}
+
+@keyframes icoBasketTilt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0) rotate(-3deg);
+  }
+}
+
+.animate-ico-pin {
+  animation: icoPinBob 4.2s ease-in-out infinite;
+}
+
+.animate-ico-scooter {
+  animation: icoGlideX 4.8s ease-in-out 0.4s infinite;
+}
+
+.animate-ico-cube {
+  animation: icoCubeTilt 5.2s ease-in-out 0.8s infinite;
+}
+
+.animate-ico-truck {
+  animation: icoGlideX 5s ease-in-out 1.2s infinite;
+}
+
+.animate-ico-basket {
+  animation: icoBasketTilt 4.6s ease-in-out 1.6s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -557,6 +775,22 @@ section {
   }
   .animate-float-soft,
   .animate-float-soft-delayed,
+  .animate-ken-burns,
+  .animate-drift-a,
+  .animate-drift-b,
+  .animate-drift-c,
+  .animate-status-pulse,
+  .animate-backing-breathe,
+  .animate-wireframe-drift,
+  .animate-iso-flow,
+  .animate-iso-flow-reverse,
+  .animate-iso-levitate,
+  .animate-iso-levitate-delayed,
+  .animate-ico-pin,
+  .animate-ico-scooter,
+  .animate-ico-cube,
+  .animate-ico-truck,
+  .animate-ico-basket,
   .marquee-track-left,
   .marquee-track-right,
   .badge-shimmer::after,
