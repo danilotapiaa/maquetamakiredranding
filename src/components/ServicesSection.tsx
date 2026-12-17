@@ -49,7 +49,7 @@ export function ServicesSection() {
 
   return (
     <section id="servicios" className="bg-surface-neutral py-10 sm:py-14 lg:py-16">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div
           ref={headerReveal.ref}
           className={`reveal-item ${headerReveal.isVisible ? 'is-visible' : ''} flex flex-col md:flex-row md:items-end justify-between gap-5 lg:gap-6 mb-8`}

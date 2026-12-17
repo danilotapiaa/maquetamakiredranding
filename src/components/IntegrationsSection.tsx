@@ -47,7 +47,7 @@ export function IntegrationsSection() {
 
   return (
     <section id="integraciones" className="bg-forest-deep text-surface-white py-10 sm:py-14 lg:py-16">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div
           ref={headerReveal.ref}
           className={`reveal-item ${headerReveal.isVisible ? 'is-visible' : ''} text-center max-w-2xl mx-auto mb-7 sm:mb-8`}

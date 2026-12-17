@@ -86,7 +86,7 @@ export function ContactSection({
 
   return (
     <section id="contacto" className="bg-surface-white py-10 sm:py-14 lg:py-16">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div
           ref={reveal.ref}
           className={`reveal-item ${reveal.isVisible ? 'is-visible' : ''} grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start`}

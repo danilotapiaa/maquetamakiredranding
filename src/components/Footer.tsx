@@ -8,7 +8,7 @@ interface FooterProps {
 export function Footer({ onOpenPrivacy, onOpenTerms }: FooterProps) {
   return (
     <footer className="bg-forest-deep text-surface-white border-t border-dark-outline py-10 sm:py-12">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-dark-outline">
           <div className="md:col-span-5 flex flex-col gap-gutter-sm">
             <MakiLogo variant="footer" />

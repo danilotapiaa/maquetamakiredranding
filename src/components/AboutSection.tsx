@@ -103,7 +103,7 @@ export function AboutSection() {
 
   return (
     <section id="nosotros" className="bg-surface-mint py-10 sm:py-14 lg:py-16">
-      <div ref={reveal.ref} className="max-w-[1240px] mx-auto px-4 sm:px-6">
+      <div ref={reveal.ref} className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Storytelling + KPIs (7 cols) */}
           <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6">

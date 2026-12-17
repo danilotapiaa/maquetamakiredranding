@@ -48,7 +48,7 @@ export function PromoWorkshopSection() {
 
   return (
     <section aria-label="Campaña y eventos Maki" className="bg-surface-white py-10 sm:py-14 lg:py-16">
-      <div ref={reveal.ref} className="max-w-[1240px] mx-auto px-4 sm:px-6">
+      <div ref={reveal.ref} className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div
           ref={parallaxRef}
           {...parallaxHandlers}

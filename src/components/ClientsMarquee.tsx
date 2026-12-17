@@ -6,7 +6,7 @@ export function ClientsMarquee() {
       aria-label="Clientes y sectores"
       className="bg-surface-white py-8 sm:py-10 border-b border-light-outline overflow-x-clip"
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 mb-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+      <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 mb-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
         <p className="font-label text-label-lg text-light-on-surface-variant">
           Empresas e industrias que crecen con Maki en Ecuador y Perú
         </p>

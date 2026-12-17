@@ -63,7 +63,7 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
           : 'h-16 bg-forest-deep/88 backdrop-blur-md border-dark-outline/60'
       }`}
     >
-      <div className="max-w-[1240px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+      <div className="w-full max-w-[1520px] mx-auto h-full px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-4">
         <a
           href="#inicio"
           onClick={() => handleMobileLinkClick('inicio')}
@@ -77,7 +77,7 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
         <nav
           ref={navContainerRef}
           aria-label="Navegación principal"
-          className="hidden lg:flex items-center gap-2 xl:gap-3 relative py-1"
+          className="hidden lg:flex items-center gap-2 xl:gap-4 relative py-1"
         >
           {indicator.ready && (
             <span
