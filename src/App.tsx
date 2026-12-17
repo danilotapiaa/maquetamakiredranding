@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ClientsMarquee } from './components/ClientsMarquee';
 import { ContactSection } from './components/ContactSection';
@@ -21,6 +21,48 @@ export default function App() {
   const handleSelectPlan = useCallback((planName: string) => {
     setSelectedPlan(planName);
     setPlanPulseTick((prev) => prev + 1);
+  }, []);
+
+  useEffect(() => {
+    const handleInternalAnchorClick = (event: MouseEvent) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+
+      const targetNode = event.target as HTMLElement | null;
+      const anchor = targetNode?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      const rawHref = anchor.getAttribute('href');
+      if (!rawHref || !rawHref.startsWith('#') || rawHref.length <= 1) return;
+
+      const targetId = rawHref.slice(1);
+      const section = document.getElementById(targetId);
+      if (!section) return;
+
+      // Prevent embedded preview environments (<base target="_blank">) from opening a new tab
+      event.preventDefault();
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+      if (targetId === 'inicio') {
+        window.scrollTo({ top: 0, behavior });
+      } else {
+        const navOffset = 64;
+        const top = section.getBoundingClientRect().top + window.scrollY - navOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior });
+      }
+
+      try {
+        window.history.replaceState(null, '', `#${targetId}`);
+      } catch {
+        // Ignore history API restrictions in sandboxed iframes
+      }
+    };
+
+    document.addEventListener('click', handleInternalAnchorClick, true);
+    return () => document.removeEventListener('click', handleInternalAnchorClick, true);
   }, []);
 
   return (

@@ -2,11 +2,11 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { IMAGES, PROMO2_SLIDES } from '../data/makiData';
 import { usePointerParallax } from '../hooks/useInteractiveTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { SafeImage } from './SafeImage';
 
 export function PromoWorkshopSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<'right' | 'left'>('right');
+  const [imgError, setImgError] = useState(false);
   const reveal = useScrollReveal(0.15);
   const { ref: parallaxRef, parallaxHandlers } = usePointerParallax<HTMLDivElement>(16);
 
@@ -119,12 +119,13 @@ export function PromoWorkshopSection() {
             </div>
           </div>
 
-          {/* Right: Signature Frame B (Offset Wireframe Squares + Overlapping Card) (7 cols) */}
+          {/* Right: Signature Frame B (Strict relative isolate z-0 / z-10 / z-20 / z-30 layering) (7 cols) */}
           <div className="lg:col-span-7 relative flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[560px] px-2 pt-4 pb-2 sm:px-0 sm:pt-6 sm:pb-8 sm:pl-16 sm:pr-6">
-              {/* Offset Thin Lime-Green Rounded Square Outline behind subject */}
+            <div className="relative isolate w-full max-w-[600px] px-2 pt-4 pb-4 sm:px-0 sm:pt-6 sm:pb-12 sm:pl-16 sm:pr-6">
+              {/* Layer z-0: Offset Thin Electric-Lime Rounded Square Outline */}
               <div
-                className={`reveal-item reveal-scale ${reveal.isVisible ? 'is-visible' : ''} absolute -top-1 right-0 sm:top-0 sm:right-0 w-[55%] h-[50%] sm:w-[52%] sm:h-[58%] pointer-events-none`}
+                aria-hidden="true"
+                className={`reveal-item reveal-scale ${reveal.isVisible ? 'is-visible' : ''} absolute z-0 pointer-events-none -top-1 right-0 sm:top-0 sm:right-0 w-[55%] h-[50%] sm:w-[52%] sm:h-[58%]`}
               >
                 <div
                   className="w-full h-full transition-transform duration-300 ease-out"
@@ -133,26 +134,48 @@ export function PromoWorkshopSection() {
                       'translate3d(calc(var(--px, 0px) * -0.75), calc(var(--py, 0px) * -0.75), 0)',
                   }}
                 >
-                  <div className="animate-float-soft w-full h-full rounded-xl border-2 border-lime-electric" />
+                  <div className="animate-float-soft w-full h-full rounded-3xl border-2 border-lime-electric" />
                 </div>
               </div>
 
-              {/* Clean Merchant Photo */}
+              {/* Layer z-10: Main Visual Frame (Comunidad Maki POS) */}
               <div
-                className={`reveal-item reveal-delay-1 ${reveal.isVisible ? 'is-visible' : ''} relative z-10 w-full sm:ml-auto sm:w-[86%] aspect-[4/3] rounded-xl overflow-hidden shadow-xl bg-forest-deep`}
+                className={`reveal-item reveal-delay-1 ${reveal.isVisible ? 'is-visible' : ''} relative z-10 w-full sm:ml-auto sm:w-[84%] aspect-[4/3] rounded-3xl overflow-hidden shadow-xl bg-forest-deep border border-dark-outline/50`}
               >
-                <SafeImage
-                  src={IMAGES.promoWorkshopMerchant}
-                  alt="Emprendedor participando en taller virtual Maki POS"
-                  fallbackIcon="groups"
-                  fallbackTitle="Comunidad Maki POS"
-                  className="w-full h-full object-cover object-[50%_18%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03]"
-                />
+                {imgError ? (
+                  <div
+                    role="img"
+                    aria-label="Emprendedor participando en taller virtual Maki POS"
+                    className="w-full h-full bg-gradient-to-br from-forest-deep via-forest-card to-forest-deep text-surface-white p-6 sm:p-7 sm:pl-[46%] flex flex-col items-center sm:items-end justify-center sm:justify-between text-center sm:text-right gap-3"
+                  >
+                    <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-lime-electric/15 border border-lime-electric/40 text-lime-electric inline-flex items-center justify-center shrink-0">
+                      <span className="material-symbols-outlined text-[26px] sm:text-[30px]" aria-hidden="true">
+                        groups
+                      </span>
+                    </span>
+                    <div className="flex flex-col items-center sm:items-end gap-1.5">
+                      <span className="font-title text-title-md text-surface-white">
+                        Comunidad Maki POS
+                      </span>
+                      <span className="font-body text-label-sm text-sage-muted max-w-[22ch] text-pretty">
+                        Sesiones en vivo de facturación, inventario y crecimiento comercial.
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <img
+                    src={IMAGES.promoWorkshopMerchant}
+                    alt="Emprendedor participando en taller virtual Maki POS"
+                    referrerPolicy="no-referrer"
+                    onError={() => setImgError(true)}
+                    className="w-full h-full object-cover object-[50%_18%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03]"
+                  />
+                )}
               </div>
 
-              {/* Overlapping #003B2A Card with Thin White Border & Coral Badge */}
+              {/* Layer z-20: Floating Dark-Green #003B2A Card with Thin White Border & Coral Badge */}
               <div
-                className={`reveal-item reveal-delay-2 ${reveal.isVisible ? 'is-visible' : ''} relative -mt-8 mx-2 sm:mt-0 sm:mx-0 sm:absolute sm:top-10 sm:left-0 z-20 sm:w-[270px]`}
+                className={`reveal-item reveal-delay-2 ${reveal.isVisible ? 'is-visible' : ''} relative z-20 -mt-8 mx-2 sm:mt-0 sm:mx-0 sm:absolute sm:top-10 sm:left-0 sm:w-[265px]`}
               >
                 <div
                   className="transition-transform duration-300 ease-out"
@@ -163,7 +186,7 @@ export function PromoWorkshopSection() {
                 >
                   <div
                     key={`promo-card-${activeSlide.id}`}
-                    className={`bg-forest-deep text-surface-white rounded-xl border border-surface-white/80 p-4 shadow-2xl flex flex-col gap-3 ${
+                    className={`bg-forest-deep text-surface-white rounded-2xl border border-surface-white/80 p-4 shadow-2xl flex flex-col gap-3 ${
                       direction === 'right' ? 'animate-panel-right' : 'animate-panel-left'
                     }`}
                   >
@@ -192,12 +215,12 @@ export function PromoWorkshopSection() {
                 </div>
               </div>
 
-              {/* Floating White Pill with Green Border (makipos.la) */}
+              {/* Layer z-30 (Topmost): Floating White/Emerald Pill Badge (makipos.la) */}
               <div
-                className={`reveal-item reveal-delay-3 ${reveal.isVisible ? 'is-visible' : ''} mt-3 flex justify-center sm:block`}
+                className={`reveal-item reveal-delay-3 ${reveal.isVisible ? 'is-visible' : ''} relative z-30 mt-4 flex justify-center sm:mt-0 sm:block sm:absolute sm:bottom-1 sm:left-8`}
               >
                 <div
-                  className="inline-flex sm:absolute sm:bottom-2 sm:left-8 z-30 transition-transform duration-300 ease-out"
+                  className="inline-flex transition-transform duration-300 ease-out"
                   style={{
                     transform:
                       'translate3d(calc(var(--px, 0px) * 0.9), calc(var(--py, 0px) * -0.55), 0)',

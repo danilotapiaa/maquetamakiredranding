@@ -1,7 +1,7 @@
+import { useState } from 'react';
 import { IMAGES } from '../data/makiData';
 import { usePointerParallax } from '../hooks/useInteractiveTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { SafeImage } from './SafeImage';
 
 interface PromoHardwareSectionProps {
   onSelectPlan: (planName: string) => void;
@@ -15,6 +15,7 @@ const PROMO_BULLETS = [
 ];
 
 export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps) {
+  const [imgError, setImgError] = useState(false);
   const reveal = useScrollReveal(0.15);
   const { ref: parallaxRef, parallaxHandlers } = usePointerParallax<HTMLDivElement>(18);
 
@@ -29,15 +30,16 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
           {...parallaxHandlers}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
         >
-          {/* Left: Signature Frame A (Stepped Square + Rectangle Mask) with layered reveal & pointer parallax */}
+          {/* Left: Signature Frame A (Strict relative isolate z-0 / z-10 / z-30 layering) */}
           <div className="lg:col-span-6 relative flex justify-center">
-            <div className="relative w-full max-w-[300px] sm:max-w-[400px] lg:max-w-[460px] mx-auto pt-4 pb-6 pr-4 sm:pr-6">
-              {/* Solid Emerald Backing Block */}
+            <div className="relative isolate w-full max-w-[330px] sm:max-w-[420px] lg:max-w-[460px] mx-auto pt-6 pb-8 pl-3 pr-5 sm:pl-4 sm:pr-7">
+              {/* Layer z-0: Solid Emerald #13D066 Geometric Backing Shape */}
               <div
-                className={`reveal-item reveal-scale ${reveal.isVisible ? 'is-visible' : ''} absolute top-0 right-0 w-[68%] h-[92%]`}
+                aria-hidden="true"
+                className={`reveal-item reveal-scale ${reveal.isVisible ? 'is-visible' : ''} absolute z-0 pointer-events-none top-0 right-0 w-[72%] h-[88%]`}
               >
                 <div
-                  className="w-full h-full bg-emerald-brand rounded-xl transition-transform duration-300 ease-out"
+                  className="w-full h-full bg-emerald-brand rounded-3xl transition-transform duration-300 ease-out"
                   style={{
                     transform:
                       'translate3d(calc(var(--px, 0px) * -0.7), calc(var(--py, 0px) * -0.7), 0)',
@@ -45,24 +47,44 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                 />
               </div>
 
-              {/* Stepped Silhouette Photo Frame */}
+              {/* Layer z-10: Clean Rounded Visual Frame (no harsh top-left cutout artifact) */}
               <div
-                className={`reveal-item reveal-delay-1 ${reveal.isVisible ? 'is-visible' : ''} relative z-10 w-[90%] aspect-[4/5]`}
+                className={`reveal-item reveal-delay-1 ${reveal.isVisible ? 'is-visible' : ''} relative z-10 w-[92%] aspect-[4/5]`}
               >
-                <div className="w-full h-full p6-stepped-mask rounded-lg overflow-hidden shadow-2xl bg-forest-deep">
-                  <SafeImage
-                    src={IMAGES.promoHardwareMerchant}
-                    alt="Emprendedor recibiendo su kit de punto de venta Maki POS"
-                    fallbackIcon="inventory_2"
-                    fallbackTitle="Kit Emprendedor Maki"
-                    className="w-full h-full object-cover object-[50%_15%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03]"
-                  />
+                <div className="w-full h-full rounded-3xl overflow-hidden shadow-2xl bg-forest-deep border border-dark-outline/40">
+                  {imgError ? (
+                    <div
+                      role="img"
+                      aria-label="Emprendedor recibiendo su kit de punto de venta Maki POS"
+                      className="w-full h-full bg-gradient-to-br from-forest-deep via-forest-card to-forest-deep text-surface-white px-7 py-16 flex flex-col items-center justify-center gap-3 text-center"
+                    >
+                      <span className="w-14 h-14 rounded-full bg-lime-electric/15 border border-lime-electric/40 text-lime-electric inline-flex items-center justify-center shrink-0">
+                        <span className="material-symbols-outlined text-[30px]" aria-hidden="true">
+                          inventory_2
+                        </span>
+                      </span>
+                      <span className="font-title text-title-md text-surface-white">
+                        Kit Emprendedor Maki
+                      </span>
+                      <span className="font-body text-label-sm text-sage-muted max-w-[24ch] text-pretty">
+                        Emprendedor recibiendo su kit de punto de venta Maki POS
+                      </span>
+                    </div>
+                  ) : (
+                    <img
+                      src={IMAGES.promoHardwareMerchant}
+                      alt="Emprendedor recibiendo su kit de punto de venta Maki POS"
+                      referrerPolicy="no-referrer"
+                      onError={() => setImgError(true)}
+                      className="w-full h-full object-cover object-[50%_15%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03]"
+                    />
+                  )}
                 </div>
               </div>
 
-              {/* 3 Floating Lime Pill Tags with staggered entrance & parallax separation */}
+              {/* Layer z-30: 3 Floating Electric-Lime Pills anchored cleanly on safe outer edges */}
               <div
-                className={`reveal-item reveal-delay-2 ${reveal.isVisible ? 'is-visible' : ''} absolute top-[24%] left-1 sm:left-0 z-20`}
+                className={`reveal-item reveal-delay-2 ${reveal.isVisible ? 'is-visible' : ''} absolute top-2 left-0 sm:top-3 sm:-left-1 z-30`}
               >
                 <span
                   className="inline-block transition-transform duration-300 ease-out"
@@ -71,14 +93,14 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                       'translate3d(calc(var(--px, 0px) * 0.9), calc(var(--py, 0px) * 0.8), 0)',
                   }}
                 >
-                  <span className="animate-float-soft inline-block px-3 py-1 text-[11px] sm:px-5 sm:py-2 sm:text-xs rounded-full bg-lime-electric text-forest-deep font-label tracking-wider shadow-lg">
+                  <span className="animate-float-soft inline-block px-3.5 py-1.5 text-[11px] sm:px-5 sm:py-2 sm:text-xs rounded-full bg-lime-electric text-forest-deep font-label tracking-wider shadow-lg">
                     OPTIMIZA
                   </span>
                 </span>
               </div>
 
               <div
-                className={`reveal-item reveal-delay-3 ${reveal.isVisible ? 'is-visible' : ''} absolute top-[54%] left-[34%] sm:left-[38%] z-20`}
+                className={`reveal-item reveal-delay-3 ${reveal.isVisible ? 'is-visible' : ''} absolute top-11 right-0 sm:top-14 sm:-right-1 z-30`}
               >
                 <span
                   className="inline-block transition-transform duration-300 ease-out"
@@ -87,14 +109,14 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                       'translate3d(calc(var(--px, 0px) * -0.55), calc(var(--py, 0px) * 0.65), 0)',
                   }}
                 >
-                  <span className="animate-float-soft-delayed inline-block px-3 py-1 text-[11px] sm:px-5 sm:py-2 sm:text-xs rounded-full bg-lime-electric text-forest-deep font-label tracking-wider shadow-lg">
+                  <span className="animate-float-soft-delayed inline-block px-3.5 py-1.5 text-[11px] sm:px-5 sm:py-2 sm:text-xs rounded-full bg-lime-electric text-forest-deep font-label tracking-wider shadow-lg">
                     CRECE
                   </span>
                 </span>
               </div>
 
               <div
-                className={`reveal-item reveal-delay-4 ${reveal.isVisible ? 'is-visible' : ''} absolute bottom-[12%] right-1 sm:right-0 z-20`}
+                className={`reveal-item reveal-delay-4 ${reveal.isVisible ? 'is-visible' : ''} absolute bottom-2 right-1 sm:bottom-3 sm:right-2 z-30`}
               >
                 <span
                   className="inline-block transition-transform duration-300 ease-out"
@@ -103,7 +125,7 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                       'translate3d(calc(var(--px, 0px) * 0.75), calc(var(--py, 0px) * -0.65), 0)',
                   }}
                 >
-                  <span className="animate-float-soft inline-block px-3 py-1 text-[11px] sm:px-5 sm:py-2 sm:text-xs rounded-full bg-lime-electric text-forest-deep font-label tracking-wider shadow-lg">
+                  <span className="animate-float-soft inline-block px-3.5 py-1.5 text-[11px] sm:px-5 sm:py-2 sm:text-xs rounded-full bg-lime-electric text-forest-deep font-label tracking-wider shadow-lg">
                     GESTIONA
                   </span>
                 </span>

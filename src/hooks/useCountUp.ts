@@ -6,67 +6,135 @@ interface UseCountUpOptions {
   decimals?: number;
   prefix?: string;
   suffix?: string;
+  trigger?: boolean;
+}
+
+function getPrefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 }
 
 export function useCountUp({
   target,
-  duration = 1400,
+  duration = 1200,
   decimals = 0,
   prefix = '',
   suffix = '',
+  trigger = false,
 }: UseCountUpOptions) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const [value, setValue] = useState(0);
+  const hasStartedRef = useRef(false);
+  const hasCompletedRef = useRef(false);
+  const startTimeRef = useRef<number | null>(null);
+  const rafIdRef = useRef<number | null>(null);
+  const isMountedRef = useRef(true);
+
+  const [value, setValue] = useState<number>(() => (getPrefersReducedMotion() ? target : 0));
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (rafIdRef.current !== null) {
+        window.cancelAnimationFrame(rafIdRef.current);
+        rafIdRef.current = null;
+      }
+    };
+  }, []);
 
-    if (
-      typeof window === 'undefined' ||
-      !('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+  useEffect(() => {
+    if (hasCompletedRef.current) {
       setValue(target);
       return;
     }
 
-    let rafId = 0;
+    if (
+      typeof window === 'undefined' ||
+      !('IntersectionObserver' in window) ||
+      getPrefersReducedMotion()
+    ) {
+      hasStartedRef.current = true;
+      hasCompletedRef.current = true;
+      setValue(target);
+      return;
+    }
+
+    const runAnimation = () => {
+      if (hasCompletedRef.current) {
+        setValue(target);
+        return;
+      }
+
+      hasStartedRef.current = true;
+
+      if (rafIdRef.current !== null) {
+        return;
+      }
+
+      if (startTimeRef.current === null) {
+        startTimeRef.current = performance.now();
+      }
+
+      const tick = (now: number) => {
+        if (!isMountedRef.current) return;
+
+        const elapsed = Math.max(0, now - (startTimeRef.current ?? now));
+        const progress = Math.min(1, elapsed / duration);
+
+        if (progress >= 1) {
+          hasCompletedRef.current = true;
+          rafIdRef.current = null;
+          setValue(target);
+          return;
+        }
+
+        // Ease-out quartic curve for smooth deceleration
+        const eased = 1 - Math.pow(1 - progress, 4);
+        setValue(target * eased);
+        rafIdRef.current = window.requestAnimationFrame(tick);
+      };
+
+      rafIdRef.current = window.requestAnimationFrame(tick);
+    };
+
+    // If already started (e.g. fast scroll or React re-render), ensure the loop keeps running to completion
+    if (hasStartedRef.current || trigger) {
+      runAnimation();
+      return;
+    }
+
+    const el = ref.current;
+    if (!el) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            const start = performance.now();
-            const tick = (now: number) => {
-              const elapsed = now - start;
-              const progress = Math.min(elapsed / duration, 1);
-              // Ease-out quartic curve for smooth Apple-like deceleration
-              const eased = 1 - Math.pow(1 - progress, 4);
-              const nextVal = target * eased;
-              setValue(progress < 1 ? nextVal : target);
-              if (progress < 1) {
-                rafId = window.requestAnimationFrame(tick);
-              }
-            };
-            rafId = window.requestAnimationFrame(tick);
-            observer.unobserve(entry.target);
+            observer.disconnect();
+            runAnimation();
+            break;
           }
         }
       },
-      { threshold: 0.35 },
+      { threshold: 0.1 },
     );
 
     observer.observe(el);
+
+    // Only disconnect the observer on effect cleanup; never cancel an active count-up RAF mid-flight
     return () => {
       observer.disconnect();
-      if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [target, duration]);
+  }, [target, duration, trigger]);
 
+  const displayNumber = hasCompletedRef.current ? target : value;
   const formattedNumber =
     decimals > 0
-      ? value.toFixed(decimals)
-      : Math.round(value).toLocaleString('en-US');
+      ? displayNumber.toFixed(decimals)
+      : Math.round(displayNumber).toLocaleString('en-US');
 
   return {
     ref,

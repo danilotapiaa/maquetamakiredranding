@@ -15,7 +15,13 @@ interface KpiCardProps {
 }
 
 function KpiCard({ target, suffix, decimals = 0, label, delayClass, isVisible }: KpiCardProps) {
-  const { ref: countRef, displayValue } = useCountUp({ target, suffix, decimals, duration: 1400 });
+  const { ref: countRef, displayValue } = useCountUp({
+    target,
+    suffix,
+    decimals,
+    duration: 1200,
+    trigger: isVisible,
+  });
   const { ref: tiltRef, tiltHandlers } = useInteractiveTilt<HTMLDivElement>({
     maxTilt: 3.2,
     enableTilt: true,
