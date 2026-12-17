@@ -1,9 +1,49 @@
-import { INTEGRATIONS } from '../data/makiData';
+import type { CSSProperties } from 'react';
+import { INTEGRATIONS, IntegrationItem } from '../data/makiData';
+import { useInteractiveTilt } from '../hooks/useInteractiveTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+
+function IntegrationCard({
+  item,
+  index,
+  isVisible,
+}: {
+  item: IntegrationItem;
+  index: number;
+  isVisible: boolean;
+}) {
+  const { ref: cardRef, tiltHandlers } = useInteractiveTilt<HTMLElement>({
+    enableTilt: false,
+  });
+
+  return (
+    <div
+      style={{ '--reveal-delay': `${index * 55}ms` } as CSSProperties}
+      className={`reveal-item ${isVisible ? 'is-visible' : ''} h-full`}
+    >
+      <article
+        ref={cardRef}
+        {...tiltHandlers}
+        className="spotlight-card group bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2 h-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-lime-electric/75 hover:shadow-[0_12px_28px_rgba(19,208,102,0.18)]"
+      >
+        <span
+          className="material-symbols-outlined text-lime-electric text-[26px] w-fit transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(187,244,59,0.55)]"
+          aria-hidden="true"
+        >
+          {item.icon}
+        </span>
+        <h3 className="font-title text-title-md text-surface-white transition-colors duration-200 group-hover:text-lime-electric">
+          {item.title}
+        </h3>
+        <p className="font-body text-label-sm text-sage-muted text-pretty">{item.desc}</p>
+      </article>
+    </div>
+  );
+}
 
 export function IntegrationsSection() {
   const headerReveal = useScrollReveal();
-  const gridReveal = useScrollReveal();
+  const gridReveal = useScrollReveal(0.1);
 
   return (
     <section id="integraciones" className="bg-forest-deep text-surface-white py-10 sm:py-14 lg:py-16">
@@ -25,19 +65,15 @@ export function IntegrationsSection() {
 
         <div
           ref={gridReveal.ref}
-          className={`reveal-item ${gridReveal.isVisible ? 'is-visible' : ''} grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md`}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md"
         >
-          {INTEGRATIONS.map((item) => (
-            <article
+          {INTEGRATIONS.map((item, idx) => (
+            <IntegrationCard
               key={item.title}
-              className="bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2 transition-transform duration-state-change hover:-translate-y-1"
-            >
-              <span className="material-symbols-outlined text-lime-electric text-[26px]" aria-hidden="true">
-                {item.icon}
-              </span>
-              <h3 className="font-title text-title-md text-surface-white">{item.title}</h3>
-              <p className="font-body text-label-sm text-sage-muted text-pretty">{item.desc}</p>
-            </article>
+              item={item}
+              index={idx}
+              isVisible={gridReveal.isVisible}
+            />
           ))}
         </div>
       </div>

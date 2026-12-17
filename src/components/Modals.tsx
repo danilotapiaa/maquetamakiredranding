@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
+import { MAKI_BRAND_ASSETS } from './MakiLogo';
 
 export type ActiveModal = 'login' | 'privacidad' | 'terminos' | null;
 
@@ -53,18 +54,26 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 bg-forest-deep/75 backdrop-blur-sm flex items-center justify-center p-4"
+      className="animate-modal-backdrop fixed inset-0 z-50 bg-forest-deep/75 backdrop-blur-sm flex items-center justify-center p-4"
     >
       {activeModal === 'login' && (
-        <div className="bg-surface-white rounded-xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-light-outline">
+        <div className="animate-modal-panel bg-surface-white rounded-xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-light-outline">
           <div className="flex items-center justify-between gap-3 mb-4">
-            <h2 id="login-modal-title" className="font-headline text-title-lg text-forest-deep">
-              Ingresar a Maki POS
-            </h2>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <img
+                src={MAKI_BRAND_ASSETS.isotipo}
+                alt=""
+                aria-hidden="true"
+                className="w-8 h-8 object-contain rounded-[8px] shrink-0"
+              />
+              <h2 id="login-modal-title" className="font-headline text-title-lg text-forest-deep truncate">
+                Ingresar a Maki POS
+              </h2>
+            </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-10 h-10 rounded-full bg-surface-neutral text-forest-deep inline-flex items-center justify-center hover:bg-surface-mint cursor-pointer shrink-0"
+              className="w-10 h-10 rounded-full bg-surface-neutral text-forest-deep inline-flex items-center justify-center hover:bg-surface-mint transition-colors cursor-pointer shrink-0"
               aria-label="Cerrar modal"
             >
               <span className="material-symbols-outlined">close</span>
@@ -82,7 +91,7 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
                 placeholder="usuario@tuempresa.com"
-                className="w-full text-base rounded-md border border-light-outline px-4 py-2.5 text-forest-deep focus:outline-none focus:border-forest-deep focus:ring-2 focus:ring-forest-deep/20"
+                className="w-full text-base rounded-md border border-light-outline px-4 py-2.5 text-forest-deep transition-all duration-200 focus:outline-none focus:border-forest-deep focus:ring-3 focus:ring-lime-electric/45"
               />
             </div>
             <div>
@@ -96,17 +105,21 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
                 value={loginPass}
                 onChange={(e) => setLoginPass(e.target.value)}
                 placeholder="••••••••"
-                className="w-full text-base rounded-md border border-light-outline px-4 py-2.5 text-forest-deep focus:outline-none focus:border-forest-deep focus:ring-2 focus:ring-forest-deep/20"
+                className="w-full text-base rounded-md border border-light-outline px-4 py-2.5 text-forest-deep transition-all duration-200 focus:outline-none focus:border-forest-deep focus:ring-3 focus:ring-lime-electric/45"
               />
             </div>
             {loginStatus && (
-              <p className="font-body text-label-sm text-forest-deep bg-surface-mint px-3 py-2 rounded-md">
-                {loginStatus}
+              <p className="animate-modal-panel font-body text-label-sm text-forest-deep bg-surface-mint px-3 py-2 rounded-md flex items-center gap-2">
+                <span
+                  className="inline-block w-3.5 h-3.5 rounded-full border-2 border-forest-deep border-t-transparent animate-spin shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{loginStatus}</span>
               </p>
             )}
             <button
               type="submit"
-              className="min-h-[44px] w-full py-3 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg cursor-pointer hover:opacity-95 transition-opacity"
+              className="btn-sheen min-h-[44px] w-full py-3 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg cursor-pointer transition-transform duration-200 hover:scale-[1.01] active:scale-[0.99]"
             >
               Acceder al panel
             </button>
@@ -115,7 +128,7 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
       )}
 
       {activeModal === 'privacidad' && (
-        <div className="bg-surface-white rounded-xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-light-outline">
+        <div className="animate-modal-panel bg-surface-white rounded-xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-light-outline">
           <div className="flex items-center justify-between gap-3 mb-4">
             <h2 id="priv-modal-title" className="font-headline text-title-lg text-forest-deep">
               Políticas de Privacidad
@@ -123,7 +136,7 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
             <button
               type="button"
               onClick={onClose}
-              className="w-10 h-10 rounded-full bg-surface-neutral text-forest-deep inline-flex items-center justify-center hover:bg-surface-mint cursor-pointer shrink-0"
+              className="w-10 h-10 rounded-full bg-surface-neutral text-forest-deep inline-flex items-center justify-center hover:bg-surface-mint transition-colors cursor-pointer shrink-0"
               aria-label="Cerrar modal"
             >
               <span className="material-symbols-outlined">close</span>
@@ -135,7 +148,7 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-6 py-2.5 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg cursor-pointer"
+            className="min-h-[44px] px-6 py-2.5 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg cursor-pointer transition-transform duration-200 hover:scale-[1.02]"
           >
             Entendido
           </button>
@@ -143,7 +156,7 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
       )}
 
       {activeModal === 'terminos' && (
-        <div className="bg-surface-white rounded-xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-light-outline">
+        <div className="animate-modal-panel bg-surface-white rounded-xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-light-outline">
           <div className="flex items-center justify-between gap-3 mb-4">
             <h2 id="term-modal-title" className="font-headline text-title-lg text-forest-deep">
               Términos y Condiciones
@@ -151,7 +164,7 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
             <button
               type="button"
               onClick={onClose}
-              className="w-10 h-10 rounded-full bg-surface-neutral text-forest-deep inline-flex items-center justify-center hover:bg-surface-mint cursor-pointer shrink-0"
+              className="w-10 h-10 rounded-full bg-surface-neutral text-forest-deep inline-flex items-center justify-center hover:bg-surface-mint transition-colors cursor-pointer shrink-0"
               aria-label="Cerrar modal"
             >
               <span className="material-symbols-outlined">close</span>
@@ -163,7 +176,7 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] px-6 py-2.5 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg cursor-pointer"
+            className="min-h-[44px] px-6 py-2.5 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg cursor-pointer transition-transform duration-200 hover:scale-[1.02]"
           >
             Cerrar
           </button>

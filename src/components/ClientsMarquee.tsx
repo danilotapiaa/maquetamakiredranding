@@ -15,17 +15,20 @@ export function ClientsMarquee() {
         </span>
       </div>
 
-      {/* Dual-Row Marquee */}
-      <div className="marquee-wrapper flex flex-col gap-gutter-sm">
-        {/* Row 1: Client Logo Cards */}
-        <div className="marquee-track-left gap-gutter-md">
+      {/* Dual-Row Marquee with soft left/right gradient edge masks */}
+      <div className="marquee-wrapper marquee-fade-mask flex flex-col gap-gutter-sm py-1">
+        {/* Row 1: Interactive Client Logo Cards */}
+        <div className="marquee-track-left gap-gutter-md py-1">
           <div className="flex items-center gap-gutter-md pr-gutter-md">
             {CLIENT_LOGOS.map((client) => (
               <div
                 key={client.name}
-                className="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5 shrink-0"
+                className="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5 shrink-0 opacity-80 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 hover:-translate-y-1 hover:bg-surface-white hover:border-lime-electric hover:shadow-[0_6px_18px_rgba(187,244,59,0.28)]"
               >
-                <span className={`w-2.5 h-2.5 rounded-full ${client.dotColorClass}`} aria-hidden="true" />
+                <span
+                  className={`w-2.5 h-2.5 rounded-full ${client.dotColorClass}`}
+                  aria-hidden="true"
+                />
                 <span className="font-title text-title-md text-forest-deep whitespace-nowrap">
                   {client.name}
                 </span>
@@ -36,7 +39,7 @@ export function ClientsMarquee() {
             {CLIENT_LOGOS.map((client) => (
               <div
                 key={`${client.name}-dup`}
-                className="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5 shrink-0"
+                className="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5 shrink-0 opacity-80 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 hover:-translate-y-1 hover:bg-surface-white hover:border-lime-electric hover:shadow-[0_6px_18px_rgba(187,244,59,0.28)]"
               >
                 <span className={`w-2.5 h-2.5 rounded-full ${client.dotColorClass}`} />
                 <span className="font-title text-title-md text-forest-deep whitespace-nowrap">
@@ -48,15 +51,15 @@ export function ClientsMarquee() {
         </div>
 
         {/* Row 2: Industry Vertical Pills */}
-        <div className="marquee-track-right gap-gutter-sm">
+        <div className="marquee-track-right gap-gutter-sm py-1">
           <div className="flex items-center gap-gutter-sm pr-gutter-sm">
             {INDUSTRY_VERTICALS.map((item) => (
               <span
                 key={item.label}
-                className={`px-4 py-1.5 rounded-full font-label text-label-sm whitespace-nowrap shrink-0 ${
+                className={`px-4 py-1.5 rounded-full font-label text-label-sm whitespace-nowrap shrink-0 opacity-85 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(19,208,102,0.18)] ${
                   item.variant === 'mint'
-                    ? 'bg-surface-mint text-forest-deep'
-                    : 'bg-surface-neutral border border-light-outline text-forest-deep'
+                    ? 'bg-surface-mint text-forest-deep border border-transparent hover:border-emerald-brand/50'
+                    : 'bg-surface-neutral border border-light-outline text-forest-deep hover:border-lime-electric hover:bg-surface-white'
                 }`}
               >
                 {item.label}
@@ -67,10 +70,10 @@ export function ClientsMarquee() {
             {INDUSTRY_VERTICALS.map((item) => (
               <span
                 key={`${item.label}-dup`}
-                className={`px-4 py-1.5 rounded-full font-label text-label-sm whitespace-nowrap shrink-0 ${
+                className={`px-4 py-1.5 rounded-full font-label text-label-sm whitespace-nowrap shrink-0 opacity-85 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(19,208,102,0.18)] ${
                   item.variant === 'mint'
-                    ? 'bg-surface-mint text-forest-deep'
-                    : 'bg-surface-neutral border border-light-outline text-forest-deep'
+                    ? 'bg-surface-mint text-forest-deep border border-transparent hover:border-emerald-brand/50'
+                    : 'bg-surface-neutral border border-light-outline text-forest-deep hover:border-lime-electric hover:bg-surface-white'
                 }`}
               >
                 {item.label}

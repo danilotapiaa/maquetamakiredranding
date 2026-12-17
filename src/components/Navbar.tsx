@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { MakiLogo } from './MakiLogo';
+import { useScrollProgress } from '../hooks/useScrollProgress';
 
 interface NavbarProps {
   onOpenLogin: () => void;
@@ -12,32 +13,33 @@ const NAV_ITEMS = [
   { id: 'planes', label: 'Planes' },
   { id: 'integraciones', label: 'Integraciones' },
   { id: 'contacto', label: 'Contacto' },
-];
+] as const;
+
+const NAV_IDS = NAV_ITEMS.map((item) => item.id);
 
 export function Navbar({ onOpenLogin }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('inicio');
+  const { progress, isScrolled, activeSection, setActiveSection } = useScrollProgress(NAV_IDS, 24);
+
+  const navContainerRef = useRef<HTMLElement | null>(null);
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
+
+  const updateIndicator = useCallback(() => {
+    const activeEl = linkRefs.current[activeSection];
+    if (!activeEl) return;
+    setIndicator({
+      left: activeEl.offsetLeft,
+      width: activeEl.offsetWidth,
+      ready: true,
+    });
+  }, [activeSection]);
 
   useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      Boolean,
-    ) as HTMLElement[];
-    if (sections.length === 0 || !('IntersectionObserver' in window)) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-40% 0px -50% 0px', threshold: 0.01 },
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
-  }, []);
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [updateIndicator]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -54,28 +56,54 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
   };
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 h-16 bg-forest-deep/95 backdrop-blur-md border-b border-dark-outline transition-colors duration-state-change">
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] border-b ${
+        isScrolled
+          ? 'h-[60px] bg-forest-deep/96 backdrop-blur-xl border-dark-outline/90 shadow-[0_8px_28px_rgba(0,18,12,0.34)]'
+          : 'h-16 bg-forest-deep/88 backdrop-blur-md border-dark-outline/60'
+      }`}
+    >
       <div className="max-w-[1240px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
         <a
           href="#inicio"
           onClick={() => handleMobileLinkClick('inicio')}
-          className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-electric rounded-sm"
+          className="shrink-0 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-electric rounded-sm"
           aria-label="Maki POS Inicio"
         >
           <MakiLogo variant="header" />
         </a>
 
-        <nav aria-label="Navegación principal" className="hidden lg:flex items-center gap-7 xl:gap-8">
+        {/* Center Navigation Links with gliding active pill/underline */}
+        <nav
+          ref={navContainerRef}
+          aria-label="Navegación principal"
+          className="hidden lg:flex items-center gap-2 xl:gap-3 relative py-1"
+        >
+          {indicator.ready && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 bottom-0 left-0 rounded-full bg-forest-card/85 border border-lime-electric/25 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              style={{
+                width: `${indicator.width}px`,
+                transform: `translate3d(${indicator.left}px, 0, 0)`,
+              }}
+            >
+              <span className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-lime-electric to-emerald-brand" />
+            </span>
+          )}
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
                 key={item.id}
+                ref={(el) => {
+                  linkRefs.current[item.id] = el;
+                }}
                 href={`#${item.id}`}
                 onClick={() => setActiveSection(item.id)}
-                className={`font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ${
+                className={`relative z-10 px-3.5 py-1.5 rounded-full font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-200 ${
                   isActive
-                    ? 'text-lime-electric hover:text-lime-electric'
+                    ? 'text-lime-electric'
                     : 'text-sage-muted hover:text-surface-white'
                 }`}
               >
@@ -85,81 +113,115 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
           })}
         </nav>
 
+        {/* Right Actions (2 exact buttons) */}
         <div className="hidden md:flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenLogin}
-            className="inline-flex items-center justify-center px-4 lg:px-5 py-2 rounded-full border border-dark-outline text-surface-white font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change hover:bg-forest-card cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-electric"
+            className="inline-flex items-center justify-center px-4 lg:px-5 py-2 rounded-full border border-dark-outline text-surface-white font-label text-label-lg whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-forest-card hover:border-sage-muted/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-electric"
           >
             Ingresar
           </button>
           <a
             href="#contacto"
-            className="inline-flex items-center justify-center px-4 lg:px-5 py-2 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-white"
+            className="btn-sheen inline-flex items-center justify-center px-4 lg:px-5 py-2 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-white"
           >
             Agendar Demo
           </a>
         </div>
 
+        {/* Mobile Menu Toggle */}
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
           aria-expanded={mobileMenuOpen}
-          className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-forest-card text-surface-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-electric"
+          className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-forest-card text-surface-white cursor-pointer transition-transform duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-electric"
         >
-          <span className="material-symbols-outlined">
+          <span className="material-symbols-outlined transition-transform duration-200">
             {mobileMenuOpen ? 'close' : 'menu'}
           </span>
         </button>
       </div>
 
-      {mobileMenuOpen && (
-        <>
-          <div
-            aria-hidden="true"
-            onClick={() => setMobileMenuOpen(false)}
-            className="lg:hidden fixed inset-0 top-16 z-40 bg-forest-deep/50 backdrop-blur-[2px]"
-          />
-          <div className="lg:hidden fixed inset-x-0 top-16 z-50 bg-forest-deep border-b border-dark-outline px-4 sm:px-6 py-4 max-h-[calc(100dvh-64px)] overflow-y-auto shadow-2xl">
-            <nav aria-label="Menú móvil" className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={() => handleMobileLinkClick(item.id)}
-                  className={`min-h-[44px] flex items-center px-3 rounded-md font-label text-label-lg transition-colors ${
-                    activeSection === item.id
-                      ? 'text-lime-electric bg-forest-card/60'
-                      : 'text-sage-muted hover:text-surface-white hover:bg-forest-card/40'
-                  }`}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-            <div className="grid grid-cols-2 gap-2.5 pt-4 mt-3 border-t border-dark-outline">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenLogin();
-                }}
-                className="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-dark-outline text-surface-white font-label text-label-lg hover:bg-forest-card transition-colors cursor-pointer"
-              >
-                Ingresar
-              </button>
-              <a
-                href="#contacto"
-                onClick={() => handleMobileLinkClick('contacto')}
-                className="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg text-center"
-              >
-                Agendar Demo
-              </a>
-            </div>
-          </div>
-        </>
-      )}
+      {/* 2px Scroll Progress Bar along bottom edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 inset-x-0 h-[2px] bg-transparent overflow-hidden"
+      >
+        <div
+          className="h-full w-full origin-left bg-gradient-to-r from-lime-electric to-emerald-brand transition-transform duration-75 ease-out will-change-transform"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </div>
+
+      {/* Animated Mobile Drawer Backdrop */}
+      <div
+        aria-hidden="true"
+        onClick={() => setMobileMenuOpen(false)}
+        className={`lg:hidden fixed inset-0 top-16 z-40 bg-forest-deep/55 backdrop-blur-[2px] transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      />
+
+      {/* Animated Mobile Drawer */}
+      <div
+        aria-hidden={!mobileMenuOpen}
+        className={`lg:hidden fixed inset-x-0 top-16 z-50 bg-forest-deep border-b border-dark-outline px-4 sm:px-6 py-4 max-h-[calc(100dvh-64px)] overflow-y-auto shadow-2xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          mobileMenuOpen
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 -translate-y-3 pointer-events-none'
+        }`}
+      >
+        <nav aria-label="Menú móvil" className="flex flex-col gap-1">
+          {NAV_ITEMS.map((item, idx) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              tabIndex={mobileMenuOpen ? 0 : -1}
+              onClick={() => handleMobileLinkClick(item.id)}
+              style={{
+                transitionDelay: mobileMenuOpen ? `${idx * 35}ms` : '0ms',
+              }}
+              className={`min-h-[44px] flex items-center px-3 rounded-md font-label text-label-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                mobileMenuOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2'
+              } ${
+                activeSection === item.id
+                  ? 'text-lime-electric bg-forest-card/70'
+                  : 'text-sage-muted hover:text-surface-white hover:bg-forest-card/40'
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <div
+          style={{ transitionDelay: mobileMenuOpen ? '210ms' : '0ms' }}
+          className={`grid grid-cols-2 gap-2.5 pt-4 mt-3 border-t border-dark-outline transition-all duration-300 ${
+            mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
+          }`}
+        >
+          <button
+            type="button"
+            tabIndex={mobileMenuOpen ? 0 : -1}
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenLogin();
+            }}
+            className="min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-full border border-dark-outline text-surface-white font-label text-label-lg hover:bg-forest-card transition-colors cursor-pointer"
+          >
+            Ingresar
+          </button>
+          <a
+            href="#contacto"
+            tabIndex={mobileMenuOpen ? 0 : -1}
+            onClick={() => handleMobileLinkClick('contacto')}
+            className="btn-sheen min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg text-center"
+          >
+            Agendar Demo
+          </a>
+        </div>
+      </div>
     </header>
   );
 }

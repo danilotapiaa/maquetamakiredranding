@@ -1,9 +1,10 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { PLAN_OPTIONS } from '../data/makiData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface ContactSectionProps {
   selectedPlan: string;
+  planPulseTick: number;
   onChangeSelectedPlan: (plan: string) => void;
 }
 
@@ -14,7 +15,11 @@ interface FormErrors {
   telefono?: string;
 }
 
-export function ContactSection({ selectedPlan, onChangeSelectedPlan }: ContactSectionProps) {
+export function ContactSection({
+  selectedPlan,
+  planPulseTick,
+  onChangeSelectedPlan,
+}: ContactSectionProps) {
   const reveal = useScrollReveal();
   const [nombre, setNombre] = useState('');
   const [empresa, setEmpresa] = useState('');
@@ -22,7 +27,22 @@ export function ContactSection({ selectedPlan, onChangeSelectedPlan }: ContactSe
   const [telefono, setTelefono] = useState('');
   const [mensaje, setMensaje] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedPlan, setSubmittedPlan] = useState<string | null>(null);
+  const [isPlanPulsing, setIsPlanPulsing] = useState(false);
+
+  useEffect(() => {
+    if (planPulseTick === 0) return;
+    setIsPlanPulsing(false);
+    const rafId = window.requestAnimationFrame(() => {
+      setIsPlanPulsing(true);
+    });
+    const timer = window.setTimeout(() => setIsPlanPulsing(false), 1200);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timer);
+    };
+  }, [planPulseTick]);
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -40,6 +60,8 @@ export function ContactSection({ selectedPlan, onChangeSelectedPlan }: ContactSe
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -47,12 +69,19 @@ export function ContactSection({ selectedPlan, onChangeSelectedPlan }: ContactSe
     }
 
     setErrors({});
-    setSubmittedPlan(selectedPlan);
-    setNombre('');
-    setEmpresa('');
-    setCorreo('');
-    setTelefono('');
-    setMensaje('');
+    setSubmittedPlan(null);
+    setIsSubmitting(true);
+
+    const chosenPlan = selectedPlan;
+    window.setTimeout(() => {
+      setIsSubmitting(false);
+      setSubmittedPlan(chosenPlan);
+      setNombre('');
+      setEmpresa('');
+      setCorreo('');
+      setTelefono('');
+      setMensaje('');
+    }, 650);
   };
 
   return (
@@ -110,7 +139,7 @@ export function ContactSection({ selectedPlan, onChangeSelectedPlan }: ContactSe
                 href="https://wa.me/593990765575"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-emerald-brand text-forest-deep font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-state-change hover:scale-[1.02]"
+                className="btn-sheen min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-emerald-brand text-forest-deep font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
               >
                 <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                   chat
@@ -120,9 +149,11 @@ export function ContactSection({ selectedPlan, onChangeSelectedPlan }: ContactSe
             </div>
           </div>
 
-          {/* Right Lead-Capture Form (7 cols) */}
+          {/* Right Lead-Capture Form (Clientify) (7 cols) */}
           <div className="lg:col-span-7">
             <form
+              id="clientify-lead-form"
+              data-clientify-endpoint="https://api.clientify.net/web-marketing"
               onSubmit={handleSubmit}
               noValidate
               className="bg-surface-neutral border border-light-outline rounded-xl p-5 sm:p-6 md:p-8 flex flex-col gap-4 shadow-sm"
@@ -143,7 +174,7 @@ export function ContactSection({ selectedPlan, onChangeSelectedPlan }: ContactSe
                       if (errors.nombre) setErrors((prev) => ({ ...prev, nombre: undefined }));
                     }}
                     placeholder="Ej. Valeria Mendoza"
-                    className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 focus:outline-none focus:border-forest-deep focus:ring-2 focus:ring-forest-deep/20"
+                    className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 transition-all duration-200 focus:outline-none focus:border-forest-deep focus:ring-3 focus:ring-lime-electric/45"
                   />
                   {errors.nombre && (
                     <p className="mt-1 font-body text-label-sm text-vertical-go">{errors.nombre}</p>
@@ -165,7 +196,7 @@ export function ContactSection({ selectedPlan, onChangeSelectedPlan }: ContactSe
                       if (errors.empresa) setErrors((prev) => ({ ...prev, empresa: undefined }));
                     }}
                     placeholder="Ej. Café Andino S.A."
-                    className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 focus:outline-none focus:border-forest-deep focus:ring-2 focus:ring-forest-deep/20"
+                    className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 transition-all duration-200 focus:outline-none focus:border-forest-deep focus:ring-3 focus:ring-lime-electric/45"
                   />
                   {errors.empresa && (
                     <p className="mt-1 font-body text-label-sm text-vertical-go">{errors.empresa}</p>
@@ -189,7 +220,7 @@ export function ContactSection({ selectedPlan, onChangeSelectedPlan }: ContactSe
                       if (errors.correo) setErrors((prev) => ({ ...prev, correo: undefined }));
                     }}
                     placeholder="tu@empresa.com"
-                    className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 focus:outline-none focus:border-forest-deep focus:ring-2 focus:ring-forest-deep/20"
+                    className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 transition-all duration-200 focus:outline-none focus:border-forest-deep focus:ring-3 focus:ring-lime-electric/45"
                   />
                   {errors.correo && (
                     <p className="mt-1 font-body text-label-sm text-vertical-go">{errors.correo}</p>
@@ -211,7 +242,7 @@ export function ContactSection({ selectedPlan, onChangeSelectedPlan }: ContactSe
                       if (errors.telefono) setErrors((prev) => ({ ...prev, telefono: undefined }));
                     }}
                     placeholder="+593 99 000 0000"
-                    className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 focus:outline-none focus:border-forest-deep focus:ring-2 focus:ring-forest-deep/20"
+                    className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 transition-all duration-200 focus:outline-none focus:border-forest-deep focus:ring-3 focus:ring-lime-electric/45"
                   />
                   {errors.telefono && (
                     <p className="mt-1 font-body text-label-sm text-vertical-go">{errors.telefono}</p>
@@ -220,15 +251,24 @@ export function ContactSection({ selectedPlan, onChangeSelectedPlan }: ContactSe
               </div>
 
               <div>
-                <label htmlFor="lead-plan" className="block font-label text-label-lg text-forest-deep mb-1.5">
-                  Plan o solución de interés
-                </label>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <label htmlFor="lead-plan" className="block font-label text-label-lg text-forest-deep">
+                    Plan o solución de interés
+                  </label>
+                  {isPlanPulsing && (
+                    <span className="animate-price-pop font-label text-label-sm text-forest-deep bg-lime-electric px-2.5 py-0.5 rounded-full">
+                      Plan seleccionado
+                    </span>
+                  )}
+                </div>
                 <select
                   id="lead-plan"
                   name="plan"
                   value={selectedPlan}
                   onChange={(e) => onChangeSelectedPlan(e.target.value)}
-                  className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 focus:outline-none focus:border-forest-deep focus:ring-2 focus:ring-forest-deep/20"
+                  className={`w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 transition-all duration-200 focus:outline-none focus:border-forest-deep focus:ring-3 focus:ring-lime-electric/45 ${
+                    isPlanPulsing ? 'animate-plan-pulse' : ''
+                  }`}
                 >
                   {PLAN_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -249,24 +289,37 @@ export function ContactSection({ selectedPlan, onChangeSelectedPlan }: ContactSe
                   value={mensaje}
                   onChange={(e) => setMensaje(e.target.value)}
                   placeholder="Número de sucursales, cajas o requerimientos especiales..."
-                  className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 focus:outline-none focus:border-forest-deep focus:ring-2 focus:ring-forest-deep/20"
+                  className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 transition-all duration-200 focus:outline-none focus:border-forest-deep focus:ring-3 focus:ring-lime-electric/45"
                 />
               </div>
 
               <button
                 type="submit"
-                className="min-h-[48px] w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg transition-transform duration-state-change hover:scale-[1.01] cursor-pointer"
+                disabled={isSubmitting}
+                className="btn-sheen min-h-[48px] w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg transition-all duration-200 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-75 disabled:cursor-wait cursor-pointer"
               >
-                <span>Enviar solicitud de demo</span>
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                  send
-                </span>
+                {isSubmitting ? (
+                  <>
+                    <span
+                      className="inline-block w-4 h-4 rounded-full border-2 border-lime-electric border-t-transparent animate-spin"
+                      aria-hidden="true"
+                    />
+                    <span>Enviando solicitud...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Enviar solicitud de demo</span>
+                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                      send
+                    </span>
+                  </>
+                )}
               </button>
 
               {submittedPlan && (
                 <div
                   role="status"
-                  className="rounded-md bg-surface-mint border border-emerald-brand p-4 flex items-center gap-3 text-forest-deep"
+                  className="animate-modal-panel rounded-md bg-surface-mint border border-emerald-brand p-4 flex items-center gap-3 text-forest-deep"
                 >
                   <span className="material-symbols-outlined text-forest-deep shrink-0" aria-hidden="true">
                     check_circle

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ClientsMarquee } from './components/ClientsMarquee';
 import { ContactSection } from './components/ContactSection';
@@ -15,7 +15,13 @@ import { PLAN_OPTIONS } from './data/makiData';
 
 export default function App() {
   const [selectedPlan, setSelectedPlan] = useState<string>(PLAN_OPTIONS[0]);
+  const [planPulseTick, setPlanPulseTick] = useState(0);
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
+
+  const handleSelectPlan = useCallback((planName: string) => {
+    setSelectedPlan(planName);
+    setPlanPulseTick((prev) => prev + 1);
+  }, []);
 
   return (
     <div className="min-h-screen bg-light-surface text-light-on-surface font-body">
@@ -25,13 +31,14 @@ export default function App() {
         <HeroSection />
         <ClientsMarquee />
         <ServicesSection />
-        <PromoHardwareSection onSelectPlan={setSelectedPlan} />
+        <PromoHardwareSection onSelectPlan={handleSelectPlan} />
         <AboutSection />
-        <PlansSection onSelectPlan={setSelectedPlan} />
+        <PlansSection onSelectPlan={handleSelectPlan} />
         <PromoWorkshopSection />
         <IntegrationsSection />
         <ContactSection
           selectedPlan={selectedPlan}
+          planPulseTick={planPulseTick}
           onChangeSelectedPlan={setSelectedPlan}
         />
       </main>
