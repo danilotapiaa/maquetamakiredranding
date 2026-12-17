@@ -55,7 +55,7 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                     alt="Emprendedor recibiendo su kit de punto de venta Maki POS"
                     fallbackIcon="inventory_2"
                     fallbackTitle="Kit Emprendedor Maki"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03]"
+                    className="w-full h-full object-cover object-[50%_15%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03]"
                   />
                 </div>
               </div>

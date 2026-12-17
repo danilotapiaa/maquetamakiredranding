@@ -146,7 +146,7 @@ export function PromoWorkshopSection() {
                   alt="Emprendedor participando en taller virtual Maki POS"
                   fallbackIcon="groups"
                   fallbackTitle="Comunidad Maki POS"
-                  className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03]"
+                  className="w-full h-full object-cover object-[50%_18%] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03]"
                 />
               </div>
 

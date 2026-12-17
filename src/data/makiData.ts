@@ -7,6 +7,7 @@ export interface HeroSlide {
   title: string;
   subtitle: string;
   img: string;
+  imgPositionClass: string;
   alt: string;
   chip1Icon: string;
   chip1Label: string;
@@ -110,6 +111,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     subtitle:
       'Cobra más rápido, emite facturas electrónicas autorizadas por el SRI y controla inventarios en tiempo real desde la nube.',
     img: IMAGES.heroMerchantPos,
+    imgPositionClass: 'object-[50%_14%]',
     alt: 'Comerciante latinoamericano operando punto de venta Maki POS',
     chip1Icon: 'receipt_long',
     chip1Label: 'SRI AUTORIZADO',
@@ -127,6 +129,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     subtitle:
       'Agiliza el servicio en salón, divide cuentas al instante y sincroniza pedidos en ruta con tu cocina y bodega central.',
     img: IMAGES.promoWorkshopMerchant,
+    imgPositionClass: 'object-[50%_18%]',
     alt: 'Gestión de restaurantes y entregas con Maki POS',
     chip1Icon: 'restaurant',
     chip1Label: 'COCINA EN VIVO',
@@ -144,6 +147,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     subtitle:
       'Tu tienda física y tu catálogo digital comparten el mismo inventario, precios y reportes financieros en la nube.',
     img: IMAGES.heroEcosystemIso,
+    imgPositionClass: 'object-center',
     alt: 'Ecosistema omnicanal Maki POS conectado a tienda online y aplicación móvil',
     chip1Icon: 'sync',
     chip1Label: 'SINCRONIZACIÓN',
@@ -161,6 +165,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     subtitle:
       'Más de 4,500 empresas en Ecuador y Perú confían su operación diaria a la solidez corporativa de FENIX Corp.',
     img: IMAGES.promoHardwareMerchant,
+    imgPositionClass: 'object-[50%_15%]',
     alt: 'Comerciante con equipo de punto de venta respaldado por FENIX Corp',
     chip1Icon: 'verified_user',
     chip1Label: 'DISPONIBILIDAD',
