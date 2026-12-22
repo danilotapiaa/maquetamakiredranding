@@ -95,9 +95,9 @@ export function ServicesSection({
       <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div
           ref={headerReveal.ref}
-          className={`reveal-item ${headerReveal.isVisible ? 'is-visible' : ''} flex flex-col gap-5 lg:gap-6 mb-8`}
+          className={`reveal-item ${headerReveal.isVisible ? 'is-visible' : ''} flex flex-col gap-4 lg:gap-5 mb-6`}
         >
-          <div className="max-w-2xl">
+          <div className="w-full max-w-none">
             <span
               className="inline-flex items-center gap-2 font-label text-label-sm text-forest-deep px-3.5 py-1 rounded-full mb-2 border transition-all duration-500"
               style={{
@@ -112,7 +112,7 @@ export function ServicesSection({
               />
               <span>ECOSISTEMA MAKI</span>
             </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep text-balance">
+            <h2 className="font-headline text-2xl sm:text-3xl lg:text-[34px] xl:text-[40px] font-extrabold tracking-tight leading-tight text-[#003B2A] lg:whitespace-nowrap">
               Una sola plataforma para vender, controlar y crecer
             </h2>
           </div>
