@@ -126,7 +126,7 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
             href="#contacto"
             className="btn-sheen inline-flex items-center justify-center px-4 lg:px-5 py-2 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-white"
           >
-            Agendar Demo
+            Agendar demo
           </a>
         </div>
 
@@ -218,7 +218,7 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
             onClick={() => handleMobileLinkClick('contacto')}
             className="btn-sheen min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg text-center"
           >
-            Agendar Demo
+            Agendar demo
           </a>
         </div>
       </div>

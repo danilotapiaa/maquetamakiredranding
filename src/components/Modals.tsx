@@ -240,7 +240,7 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
             </button>
           </div>
           <p className="font-body text-body-md text-light-on-surface-variant mb-4">
-            Maki POS y FENIX Corp protegen los datos personales y tributarios de tu negocio conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador. La información enviada en formularios se utiliza exclusivamente para asesoría comercial y soporte técnico.
+            Maki y Grupo Fenix Corp protegen los datos personales y tributarios de tu negocio conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador. La información enviada en formularios se utiliza exclusivamente para asesoría comercial y soporte técnico.
           </p>
           <button
             type="button"

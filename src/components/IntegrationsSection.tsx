@@ -55,13 +55,13 @@ export function IntegrationsSection() {
           className={`reveal-item ${headerReveal.isVisible ? 'is-visible' : ''} text-center max-w-2xl mx-auto mb-7 sm:mb-8`}
         >
           <span className="inline-block px-3.5 py-1 rounded-full bg-forest-card border border-dark-outline text-lime-electric font-label text-label-sm mb-gutter-sm">
-            CONECTIVIDAD TOTAL
+            INTEGRACIONES
           </span>
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-surface-white text-balance mb-gutter-sm">
-            Integrado con las herramientas y hardware que ya usas
+            Integrado con las herramientas y equipos que ya usas
           </h2>
           <p className="font-body text-body-md text-sage-muted">
-            Conecta tu operación comercial con facturación tributaria, tiendas online, mensajería, bancos y periféricos de punto de venta.
+            Conecta tu negocio con el SRI, medios de pago, mensajería, tu contabilidad y los equipos de tu punto de venta, sin complicaciones.
           </p>
         </div>
 

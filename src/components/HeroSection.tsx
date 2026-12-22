@@ -239,7 +239,7 @@ function HeroSlideMockup({ slideId }: { slideId: number }) {
               </div>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#13D066]/15 border border-[#13D066]/40 text-[#BBF43B] font-label text-[10px] sm:text-[11px] shrink-0">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#13D066]" />
-                99.9% SLA
+                Integrado FENIX
               </span>
             </div>
 
@@ -276,7 +276,6 @@ function HeroSlideMockup({ slideId }: { slideId: number }) {
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
-  const [isPaused, setIsPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   const { ref: heroStageRef, parallaxHandlers } = usePointerParallax<HTMLElement>(14);
@@ -292,14 +291,14 @@ export function HeroSection() {
   }, []);
 
   useEffect(() => {
-    if (isPaused || prefersReducedMotion) return;
+    if (prefersReducedMotion) return;
     const timer = window.setTimeout(() => {
       setDirection('next');
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, HERO_AUTOPLAY_MS);
 
     return () => window.clearTimeout(timer);
-  }, [activeIndex, isPaused, prefersReducedMotion]);
+  }, [activeIndex, prefersReducedMotion]);
 
   const handleSelectSlide = useCallback(
     (idx: number) => {
@@ -315,11 +314,6 @@ export function HeroSection() {
       id="inicio"
       ref={heroStageRef}
       {...parallaxHandlers}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => {
-        setIsPaused(false);
-        parallaxHandlers.onPointerLeave();
-      }}
       className="bg-forest-deep text-surface-white lg:min-h-[100dvh] lg:flex lg:flex-col relative isolate"
     >
       {/* Subtle architectural depth & brand ambient lighting (eliminates flat empty dark green) */}
@@ -388,7 +382,7 @@ export function HeroSection() {
                   href="#contacto"
                   className="btn-sheen min-h-[48px] lg:min-h-[52px] inline-flex items-center justify-center gap-2 px-7 lg:px-8 py-3 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] shadow-[0_8px_24px_rgba(187,244,59,0.24)]"
                 >
-                  <span>Agendar Demo Gratis</span>
+                  <span>Agendar demo gratis</span>
                   <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                     arrow_forward
                   </span>
@@ -413,7 +407,7 @@ export function HeroSection() {
                     verified
                   </span>
                   <span className="font-label text-label-sm lg:text-[13px] text-white/95">
-                    Respaldo FENIX Corp desde 1997
+                    Parte de Grupo Fenix Corp
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -421,10 +415,10 @@ export function HeroSection() {
                     className="material-symbols-outlined text-lime-electric text-[19px] drop-shadow-[0_0_6px_rgba(187,244,59,0.28)]"
                     aria-hidden="true"
                   >
-                    cloud_done
+                    public
                   </span>
                   <span className="font-label text-label-sm lg:text-[13px] text-[#D6EFE3]">
-                    Ecuador y Perú · 99.9% Uptime
+                    Presentes en Ecuador y Perú
                   </span>
                 </div>
               </div>
@@ -566,9 +560,7 @@ export function HeroSection() {
                     <span
                       key={`prog-${activeIndex}`}
                       style={{ '--hero-duration': `${HERO_AUTOPLAY_MS}ms` } as CSSProperties}
-                      className={`block h-full w-full bg-gradient-to-r from-lime-electric to-emerald-brand hero-progress-fill ${
-                        isPaused ? 'hero-progress-paused' : ''
-                      }`}
+                      className="block h-full w-full bg-gradient-to-r from-lime-electric to-emerald-brand hero-progress-fill"
                     />
                   )}
                 </span>

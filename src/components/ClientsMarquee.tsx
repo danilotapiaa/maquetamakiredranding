@@ -11,7 +11,7 @@ export function ClientsMarquee() {
           Empresas e industrias que crecen con Maki en Ecuador y Perú
         </p>
         <span className="font-label text-label-sm text-forest-deep bg-surface-mint px-3 py-1 rounded-full self-start sm:self-auto whitespace-nowrap shrink-0">
-          +4,500 NEGOCIOS ACTIVOS
+          +15.000 USUARIOS ACTIVOS
         </span>
       </div>
 

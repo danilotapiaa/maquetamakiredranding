@@ -72,11 +72,11 @@ export default function App() {
       <main>
         <HeroSection />
         <ClientsMarquee />
-        <ServicesSection />
+        <ServicesSection onSelectPlan={handleSelectPlan} />
         <PromoHardwareSection onSelectPlan={handleSelectPlan} />
         <AboutSection />
         <PlansSection onSelectPlan={handleSelectPlan} />
-        <PromoWorkshopSection />
+        <PromoWorkshopSection onSelectPlan={handleSelectPlan} />
         <IntegrationsSection />
         <ContactSection
           selectedPlan={selectedPlan}

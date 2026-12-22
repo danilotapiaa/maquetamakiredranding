@@ -1,4 +1,4 @@
-import { CheckCircle2, Monitor, Printer, QrCode, Wifi } from 'lucide-react';
+import { CheckCircle2, Gift, QrCode, Sparkles, Stamp, Wallet } from 'lucide-react';
 import { FALLBACK_IMAGES, IMAGES } from '../data/makiData';
 import { usePointerParallax } from '../hooks/useInteractiveTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -8,14 +8,15 @@ interface PromoHardwareSectionProps {
   onSelectPlan: (planName: string) => void;
 }
 
-const PROMO_BULLETS = [
-  'Instalación en 24 horas',
-  'Migración de catálogo gratis',
-  'Firma electrónica incluida',
-  'Soporte directo por WhatsApp',
+const LOYALTY_BENEFITS = [
+  'Cashback en cada compra',
+  'Sellos digitales',
+  'Gift cards y cupones',
+  'Sin descargar ninguna app',
+  'Tarjetas editables',
 ];
 
-function HardwareKitVisual() {
+function LoyaltyWalletVisual() {
   return (
     <div className="relative w-full h-full bg-gradient-to-br from-[#002D20] via-[#003B2A] to-[#123D2F] text-surface-white overflow-hidden select-none">
       {/* Ambient emerald & lime lighting + subtle dot matrix */}
@@ -38,74 +39,69 @@ function HardwareKitVisual() {
 
       {/* Safe inner margins so OPTIMIZA, CRECE, and GESTIONA z-30 pills never touch text */}
       <div className="relative z-10 w-full h-full flex flex-col justify-between pt-20 pb-14 px-5 sm:px-6 gap-3.5">
-        {/* Top hardware kit label */}
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 font-label text-[10px] sm:text-[11px] tracking-wider text-[#E8FAD8] uppercase">
             <span className="w-2 h-2 rounded-full bg-[#13D066]" />
-            Kit Emprendedor Maki
+            Fidelización Maki
           </span>
           <span className="inline-flex items-center gap-1 text-[10px] text-[#BBF43B] font-label">
-            <Wifi className="w-3.5 h-3.5" />
-            Plug &amp; Play
+            <Wallet className="w-3.5 h-3.5" />
+            Apple &amp; Google Wallet
           </span>
         </div>
 
-        {/* Center: Sleek POS Terminal Visual */}
-        <div className="flex flex-col items-center">
-          <div className="w-full rounded-2xl bg-[#07261C] border-2 border-[#1C4F3D] p-3 sm:p-3.5 shadow-xl">
-            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#1C4F3D]">
-              <span className="inline-flex items-center gap-1.5 font-label text-[11px] text-[#E8FAD8]">
-                <Monitor className="w-3.5 h-3.5 text-[#BBF43B]" />
-                Terminal POS Táctil
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#13D066]/20 text-[#BBF43B] font-label text-[10px]">
-                <CheckCircle2 className="w-3 h-3 text-[#13D066]" />
-                SRI OK
-              </span>
-            </div>
-
-            <div className="grid grid-cols-12 gap-2 items-center">
-              <div className="col-span-7 space-y-1.5">
-                <div className="h-2.5 w-4/5 rounded bg-[#1C4F3D]" />
-                <div className="h-2 w-3/5 rounded bg-[#1C4F3D]/80" />
-                <div className="flex gap-1.5 pt-1">
-                  <span className="px-2 py-0.5 rounded bg-[#1C4F3D] text-[10px] font-label text-[#E8FAD8]">
-                    Efectivo
-                  </span>
-                  <span className="px-2 py-0.5 rounded bg-[#13D066]/20 text-[10px] font-label text-[#BBF43B]">
-                    QR / Tarjeta
-                  </span>
-                </div>
-              </div>
-              <div className="col-span-5 rounded-xl bg-[#1C4F3D]/80 border border-[#BBF43B]/35 p-2 text-right">
-                <p className="text-[9px] font-label text-[#9DD2BA] uppercase">Cobro listo</p>
-                <p className="font-display text-lg sm:text-xl text-[#BBF43B] tabular-nums leading-tight">
-                  $48.50
-                </p>
-              </div>
-            </div>
+        {/* Digital Wallet Pass Card */}
+        <div className="w-full rounded-2xl bg-[#07261C] border-2 border-[#1C4F3D] p-3.5 shadow-xl flex flex-col gap-3">
+          <div className="flex items-center justify-between pb-2 border-b border-[#1C4F3D]">
+            <span className="inline-flex items-center gap-1.5 font-label text-[11px] text-[#E8FAD8]">
+              <Sparkles className="w-3.5 h-3.5 text-[#BBF43B]" />
+              Tarjeta con tu marca
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#13D066]/20 text-[#BBF43B] font-label text-[10px]">
+              <CheckCircle2 className="w-3 h-3 text-[#13D066]" />
+              Registro QR
+            </span>
           </div>
-          {/* Minimal terminal stand */}
-          <div className="w-12 h-2.5 bg-[#1C4F3D] rounded-b-md" />
-          <div className="w-24 h-1.5 bg-[#2A624E] rounded-full" />
+
+          <div className="grid grid-cols-5 gap-1.5">
+            {[1, 2, 3, 4, 5].map((stamp) => (
+              <div
+                key={stamp}
+                className={`h-8 rounded-lg flex items-center justify-center border ${
+                  stamp <= 4
+                    ? 'bg-[#13D066]/25 border-[#BBF43B]/60 text-[#BBF43B]'
+                    : 'bg-[#1C4F3D]/50 border-[#2A624E] text-[#9DD2BA]'
+                }`}
+              >
+                <Stamp className="w-4 h-4" />
+              </div>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between pt-1">
+            <div>
+              <p className="text-[9px] font-label text-[#9DD2BA] uppercase">Cashback acumulado</p>
+              <p className="font-display text-lg text-[#BBF43B] leading-tight">Listo para canjear</p>
+            </div>
+            <span className="w-9 h-9 rounded-lg bg-[#E8FAD8] text-[#003B2A] inline-flex items-center justify-center">
+              <QrCode className="w-5 h-5" />
+            </span>
+          </div>
         </div>
 
-        {/* Bottom: 80mm Thermal Printer + QR Scanner Companion Modules */}
+        {/* Companion Loyalty Highlights */}
         <div className="grid grid-cols-2 gap-2.5">
-          <div className="rounded-xl bg-[#0B3125]/90 border border-[#1C4F3D] p-2.5 sm:p-3 flex flex-col gap-1.5">
-            <span className="w-8 h-8 rounded-lg bg-[#1C4F3D] text-[#BBF43B] inline-flex items-center justify-center">
-              <Printer className="w-4 h-4" />
+          <div className="rounded-xl bg-[#0B3125]/90 border border-[#1C4F3D] p-2.5 sm:p-3 flex flex-col gap-1">
+            <span className="w-7 h-7 rounded-lg bg-[#1C4F3D] text-[#BBF43B] inline-flex items-center justify-center">
+              <Gift className="w-4 h-4" />
             </span>
-            <p className="font-title text-xs text-surface-white leading-tight">Térmica 80mm</p>
-            <p className="text-[10px] text-[#9DD2BA] leading-snug">Corte automático · USB/LAN</p>
+            <p className="font-title text-xs text-surface-white leading-tight">Gift cards y cupones</p>
           </div>
-
-          <div className="rounded-xl bg-[#0B3125]/90 border border-[#1C4F3D] p-2.5 sm:p-3 flex flex-col gap-1.5">
-            <span className="w-8 h-8 rounded-lg bg-[#1C4F3D] text-[#13D066] inline-flex items-center justify-center">
-              <QrCode className="w-4 h-4" />
+          <div className="rounded-xl bg-[#0B3125]/90 border border-[#1C4F3D] p-2.5 sm:p-3 flex flex-col gap-1">
+            <span className="w-7 h-7 rounded-lg bg-[#1C4F3D] text-[#13D066] inline-flex items-center justify-center">
+              <Wallet className="w-4 h-4" />
             </span>
-            <p className="font-title text-xs text-surface-white leading-tight">Lector QR / 2D</p>
-            <p className="text-[10px] text-[#9DD2BA] leading-snug">Escaneo rápido de barras</p>
+            <p className="font-title text-xs text-surface-white leading-tight">Sin descargar apps</p>
           </div>
         </div>
       </div>
@@ -118,7 +114,7 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
   const { ref: parallaxRef, parallaxHandlers } = usePointerParallax<HTMLDivElement>(18);
 
   return (
-    <section aria-label="Promoción destacada Kit POS" className="bg-surface-white py-10 sm:py-14 lg:py-16">
+    <section aria-label="Fidelización de clientes Maki" className="bg-surface-white py-10 sm:py-14 lg:py-16">
       <div
         ref={reveal.ref}
         className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10"
@@ -167,9 +163,9 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                   <SafeImage
                     src={IMAGES.promoHardwareMerchant}
                     fallbackSrc={FALLBACK_IMAGES.promoHardwareMerchant}
-                    alt="Emprendedor operando su punto de venta Maki POS con sonrisa y control total"
+                    alt="Cliente acumulando cashback y sellos digitales con Fidelización Maki"
                     className="animate-ken-burns object-[50%_15%]"
-                    fallback={<HardwareKitVisual />}
+                    fallback={<LoyaltyWalletVisual />}
                   />
                   {/* Subtle bottom dark-green scrim to anchor bottom pill */}
                   <div
@@ -235,16 +231,16 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
             className={`reveal-item reveal-delay-2 ${reveal.isVisible ? 'is-visible' : ''} lg:col-span-6 flex flex-col items-start gap-4`}
           >
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-coral-accent text-forest-deep font-label text-[11px] sm:text-label-sm">
-              OFERTA DE LANZAMIENTO · KIT EMPRENDEDOR
+              NUEVO: FIDELIZACIÓN DE CLIENTES MAKI
             </span>
             <h2 className="font-display text-display-lg-mobile md:text-display-lg text-forest-deep text-balance">
-              Equipa tu local hoy con software + hardware listo para vender
+              Haz que tus clientes vuelvan con cashback y sellos digitales
             </h2>
             <p className="font-body text-body-md sm:text-body-lg text-light-on-surface-variant text-pretty">
-              Inicia tu punto de venta sin complicaciones técnicas: incluye configuración SRI, capacitación personalizada y soporte técnico local en Ecuador y Perú.
+              Tus clientes llevan su tarjeta en Apple Wallet o Google Wallet, con el logo de tu negocio. Se registran con un QR y acumulan en cada compra.
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full pt-1">
-              {PROMO_BULLETS.map((bullet) => (
+              {LOYALTY_BENEFITS.map((bullet) => (
                 <li key={bullet} className="flex items-center gap-2 text-forest-deep font-label text-label-lg">
                   <span className="material-symbols-outlined text-forest-deep shrink-0" aria-hidden="true">
                     check_circle
@@ -256,10 +252,10 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
             <div className="pt-2 w-full sm:w-auto">
               <a
                 href="#contacto"
-                onClick={() => onSelectPlan('Kit Emprendedor + Software POS')}
+                onClick={() => onSelectPlan('Fidelización')}
                 className="btn-sheen min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
               >
-                <span>Solicitar promoción ahora</span>
+                <span>Quiero fidelizar clientes</span>
                 <span className="material-symbols-outlined" aria-hidden="true">
                   arrow_forward
                 </span>

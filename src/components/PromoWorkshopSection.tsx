@@ -1,12 +1,16 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
-import { MessageSquare, Mic, Radio, Share2, Users, Video } from 'lucide-react';
+import { useState, useRef, useLayoutEffect, useCallback } from 'react';
+import { Bot, CheckCircle2, FileText, GraduationCap, Sparkles } from 'lucide-react';
 import { FALLBACK_IMAGES, IMAGES, PROMO2_SLIDES } from '../data/makiData';
 import { usePointerParallax } from '../hooks/useInteractiveTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { MAKI_BRAND_ASSETS } from './MakiLogo';
 import { SafeImage } from './SafeImage';
 
-function LiveWebinarVisual() {
+interface PromoWorkshopSectionProps {
+  onSelectPlan?: (planName: string) => void;
+}
+
+function MakiGrowthVisual({ slideId }: { slideId: number }) {
   return (
     <div className="relative w-full h-full bg-gradient-to-br from-[#002D20] via-[#003B2A] to-[#123D2F] text-surface-white overflow-hidden select-none">
       {/* Subtle ambient depth & grid */}
@@ -28,21 +32,18 @@ function LiveWebinarVisual() {
         }}
       />
 
-      {/* Left overlap zone kept visually quiet on sm+ so TALLER VIRTUAL (z-20) never clips content */}
+      {/* Left overlap zone kept visually quiet on sm+ so floating card (z-20) never clips content */}
       <div className="relative z-10 w-full h-full flex flex-col justify-between p-4 pb-10 sm:p-5 sm:pl-[44%] gap-2.5">
-        {/* Top Live Header */}
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FF925A]/20 border border-[#FF925A]/55 text-[#FF925A] font-label text-[10px] tracking-wider uppercase">
-            <Radio className="w-3 h-3" />
-            En vivo
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#13D066]/20 border border-[#13D066]/55 text-[#BBF43B] font-label text-[10px] tracking-wider uppercase">
+            {slideId === 0 ? <GraduationCap className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />}
+            {slideId === 0 ? 'Acompañamiento' : 'Lumora IA'}
           </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1C4F3D]/85 border border-[#2A624E] text-[#E8FAD8] font-label text-[10px] tabular-nums">
-            <Users className="w-3 h-3 text-[#BBF43B]" />
-            124 conectados
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1C4F3D]/85 border border-[#2A624E] text-[#E8FAD8] font-label text-[10px]">
+            Maki Cloud
           </span>
         </div>
 
-        {/* Center Styled Webinar Demo Screen */}
         <div className="flex-1 rounded-2xl bg-[#07261C]/95 border border-[#1C4F3D] p-3 flex flex-col justify-between gap-2 shadow-xl">
           <div className="flex items-center gap-2">
             <img
@@ -52,64 +53,42 @@ function LiveWebinarVisual() {
               className="w-6 h-6 object-contain rounded-[6px] shrink-0"
             />
             <div className="min-w-0">
-              <p className="font-title text-xs text-surface-white truncate">Sesión Demo Maki</p>
-              <p className="text-[10px] text-[#9DD2BA] truncate">SRI, inventario y cajas en vivo</p>
+              <p className="font-title text-xs text-surface-white truncate">
+                {slideId === 0 ? 'Implementación guiada' : 'Asistente Lumora IA'}
+              </p>
+              <p className="text-[10px] text-[#9DD2BA] truncate">
+                {slideId === 0
+                  ? 'Configuración, usuarios y SRI activos'
+                  : 'Reportes, facturas y stock por mensaje'}
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-1.5">
-            <div className="rounded-lg bg-[#1C4F3D]/70 p-2">
-              <p className="text-[9px] text-[#9DD2BA]">Facturación</p>
-              <p className="font-title text-xs text-[#BBF43B] tabular-nums">0.8s</p>
-            </div>
-            <div className="rounded-lg bg-[#1C4F3D]/70 p-2">
-              <p className="text-[9px] text-[#9DD2BA]">Stock</p>
-              <p className="font-title text-xs text-[#13D066] tabular-nums">En vivo</p>
-            </div>
-            <div className="rounded-lg bg-[#1C4F3D]/70 p-2">
-              <p className="text-[9px] text-[#9DD2BA]">Soporte</p>
-              <p className="font-title text-xs text-[#E8FAD8]">Q&amp;A</p>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#1C4F3D]">
-            <span className="text-[10px] font-label text-[#E8FAD8] truncate">
-              Asesor certificado · EC / PE
-            </span>
-            <span className="w-2 h-2 rounded-full bg-[#13D066] shrink-0" />
-          </div>
-        </div>
-
-        {/* Bottom Webinar Controls Bar */}
-        <div className="flex items-center justify-end gap-1.5">
-          {[
-            { icon: Video, active: true, label: 'Video' },
-            { icon: Mic, active: true, label: 'Audio' },
-            { icon: MessageSquare, active: false, label: 'Chat' },
-            { icon: Share2, active: false, label: 'Pantalla' },
-          ].map((ctrl) => {
-            const Icon = ctrl.icon;
-            return (
-              <span
-                key={ctrl.label}
-                aria-hidden="true"
-                className={`w-7 h-7 rounded-full inline-flex items-center justify-center border ${
-                  ctrl.active
-                    ? 'bg-[#1C4F3D] border-[#BBF43B]/45 text-[#BBF43B]'
-                    : 'bg-[#0B3125] border-[#1C4F3D] text-[#9DD2BA]'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
+          <div className="grid grid-cols-2 gap-1.5">
+            <div className="rounded-lg bg-[#1C4F3D]/70 p-2 flex items-center gap-1.5">
+              {slideId === 0 ? (
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#13D066] shrink-0" />
+              ) : (
+                <Bot className="w-3.5 h-3.5 text-[#BBF43B] shrink-0" />
+              )}
+              <span className="font-label text-[10px] text-[#E8FAD8] truncate">
+                {slideId === 0 ? '4 h capacitación' : 'En tiempo real'}
               </span>
-            );
-          })}
+            </div>
+            <div className="rounded-lg bg-[#1C4F3D]/70 p-2 flex items-center gap-1.5">
+              <FileText className="w-3.5 h-3.5 text-[#BBF43B] shrink-0" />
+              <span className="font-label text-[10px] text-[#E8FAD8] truncate">
+                {slideId === 0 ? 'Facturación SRI' : 'Desde tu celular'}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-export function PromoWorkshopSection() {
+export function PromoWorkshopSection({ onSelectPlan }: PromoWorkshopSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<'right' | 'left'>('right');
   const reveal = useScrollReveal(0.15);
@@ -119,7 +98,7 @@ export function PromoWorkshopSection() {
   const tabRefs = useRef<Record<number, HTMLButtonElement | null>>({});
   const [pillStyle, setPillStyle] = useState({ left: 0, top: 0, width: 0, height: 0, ready: false });
 
-  const activeSlide = PROMO2_SLIDES[activeIndex];
+  const activeSlide = PROMO2_SLIDES[activeIndex] ?? PROMO2_SLIDES[0];
 
   const updatePill = useCallback(() => {
     const el = tabRefs.current[activeIndex];
@@ -133,16 +112,33 @@ export function PromoWorkshopSection() {
     });
   }, [activeIndex]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     updatePill();
+    let cancelled = false;
+    if (typeof document !== 'undefined' && 'fonts' in document) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) updatePill();
+      });
+    }
+
     const listEl = tabListRef.current;
     if (!listEl || typeof ResizeObserver === 'undefined') {
       window.addEventListener('resize', updatePill);
-      return () => window.removeEventListener('resize', updatePill);
+      return () => {
+        cancelled = true;
+        window.removeEventListener('resize', updatePill);
+      };
     }
     const ro = new ResizeObserver(updatePill);
     ro.observe(listEl);
-    return () => ro.disconnect();
+    PROMO2_SLIDES.forEach((_, idx) => {
+      const btn = tabRefs.current[idx];
+      if (btn) ro.observe(btn);
+    });
+    return () => {
+      cancelled = true;
+      ro.disconnect();
+    };
   }, [updatePill]);
 
   const handleSlideChange = (idx: number) => {
@@ -152,19 +148,19 @@ export function PromoWorkshopSection() {
   };
 
   return (
-    <section aria-label="Campaña y eventos Maki" className="bg-surface-white py-10 sm:py-14 lg:py-16">
+    <section aria-label="Aprende y crece con Maki" className="bg-surface-white py-10 sm:py-14 lg:py-16">
       <div ref={reveal.ref} className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div
           ref={parallaxRef}
           {...parallaxHandlers}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
         >
-          {/* Left: Editorial Campaign Copy & Mini-Switcher (5 cols) */}
+          {/* Left: Editorial Copy & 2-Tab Switcher (5 cols) */}
           <div
             className={`reveal-item ${reveal.isVisible ? 'is-visible' : ''} lg:col-span-5 flex flex-col items-start gap-4`}
           >
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm">
-              COMUNIDAD &amp; CAPACITACIÓN
+              APRENDE Y CRECE CON MAKI
             </span>
 
             <div
@@ -181,21 +177,22 @@ export function PromoWorkshopSection() {
               </p>
             </div>
 
-            {/* 3-Slide Campaign Mini-Switcher with gliding active pill */}
+            {/* 2-Tab Campaign Mini-Switcher with gliding active pill */}
             <div
               ref={tabListRef}
-              className="relative flex flex-wrap items-center gap-2 pt-1"
+              className="relative isolate inline-flex flex-wrap items-center gap-1.5 bg-surface-neutral p-1.5 rounded-full border border-light-outline mt-1"
               role="tablist"
-              aria-label="Campañas destacadas"
+              aria-label="Soluciones destacadas de acompañamiento e inteligencia artificial"
             >
               {pillStyle.ready && (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 rounded-full bg-forest-deep shadow-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  className="pointer-events-none absolute left-0 z-0 rounded-full bg-forest-deep shadow-sm transition-[transform,width,top,height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
                   style={{
+                    top: `${pillStyle.top}px`,
                     width: `${pillStyle.width}px`,
                     height: `${pillStyle.height}px`,
-                    transform: `translate3d(${pillStyle.left}px, ${pillStyle.top}px, 0)`,
+                    transform: `translateX(${pillStyle.left}px)`,
                   }}
                 />
               )}
@@ -211,13 +208,13 @@ export function PromoWorkshopSection() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => handleSlideChange(idx)}
-                    className={`relative z-10 min-h-[40px] px-4 py-2 rounded-full font-label text-label-sm whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
+                    className={`relative z-10 min-h-[40px] px-5 py-2 rounded-full font-label text-label-sm whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
                       isSelected
                         ? 'text-surface-white'
-                        : 'bg-surface-neutral text-light-on-surface-variant hover:text-forest-deep'
+                        : 'text-light-on-surface-variant hover:text-forest-deep'
                     }`}
                   >
-                    {slide.tabLabel}
+                    <span className="relative z-10">{slide.tabLabel}</span>
                   </button>
                 );
               })}
@@ -250,9 +247,9 @@ export function PromoWorkshopSection() {
                 <SafeImage
                   src={IMAGES.promoWorkshopMerchant}
                   fallbackSrc={FALLBACK_IMAGES.promoWorkshopMerchant}
-                  alt="Emprendedora sonriendo con su laptop en una sesión virtual de capacitación Maki POS"
+                  alt="Emprendedora usando Maki con acompañamiento e inteligencia artificial Lumora"
                   className="animate-ken-burns object-[50%_18%]"
-                  fallback={<LiveWebinarVisual />}
+                  fallback={<MakiGrowthVisual slideId={activeSlide.id} />}
                 />
                 <div
                   aria-hidden="true"
@@ -262,7 +259,7 @@ export function PromoWorkshopSection() {
 
               {/* Layer z-20: Floating Dark-Green #003B2A Card with Crisp White Border & Live Pulsing Coral Dot */}
               <div
-                className={`reveal-item reveal-delay-2 ${reveal.isVisible ? 'is-visible' : ''} relative z-20 -mt-8 mx-2 sm:mt-0 sm:mx-0 sm:absolute sm:top-10 sm:left-0 sm:w-[265px]`}
+                className={`reveal-item reveal-delay-2 ${reveal.isVisible ? 'is-visible' : ''} relative z-20 -mt-8 mx-2 sm:mt-0 sm:mx-0 sm:absolute sm:top-10 sm:left-0 sm:w-[276px]`}
               >
                 <div
                   className="transition-transform duration-300 ease-out"
@@ -287,19 +284,30 @@ export function PromoWorkshopSection() {
                     <h3 className="font-title text-title-lg text-lime-electric leading-snug">
                       {activeSlide.cardTitle}
                     </h3>
-                    <div className="border-t border-dark-outline pt-2 flex items-center justify-between text-surface-white font-label text-label-lg">
-                      <span>{activeSlide.date}</span>
-                      <span className="text-sage-muted">{activeSlide.time}</span>
+                    <div className="border-t border-dark-outline pt-2.5 flex flex-wrap items-center gap-1.5">
+                      {activeSlide.chips.map((chip, idx) => (
+                        <span
+                          key={chip}
+                          className={`inline-flex px-2.5 py-1 rounded-full font-label text-[10px] tracking-wider ${
+                            idx === activeSlide.chips.length - 1
+                              ? 'bg-coral-accent text-forest-deep'
+                              : 'bg-forest-card border border-dark-outline text-surface-white'
+                          }`}
+                        >
+                          {chip}
+                        </span>
+                      ))}
                     </div>
-                    <div className="flex items-center justify-between gap-2 pt-1">
-                      <span className="inline-flex px-3.5 py-1 rounded-full bg-coral-accent text-forest-deep font-label text-label-sm">
-                        {activeSlide.badge}
-                      </span>
+                    <div className="pt-1">
                       <a
                         href="#contacto"
-                        className="font-label text-label-sm text-lime-electric underline underline-offset-4 hover:text-surface-white transition-colors"
+                        onClick={() => onSelectPlan?.(activeSlide.preselectValue)}
+                        className="btn-sheen min-h-[40px] w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-lime-electric text-forest-deep font-label text-label-sm transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
                       >
-                        Reservar cupo
+                        <span>{activeSlide.ctaLabel}</span>
+                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                          arrow_forward
+                        </span>
                       </a>
                     </div>
                   </div>

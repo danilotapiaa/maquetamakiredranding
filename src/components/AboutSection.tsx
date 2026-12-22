@@ -328,44 +328,43 @@ export function AboutSection() {
           <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6">
             <div className={`reveal-item ${reveal.isVisible ? 'is-visible' : ''}`}>
               <span className="inline-block px-3.5 py-1 rounded-full bg-surface-white text-forest-deep font-label text-label-sm mb-2">
-                RESPALDADOS POR FENIX CORP DESDE 1997
+                PARTE DE GRUPO FENIX CORP
               </span>
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep text-balance mb-2.5">
-                Tecnología empresarial diseñada para el ritmo real de tu comercio
+                Más control, mejor atención y menos errores en tu negocio
               </h2>
               <p className="font-body text-body-md sm:text-body-lg text-light-on-surface-variant text-pretty">
-                Nacimos de la experiencia de FENIX Corp impulsando miles de empresas en Ecuador y Perú. Maki traduce más de dos décadas de ingeniería contable y tributaria en una plataforma ágil, intuitiva y lista para escalar contigo.
+                Maki es parte de Grupo Fenix Corp. Ayudamos a los negocios a facturar, vender y administrar su día a día de forma rápida, simple y moderna. No es solo un punto de venta: es más control y una mejor atención para tus clientes.
               </p>
             </div>
 
             {/* Animated KPI Counters with cursor spotlight & interactive tilt */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
               <KpiCard
-                target={28}
-                suffix="+"
-                label="Años de respaldo"
+                target={24}
+                suffix=""
+                label="años de FENIX"
                 delayClass="reveal-delay-1"
                 isVisible={reveal.isVisible}
               />
               <KpiCard
-                target={4500}
+                target={15000}
                 suffix="+"
-                label="Negocios activos"
+                label="Usuarios activos"
                 delayClass="reveal-delay-2"
                 isVisible={reveal.isVisible}
               />
               <KpiCard
                 target={12}
-                suffix="M+"
-                label="Docs SRI emitidos"
+                suffix="+"
+                label="Módulos individuales"
                 delayClass="reveal-delay-3"
                 isVisible={reveal.isVisible}
               />
               <KpiCard
-                target={99.9}
-                decimals={1}
-                suffix="%"
-                label="Disponibilidad nube"
+                target={2}
+                suffix=""
+                label="Países: Ecuador y Perú"
                 delayClass="reveal-delay-4"
                 isVisible={reveal.isVisible}
               />
@@ -376,13 +375,13 @@ export function AboutSection() {
               <TiltFeatureArticle delayClass="reveal-delay-2" isVisible={reveal.isVisible}>
                 <h3 className="font-title text-title-md text-forest-deep mb-1">Nuestra Misión</h3>
                 <p className="font-body text-body-md text-light-on-surface-variant">
-                  Empoderar a dueños de negocios centralizando ventas, contabilidad y operación diaria en una plataforma simple.
+                  Empoderar a dueños y administradores con un sistema integral que centraliza, ordena y automatiza su gestión.
                 </p>
               </TiltFeatureArticle>
               <TiltFeatureArticle delayClass="reveal-delay-3" isVisible={reveal.isVisible}>
                 <h3 className="font-title text-title-md text-forest-deep mb-1">Nuestra Visión</h3>
                 <p className="font-body text-body-md text-light-on-surface-variant">
-                  Ser el ecosistema comercial líder para PYMES en Latinoamérica, acompañando cada paso desde la primera caja hasta múltiples sucursales.
+                  Ser el sistema de gestión para PYMEs más completo del mercado, desde la operación diaria hasta la expansión, en una sola plataforma.
                 </p>
               </TiltFeatureArticle>
             </div>
@@ -409,13 +408,13 @@ export function AboutSection() {
               />
               <DarkPillarCard
                 title="INTUITIVA"
-                subtitle="Cero curva larga"
+                subtitle="Fácil de usar"
                 delayClass="reveal-delay-3"
                 isVisible={reveal.isVisible}
               />
               <DarkPillarCard
                 title="SEGURA"
-                subtitle="Respaldo continuo"
+                subtitle="No frena tu operación"
                 delayClass="reveal-delay-4"
                 isVisible={reveal.isVisible}
               />

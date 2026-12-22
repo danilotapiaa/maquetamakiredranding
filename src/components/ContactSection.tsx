@@ -113,9 +113,9 @@ export function ContactSection({
                   </span>
                 </span>
                 <div>
-                  <h3 className="font-title text-title-md text-forest-deep">Oficinas Ecuador</h3>
+                  <h3 className="font-title text-title-md text-forest-deep">Oficinas</h3>
                   <p className="font-body text-body-md text-light-on-surface-variant">
-                    Quito y Latacunga · Atención presencial y remota en todo Ecuador y Perú.
+                    Quito (Edificio Zaigen, of. 515) y Latacunga. Atención en Ecuador y Perú.
                   </p>
                 </div>
               </div>
@@ -128,7 +128,7 @@ export function ContactSection({
                 <div>
                   <h3 className="font-title text-title-md text-forest-deep">Horario de atención</h3>
                   <p className="font-body text-body-md text-light-on-surface-variant">
-                    Lunes a Viernes de 08:30 a 18:00 · Soporte técnico continuo.
+                    Lunes a viernes de 08:30 a 18:00.
                   </p>
                 </div>
               </div>
@@ -136,15 +136,15 @@ export function ContactSection({
 
             <div className="pt-1 w-full sm:w-auto">
               <a
-                href="https://wa.me/593990765575"
+                href="https://wa.me/593984462763"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-sheen min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-emerald-brand text-forest-deep font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+                className="btn-sheen min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-emerald-brand text-forest-deep font-label text-label-lg text-center transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
               >
-                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                <span className="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">
                   chat
                 </span>
-                <span>Escribir por WhatsApp directo</span>
+                <span>Escribir por WhatsApp directo (+593 98 446 2763)</span>
               </a>
             </div>
           </div>
@@ -195,7 +195,7 @@ export function ContactSection({
                       setEmpresa(e.target.value);
                       if (errors.empresa) setErrors((prev) => ({ ...prev, empresa: undefined }));
                     }}
-                    placeholder="Ej. Café Andino S.A."
+                    placeholder="Ej. Café Altura S.A."
                     className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 transition-all duration-200 focus:outline-none focus:border-forest-deep focus:ring-3 focus:ring-lime-electric/45"
                   />
                   {errors.empresa && (
@@ -241,7 +241,7 @@ export function ContactSection({
                       setTelefono(e.target.value);
                       if (errors.telefono) setErrors((prev) => ({ ...prev, telefono: undefined }));
                     }}
-                    placeholder="+593 99 000 0000"
+                    placeholder="+593 98 446 2763"
                     className="w-full text-base rounded-md border border-light-outline bg-surface-white text-forest-deep px-4 py-2.5 transition-all duration-200 focus:outline-none focus:border-forest-deep focus:ring-3 focus:ring-lime-electric/45"
                   />
                   {errors.telefono && (

@@ -149,10 +149,10 @@ function TierCard({
           )}
           <h3 className="font-title text-title-lg text-surface-white">{plan.name}</h3>
           <p className="font-body text-body-md text-sage-muted mb-4">{plan.subtitle}</p>
-          <p className="font-display text-display-lg-mobile lg:text-display-lg text-lime-electric tabular-nums whitespace-nowrap">
+          <p className="font-display text-3xl xl:text-[34px] leading-tight text-lime-electric tabular-nums whitespace-nowrap">
             {plan.price}
           </p>
-          <p className="font-label text-label-sm text-sage-muted mb-5">+ IVA / año</p>
+          <p className="font-label text-label-sm text-sage-muted mb-5">{plan.priceSuffix}</p>
           <ul className="space-y-2.5 text-body-md text-sage-muted">
             {plan.features.map((feat) => (
               <li key={feat} className="flex items-start gap-2">
@@ -187,10 +187,10 @@ function TierCard({
       <div>
         <h3 className="font-title text-title-lg text-forest-deep">{plan.name}</h3>
         <p className="font-body text-body-md text-light-on-surface-variant mb-4">{plan.subtitle}</p>
-        <p className="font-display text-display-lg-mobile lg:text-display-lg text-forest-deep tabular-nums whitespace-nowrap">
+        <p className="font-display text-3xl xl:text-[34px] leading-tight text-forest-deep tabular-nums whitespace-nowrap">
           {plan.price}
         </p>
-        <p className="font-label text-label-sm text-light-on-surface-variant mb-5">+ IVA / año</p>
+        <p className="font-label text-label-sm text-light-on-surface-variant mb-5">{plan.priceSuffix}</p>
         <ul className="space-y-2.5 text-body-md text-light-on-surface-variant">
           {plan.features.map((feat) => (
             <li key={feat} className="flex items-start gap-2">
@@ -340,13 +340,13 @@ export function PlansSection({ onSelectPlan }: PlansSectionProps) {
           className={`reveal-item ${reveal.isVisible ? 'is-visible' : ''} text-center max-w-2xl mx-auto mb-7 sm:mb-8`}
         >
           <span className="inline-block px-3.5 py-1 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm mb-2">
-            PLANES TRANSPARENTES
+            PLANES CLAROS
           </span>
           <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep text-balance mb-2.5">
             Elige el plan ideal para la etapa de tu negocio
           </h2>
           <p className="font-body text-body-md text-light-on-surface-variant">
-            Precios claros en USD (+ IVA). Cambia de categoría para comparar Facturación Electrónica, Restaurantes o Vendor.
+            Precios anuales en USD (+ IVA). Cambia de categoría para comparar Facturación Electrónica, Restaurante o Vendor.
           </p>
 
           {/* 3 Plan Tabs with pixel-exact gliding active pill */}
@@ -399,7 +399,7 @@ export function PlansSection({ onSelectPlan }: PlansSectionProps) {
             key="panel-facturacion"
             className={direction === 'right' ? 'animate-panel-right' : 'animate-panel-left'}
           >
-            {/* Fluid Sliding Toggle: Solo Facturación vs Facturación + Firma Electrónica */}
+            {/* Fluid Sliding Toggle: Solo facturación vs Con firma electrónica */}
             <div className="flex justify-center mb-7 sm:mb-8">
               <div
                 ref={toggleRef}
@@ -428,7 +428,7 @@ export function PlansSection({ onSelectPlan }: PlansSectionProps) {
                       : 'text-light-on-surface-variant hover:text-forest-deep'
                   }`}
                 >
-                  <span className="relative z-10">Solo Facturación</span>
+                  <span className="relative z-10">Solo facturación</span>
                 </button>
                 <button
                   ref={firmaBtnRef}
@@ -441,13 +441,13 @@ export function PlansSection({ onSelectPlan }: PlansSectionProps) {
                       : 'text-light-on-surface-variant hover:text-forest-deep'
                   }`}
                 >
-                  <span className="relative z-10">Facturación + Firma Electrónica</span>
+                  <span className="relative z-10">Con firma electrónica</span>
                 </button>
               </div>
             </div>
 
-            {/* 5 Facturación Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-5 items-stretch">
+            {/* 6 Facturación Cards in a balanced 3x2 grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
               {FACTURACION_PLANS.map((plan) => (
                 <FacturacionCard
                   key={plan.id}
@@ -457,14 +457,18 @@ export function PlansSection({ onSelectPlan }: PlansSectionProps) {
                 />
               ))}
             </div>
+
+            <p className="mt-6 text-center font-body text-label-sm text-light-on-surface-variant">
+              Usuario adicional $15 + IVA (pago anual). Aplican términos y condiciones.
+            </p>
           </div>
         )}
 
-        {/* PANEL 2: RESTAURANTE */}
+        {/* PANEL 2: RESTAURANTE (4 cards) */}
         {activeCategory === 'restaurante' && (
           <div
             key="panel-restaurante"
-            className={`grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch ${
+            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch ${
               direction === 'right' ? 'animate-panel-right' : 'animate-panel-left'
             }`}
           >
@@ -474,17 +478,20 @@ export function PlansSection({ onSelectPlan }: PlansSectionProps) {
           </div>
         )}
 
-        {/* PANEL 3: VENDOR */}
+        {/* PANEL 3: VENDOR (3 cards + footnote) */}
         {activeCategory === 'vendor' && (
           <div
             key="panel-vendor"
-            className={`grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch ${
-              direction === 'right' ? 'animate-panel-right' : 'animate-panel-left'
-            }`}
+            className={direction === 'right' ? 'animate-panel-right' : 'animate-panel-left'}
           >
-            {VENDOR_PLANS.map((plan) => (
-              <TierCard key={plan.id} plan={plan} onSelectPlan={onSelectPlan} />
-            ))}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+              {VENDOR_PLANS.map((plan) => (
+                <TierCard key={plan.id} plan={plan} onSelectPlan={onSelectPlan} />
+              ))}
+            </div>
+            <p className="mt-6 text-center font-body text-label-sm text-light-on-surface-variant">
+              El precio varía según el número de ítems. Arranque único de $200 a $500 + IVA.
+            </p>
           </div>
         )}
       </div>

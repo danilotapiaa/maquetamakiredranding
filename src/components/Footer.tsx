@@ -13,7 +13,7 @@ export function Footer({ onOpenPrivacy, onOpenTerms }: FooterProps) {
           <div className="md:col-span-5 flex flex-col gap-gutter-sm">
             <MakiLogo variant="footer" />
             <p className="font-body text-body-md text-sage-muted max-w-sm">
-              El control de tu negocio al alcance de tu mano. Ecosistema comercial y facturación electrónica respaldado por FENIX Corp desde 1997.
+              Tu negocio bajo control, en la palma de tu mano. Punto de venta, facturación electrónica y gestión comercial de Grupo Fenix Corp.
             </p>
           </div>
 
@@ -59,21 +59,26 @@ export function Footer({ onOpenPrivacy, onOpenTerms }: FooterProps) {
             <h3 className="font-label text-label-sm text-lime-electric uppercase tracking-wider mb-1">
               Contacto directo
             </h3>
-            <p className="font-body text-body-md text-sage-muted">Quito &amp; Latacunga, Ecuador</p>
+            <p className="font-body text-body-md text-sage-muted">Quito y Latacunga, Ecuador</p>
             <a
-              href="https://wa.me/593990765575"
+              href="https://wa.me/593984462763"
               target="_blank"
               rel="noopener noreferrer"
               className="font-label text-label-lg text-lime-electric hover:underline"
             >
-              +593 99 076 5575
+              +593 98 446 2763
             </a>
-            <p className="font-body text-label-sm text-sage-muted">hola@makipos.la</p>
+            <a
+              href="mailto:ventas@makipos.la"
+              className="font-body text-label-sm text-sage-muted hover:text-surface-white transition-colors"
+            >
+              ventas@makipos.la
+            </a>
           </div>
         </div>
 
         <div className="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md text-sage-muted font-body text-label-sm">
-          <p>© 2026 Maki POS · Una solución de FENIX Corp. Todos los derechos reservados.</p>
+          <p>© 2026 Maki. Parte de Grupo Fenix Corp. Todos los derechos reservados.</p>
           <div className="flex items-center gap-gutter-lg">
             <button
               type="button"

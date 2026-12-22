@@ -4,7 +4,11 @@ import { SERVICES, ServiceTabKey } from '../data/makiData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { MakiLogo } from './MakiLogo';
 
-export function ServicesSection() {
+interface ServicesSectionProps {
+  onSelectPlan: (planName: string) => void;
+}
+
+export function ServicesSection({ onSelectPlan }: ServicesSectionProps) {
   const [activeKey, setActiveKey] = useState<ServiceTabKey>('pos');
   const [direction, setDirection] = useState<'right' | 'left'>('right');
   const headerReveal = useScrollReveal();
@@ -71,23 +75,23 @@ export function ServicesSection() {
       <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div
           ref={headerReveal.ref}
-          className={`reveal-item ${headerReveal.isVisible ? 'is-visible' : ''} flex flex-col md:flex-row md:items-end justify-between gap-5 lg:gap-6 mb-8`}
+          className={`reveal-item ${headerReveal.isVisible ? 'is-visible' : ''} flex flex-col xl:flex-row xl:items-end justify-between gap-5 lg:gap-6 mb-8`}
         >
-          <div className="max-w-2xl">
+          <div className="max-w-xl">
             <span className="inline-block font-label text-label-sm text-forest-deep bg-surface-mint px-3.5 py-1 rounded-full mb-2">
-              ECOSISTEMA MODULAR
+              ECOSISTEMA MAKI
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep text-balance">
-              Un sistema diseñado para cada etapa de tu operación
+              Una sola plataforma para vender, controlar y crecer
             </h2>
           </div>
 
-          {/* 5 Interactive Service Tabs with Smooth Sliding Pill */}
+          {/* 6 Interactive Service Tabs with Smooth Sliding Pill */}
           <div
             ref={tabListRef}
             role="tablist"
-            aria-label="Servicios de Maki POS"
-            className="relative isolate flex flex-wrap justify-center sm:inline-flex items-center gap-1.5 bg-surface-white p-1.5 rounded-2xl sm:rounded-full border border-light-outline shadow-sm w-full sm:w-auto"
+            aria-label="Servicios de Maki"
+            className="relative isolate flex flex-wrap justify-center sm:inline-flex items-center gap-1 bg-surface-white p-1.5 rounded-2xl sm:rounded-full border border-light-outline shadow-sm w-full sm:w-auto max-w-full"
           >
             {pillStyle.ready && (
               <span
@@ -113,13 +117,22 @@ export function ServicesSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleTabChange(srv.key, idx)}
-                  className={`relative z-10 min-h-[40px] px-4 py-2 rounded-xl sm:rounded-full font-label text-xs sm:text-label-lg whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
+                  className={`relative z-10 min-h-[40px] px-3 sm:px-3.5 lg:px-4 py-2 rounded-xl sm:rounded-full font-label text-xs sm:text-sm whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
                     isSelected
                       ? 'text-surface-white'
                       : 'text-light-on-surface-variant hover:text-forest-deep'
                   }`}
                 >
-                  <span className="relative z-10">{srv.tabLabel}</span>
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    {srv.accentHex && (
+                      <span
+                        aria-hidden="true"
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: srv.accentHex }}
+                      />
+                    )}
+                    <span>{srv.tabLabel}</span>
+                  </span>
                 </button>
               );
             })}
@@ -142,7 +155,13 @@ export function ServicesSection() {
             <article className="sm:col-span-2 bg-surface-white border border-light-outline rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-md hover:border-forest-deep/25">
               <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm mb-3">
+                  <span
+                    className={`inline-flex items-center gap-2 px-3 py-1 rounded-full font-label text-label-sm mb-3 ${
+                      currentService.accentHex
+                        ? 'bg-[#FFE54A]/35 text-forest-deep border border-[#FFE54A]'
+                        : 'bg-surface-mint text-forest-deep'
+                    }`}
+                  >
                     <span className={`w-2 h-2 rounded-full ${currentService.dotClass}`} aria-hidden="true" />
                     <span>{currentService.badge}</span>
                   </span>
@@ -150,7 +169,13 @@ export function ServicesSection() {
                     {currentService.title}
                   </h3>
                 </div>
-                <span className="w-11 h-11 sm:w-12 sm:h-12 rounded-md bg-forest-deep text-lime-electric inline-flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <span
+                  className={`w-11 h-11 sm:w-12 sm:h-12 rounded-md inline-flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                    currentService.accentHex
+                      ? 'bg-[#FFE54A] text-forest-deep shadow-sm'
+                      : 'bg-forest-deep text-lime-electric'
+                  }`}
+                >
                   <span className="material-symbols-outlined text-[22px] sm:text-[24px]" aria-hidden="true">
                     {currentService.icon}
                   </span>
@@ -161,39 +186,87 @@ export function ServicesSection() {
                 {currentService.desc}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-light-outline">
-                {currentService.features.map((feat, idx) => (
-                  <div
-                    key={feat.title}
-                    style={{ '--stagger-delay': `${idx * 65}ms` } as CSSProperties}
-                    className="hero-stagger p-3 rounded-md bg-surface-neutral transition-colors duration-200 hover:bg-surface-mint/60"
-                  >
-                    <p className="font-label text-label-lg text-forest-deep">{feat.title}</p>
-                    <p className="font-body text-label-sm text-light-on-surface-variant">{feat.desc}</p>
-                  </div>
-                ))}
-              </div>
+              {currentService.features && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-light-outline">
+                  {currentService.features.map((feat, idx) => (
+                    <div
+                      key={feat.title}
+                      style={{ '--stagger-delay': `${idx * 65}ms` } as CSSProperties}
+                      className="hero-stagger p-3 rounded-md bg-surface-neutral transition-colors duration-200 hover:bg-surface-mint/60"
+                    >
+                      <p className="font-label text-label-lg text-forest-deep">{feat.title}</p>
+                      <p className="font-body text-label-sm text-light-on-surface-variant">{feat.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </article>
 
-            {/* Secondary Bento Cards */}
-            {currentService.subCards.map((sub, idx) => (
-              <article
-                key={sub.title}
-                style={{ '--stagger-delay': `${140 + idx * 75}ms` } as CSSProperties}
-                className="hero-stagger group bg-surface-white border border-light-outline rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-2.5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-md hover:border-emerald-brand/50"
-              >
-                <span
-                  className="material-symbols-outlined text-forest-deep text-[28px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:text-emerald-brand"
-                  aria-hidden="true"
+            {/* Secondary Bento Cards OR Highlighted Reseller Program CTA Block */}
+            {currentService.subCards &&
+              currentService.subCards.map((sub, idx) => (
+                <article
+                  key={sub.title}
+                  style={{ '--stagger-delay': `${140 + idx * 75}ms` } as CSSProperties}
+                  className="hero-stagger group bg-surface-white border border-light-outline rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-2.5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-md hover:border-emerald-brand/50"
                 >
-                  {sub.icon}
-                </span>
+                  <span
+                    className="material-symbols-outlined text-forest-deep text-[28px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:text-emerald-brand"
+                    aria-hidden="true"
+                  >
+                    {sub.icon}
+                  </span>
+                  <div>
+                    <h4 className="font-title text-title-md text-forest-deep mb-1">{sub.title}</h4>
+                    <p className="font-body text-body-md text-light-on-surface-variant">{sub.desc}</p>
+                  </div>
+                </article>
+              ))}
+
+            {currentService.resellerCta && (
+              <article
+                style={{ '--stagger-delay': '140ms' } as CSSProperties}
+                className="hero-stagger sm:col-span-2 bg-surface-mint border-2 border-emerald-brand/45 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-sm"
+              >
+                <div className="flex flex-col gap-2">
+                  <h4 className="font-title text-title-lg text-forest-deep">
+                    {currentService.resellerCta.title}
+                  </h4>
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    {currentService.resellerCta.desc}
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+                    {currentService.resellerCta.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 rounded-md bg-surface-white/90 border border-light-outline px-3 py-2.5 text-forest-deep font-label text-label-sm"
+                      >
+                        <span
+                          className="material-symbols-outlined text-emerald-brand text-[18px] shrink-0 mt-0.5"
+                          aria-hidden="true"
+                        >
+                          check_circle
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
                 <div>
-                  <h4 className="font-title text-title-md text-forest-deep mb-1">{sub.title}</h4>
-                  <p className="font-body text-body-md text-light-on-surface-variant">{sub.desc}</p>
+                  <a
+                    href="#contacto"
+                    onClick={() => onSelectPlan(currentService.resellerCta!.preselectValue)}
+                    className="btn-sheen min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                  >
+                    <span>{currentService.resellerCta.buttonLabel}</span>
+                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                      arrow_forward
+                    </span>
+                  </a>
                 </div>
               </article>
-            ))}
+            )}
           </div>
 
           {/* Right: Signature Frame C (Floating Logo Tab Card) (5 cols) */}
@@ -208,10 +281,10 @@ export function ServicesSection() {
 
               <div className="flex flex-col gap-4">
                 <h3 className="font-display text-2xl sm:text-headline-md text-surface-white leading-tight text-balance">
-                  <span className="text-lime-electric">Crecemos contigo</span> para que tengas el control de tu negocio
+                  <span className="text-lime-electric">Maki crece contigo</span> y te da el control de tu negocio.
                 </h3>
                 <p className="font-body text-body-md text-sage-muted">
-                  Activa módulos adicionales cuando los necesites sin cambiar de plataforma ni perder tu historial.
+                  Empieza con lo que necesitas hoy y suma módulos cuando tu negocio crezca, en la misma plataforma.
                 </p>
                 <div className="pt-1">
                   <a
