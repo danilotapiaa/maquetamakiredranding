@@ -11,16 +11,27 @@ import { PlansSection } from './components/PlansSection';
 import { PromoHardwareSection } from './components/PromoHardwareSection';
 import { PromoWorkshopSection } from './components/PromoWorkshopSection';
 import { ServicesSection } from './components/ServicesSection';
-import { PLAN_OPTIONS } from './data/makiData';
+import { PLAN_OPTIONS, PlanCategory } from './data/makiData';
 
 export default function App() {
   const [selectedPlan, setSelectedPlan] = useState<string>(PLAN_OPTIONS[0]);
   const [planPulseTick, setPlanPulseTick] = useState(0);
+  const [requestedPlanCategory, setRequestedPlanCategory] = useState<{
+    category: PlanCategory;
+    tick: number;
+  } | null>(null);
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
 
   const handleSelectPlan = useCallback((planName: string) => {
     setSelectedPlan(planName);
     setPlanPulseTick((prev) => prev + 1);
+  }, []);
+
+  const handleSelectPlanCategory = useCallback((category: PlanCategory) => {
+    setRequestedPlanCategory((prev) => ({
+      category,
+      tick: (prev?.tick ?? 0) + 1,
+    }));
   }, []);
 
   useEffect(() => {
@@ -72,10 +83,16 @@ export default function App() {
       <main>
         <HeroSection />
         <ClientsMarquee />
-        <ServicesSection onSelectPlan={handleSelectPlan} />
+        <ServicesSection
+          onSelectPlan={handleSelectPlan}
+          onSelectPlanCategory={handleSelectPlanCategory}
+        />
         <PromoHardwareSection onSelectPlan={handleSelectPlan} />
         <AboutSection />
-        <PlansSection onSelectPlan={handleSelectPlan} />
+        <PlansSection
+          onSelectPlan={handleSelectPlan}
+          requestedCategory={requestedPlanCategory}
+        />
         <PromoWorkshopSection onSelectPlan={handleSelectPlan} />
         <IntegrationsSection />
         <ContactSection

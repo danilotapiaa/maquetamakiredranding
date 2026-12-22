@@ -186,7 +186,7 @@ function HeroSlideMockup({ slideId }: { slideId: number }) {
 
             <div className="grid grid-cols-3 gap-2">
               {[
-                { icon: Store, title: 'Tienda POS', metric: '148 ventas', tag: 'Caja activa' },
+                { icon: Store, title: 'Tienda Pos', metric: '148 ventas', tag: 'Caja activa' },
                 { icon: Globe, title: 'E-commerce', metric: '64 pedidos', tag: 'Catálogo web' },
                 { icon: Smartphone, title: 'App Móvil', metric: '39 pedidos', tag: 'Ruta y delivery' },
               ].map((channel) => {
@@ -394,34 +394,6 @@ export function HeroSection() {
                   <span>Ver planes</span>
                 </a>
               </div>
-
-              <div
-                style={{ '--stagger-delay': '240ms' } as CSSProperties}
-                className="hero-stagger flex flex-wrap items-center gap-x-6 gap-y-2 pt-1.5 text-[#D6EFE3]"
-              >
-                <div className="flex items-center gap-2">
-                  <span
-                    className="material-symbols-outlined text-lime-electric text-[19px] drop-shadow-[0_0_6px_rgba(187,244,59,0.28)]"
-                    aria-hidden="true"
-                  >
-                    verified
-                  </span>
-                  <span className="font-label text-label-sm lg:text-[13px] text-white/95">
-                    Parte de Grupo Fenix Corp
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span
-                    className="material-symbols-outlined text-lime-electric text-[19px] drop-shadow-[0_0_6px_rgba(187,244,59,0.28)]"
-                    aria-hidden="true"
-                  >
-                    public
-                  </span>
-                  <span className="font-label text-label-sm lg:text-[13px] text-[#D6EFE3]">
-                    Presentes en Ecuador y Perú
-                  </span>
-                </div>
-              </div>
             </div>
 
             {/* Right Visual Stage (6 cols) — Responsive viewport-scaled framing with Maki UI fallback */}
@@ -484,34 +456,6 @@ export function HeroSection() {
                       </p>
                       <p className="font-title text-xs sm:text-sm leading-tight text-surface-white tabular-nums truncate">
                         {activeSlide.chip1Val}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Floating Metric Chip 2 — Out-of-phase float drift + live emerald status pulse */}
-                <div
-                  key={`chip2-${activeSlide.id}`}
-                  style={
-                    {
-                      '--stagger-delay': '170ms',
-                      transform:
-                        'translate3d(calc(var(--px, 0px) * -0.65), calc(var(--py, 0px) * -0.65), 0)',
-                    } as CSSProperties
-                  }
-                  className="hero-stagger hidden sm:block absolute bottom-4 right-4 transition-transform duration-300 ease-out"
-                >
-                  <div className="animate-drift-b bg-surface-white text-forest-deep rounded-md px-3.5 py-2.5 flex items-center gap-2.5 shadow-xl border border-forest-deep/10">
-                    <span className="relative flex w-2.5 h-2.5 shrink-0" aria-hidden="true">
-                      <span className="animate-status-pulse absolute inset-0 rounded-full bg-emerald-brand opacity-75" />
-                      <span className="relative inline-flex w-2.5 h-2.5 rounded-full bg-emerald-brand" />
-                    </span>
-                    <div>
-                      <p className="font-label text-[11px] leading-tight text-light-on-surface-variant">
-                        {activeSlide.chip2Label}
-                      </p>
-                      <p className="font-title text-sm leading-tight text-forest-deep tabular-nums">
-                        {activeSlide.chip2Val}
                       </p>
                     </div>
                   </div>

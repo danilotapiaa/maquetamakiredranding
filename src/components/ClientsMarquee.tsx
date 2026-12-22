@@ -1,4 +1,57 @@
-import { CLIENT_LOGOS, INDUSTRY_VERTICALS } from '../data/makiData';
+import { useState } from 'react';
+import { CLIENT_LOGOS, ClientLogo, INDUSTRY_VERTICALS } from '../data/makiData';
+
+type LogoStage = 'remote' | 'local' | 'wordmark';
+
+function resolveLocalAssetPath(localPath: string): string {
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${localPath.replace(/^\.?\//, '')}`;
+}
+
+function ClientLogoCard({ client }: { client: ClientLogo }) {
+  const [stage, setStage] = useState<LogoStage>(() =>
+    client.logoUrl.trim() ? 'remote' : client.localLogoPath.trim() ? 'local' : 'wordmark',
+  );
+
+  const activeSrc =
+    stage === 'remote'
+      ? client.logoUrl
+      : stage === 'local'
+        ? resolveLocalAssetPath(client.localLogoPath)
+        : '';
+
+  const handleImageError = () => {
+    if (stage === 'remote' && client.localLogoPath.trim()) {
+      setStage('local');
+    } else {
+      setStage('wordmark');
+    }
+  };
+
+  return (
+    <div className="group h-16 sm:h-[68px] px-7 rounded-2xl bg-white border border-[#003B2A]/10 flex items-center justify-center shrink-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#003B2A]/25 hover:shadow-sm">
+      {stage !== 'wordmark' && activeSrc ? (
+        <img
+          src={activeSrc}
+          alt={client.name}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={handleImageError}
+          className="max-h-10 max-w-[150px] w-auto object-contain transition-all duration-300 opacity-90 group-hover:opacity-100 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <span
+          className={`font-display text-[#003B2A] whitespace-nowrap leading-none transition-opacity duration-300 opacity-90 group-hover:opacity-100 ${
+            client.wordmarkStyle ?? 'tracking-[0.04em] font-bold text-[17px]'
+          }`}
+        >
+          {client.name}
+        </span>
+      )}
+    </div>
+  );
+}
 
 export function ClientsMarquee() {
   return (
@@ -16,8 +69,8 @@ export function ClientsMarquee() {
       </div>
 
       {/* Dual-Row Seamless Infinite Marquee (two identical >100vw halves per row) */}
-      <div className="marquee-wrapper marquee-fade-mask flex flex-col gap-gutter-sm py-1">
-        {/* Row 1: Interactive Client Logo Cards */}
+      <div className="marquee-wrapper marquee-fade-mask flex flex-col gap-3 py-1">
+        {/* Row 1: Uniform Horizontal Client Logo Tiles (real logo image -> local override -> clean editorial wordmark) */}
         <div className="marquee-track-left py-1">
           {[0, 1].map((halfIdx) => (
             <div
@@ -27,40 +80,29 @@ export function ClientsMarquee() {
             >
               {[0, 1, 2].map((rep) =>
                 CLIENT_LOGOS.map((client) => (
-                  <div
-                    key={`${client.name}-${halfIdx}-${rep}`}
-                    className="px-6 py-3 rounded-md bg-surface-neutral border border-light-outline flex items-center gap-2.5 shrink-0 opacity-85 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 hover:-translate-y-1 hover:bg-surface-white hover:border-lime-electric hover:shadow-[0_6px_18px_rgba(187,244,59,0.28)]"
-                  >
-                    <span
-                      className={`w-2.5 h-2.5 rounded-full ${client.dotColorClass}`}
-                      aria-hidden="true"
-                    />
-                    <span className="font-title text-title-md text-forest-deep whitespace-nowrap">
-                      {client.name}
-                    </span>
-                  </div>
+                  <ClientLogoCard key={`${client.slug}-${halfIdx}-${rep}`} client={client} />
                 )),
               )}
             </div>
           ))}
         </div>
 
-        {/* Row 2: Industry Vertical Pills */}
+        {/* Row 2: Visually Lighter Industry Vertical Pills */}
         <div className="marquee-track-right py-1">
           {[0, 1].map((halfIdx) => (
             <div
               key={`industries-half-${halfIdx}`}
               aria-hidden={halfIdx === 1 ? true : undefined}
-              className="min-w-max shrink-0 flex items-center gap-4 pr-4"
+              className="min-w-max shrink-0 flex items-center gap-3.5 pr-3.5"
             >
               {[0, 1, 2].map((rep) =>
                 INDUSTRY_VERTICALS.map((item) => (
                   <span
                     key={`${item.label}-${halfIdx}-${rep}`}
-                    className={`px-4 py-1.5 rounded-full font-label text-label-sm whitespace-nowrap shrink-0 opacity-90 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(19,208,102,0.18)] ${
+                    className={`px-3.5 py-1 rounded-full font-label text-xs whitespace-nowrap shrink-0 opacity-80 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:opacity-100 hover:-translate-y-0.5 ${
                       item.variant === 'mint'
-                        ? 'bg-surface-mint text-forest-deep border border-transparent hover:border-emerald-brand/50'
-                        : 'bg-surface-neutral border border-light-outline text-forest-deep hover:border-lime-electric hover:bg-surface-white'
+                        ? 'bg-surface-mint/70 text-[#003B2A]/85 border border-[#003B2A]/10 hover:border-emerald-brand/45'
+                        : 'bg-surface-neutral/80 border border-light-outline/80 text-[#003B2A]/80 hover:border-[#003B2A]/25 hover:bg-surface-white'
                     }`}
                   >
                     {item.label}

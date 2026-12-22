@@ -1,14 +1,19 @@
 import { useState, useRef, useLayoutEffect, useCallback } from 'react';
 import type { CSSProperties } from 'react';
-import { SERVICES, ServiceTabKey } from '../data/makiData';
+import { PlanCategory, SERVICES, ServiceTabKey } from '../data/makiData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { MakiLogo } from './MakiLogo';
+import { MakiIsotipo, MakiLogo } from './MakiLogo';
+import { SafeImage } from './SafeImage';
 
 interface ServicesSectionProps {
   onSelectPlan: (planName: string) => void;
+  onSelectPlanCategory?: (category: PlanCategory) => void;
 }
 
-export function ServicesSection({ onSelectPlan }: ServicesSectionProps) {
+export function ServicesSection({
+  onSelectPlan,
+  onSelectPlanCategory,
+}: ServicesSectionProps) {
   const [activeKey, setActiveKey] = useState<ServiceTabKey>('pos');
   const [direction, setDirection] = useState<'right' | 'left'>('right');
   const headerReveal = useScrollReveal();
@@ -20,6 +25,7 @@ export function ServicesSection({ onSelectPlan }: ServicesSectionProps) {
 
   const currentIndex = SERVICES.findIndex((s) => s.key === activeKey);
   const currentService = SERVICES[currentIndex] ?? SERVICES[0];
+  const verticalColor = currentService.brandColor;
 
   const updatePill = useCallback(() => {
     const activeBtn = tabRefs.current[activeKey];
@@ -70,38 +76,65 @@ export function ServicesSection({ onSelectPlan }: ServicesSectionProps) {
     setActiveKey(nextKey);
   };
 
+  const handleRightCardCta = () => {
+    const { planCategory, preselectValue } = currentService.rightCard;
+    if (planCategory && onSelectPlanCategory) {
+      onSelectPlanCategory(planCategory);
+    }
+    if (preselectValue) {
+      onSelectPlan(preselectValue);
+    }
+  };
+
   return (
-    <section id="servicios" className="bg-surface-neutral py-10 sm:py-14 lg:py-16">
+    <section
+      id="servicios"
+      style={{ '--vertical-color': verticalColor } as CSSProperties}
+      className="bg-surface-neutral py-10 sm:py-14 lg:py-16"
+    >
       <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div
           ref={headerReveal.ref}
-          className={`reveal-item ${headerReveal.isVisible ? 'is-visible' : ''} flex flex-col xl:flex-row xl:items-end justify-between gap-5 lg:gap-6 mb-8`}
+          className={`reveal-item ${headerReveal.isVisible ? 'is-visible' : ''} flex flex-col gap-5 lg:gap-6 mb-8`}
         >
-          <div className="max-w-xl">
-            <span className="inline-block font-label text-label-sm text-forest-deep bg-surface-mint px-3.5 py-1 rounded-full mb-2">
-              ECOSISTEMA MAKI
+          <div className="max-w-2xl">
+            <span
+              className="inline-flex items-center gap-2 font-label text-label-sm text-forest-deep px-3.5 py-1 rounded-full mb-2 border transition-all duration-500"
+              style={{
+                backgroundColor: `${verticalColor}26`,
+                borderColor: `${verticalColor}70`,
+              }}
+            >
+              <span
+                className="w-2 h-2 rounded-full shrink-0 transition-colors duration-500"
+                style={{ backgroundColor: verticalColor }}
+                aria-hidden="true"
+              />
+              <span>ECOSISTEMA MAKI</span>
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep text-balance">
               Una sola plataforma para vender, controlar y crecer
             </h2>
           </div>
 
-          {/* 6 Interactive Service Tabs with Smooth Sliding Pill */}
+          {/* 6 Official Maki Ecosystem Tabs with official MakiIsotipo & vivid vertical brand color highlight */}
           <div
             ref={tabListRef}
             role="tablist"
-            aria-label="Servicios de Maki"
-            className="relative isolate flex flex-wrap justify-center sm:inline-flex items-center gap-1 bg-surface-white p-1.5 rounded-2xl sm:rounded-full border border-light-outline shadow-sm w-full sm:w-auto max-w-full"
+            aria-label="Ecosistema Maki"
+            className="relative isolate flex flex-wrap items-center gap-1.5 bg-surface-white p-1.5 rounded-2xl lg:rounded-full border border-light-outline shadow-sm w-full lg:w-fit max-w-full"
           >
             {pillStyle.ready && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 z-0 rounded-xl sm:rounded-full bg-forest-deep shadow-sm transition-[transform,width,top,height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className="pointer-events-none absolute left-0 z-0 rounded-xl lg:rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 style={{
                   top: `${pillStyle.top}px`,
                   width: `${pillStyle.width}px`,
                   height: `${pillStyle.height}px`,
                   transform: `translateX(${pillStyle.left}px)`,
+                  backgroundColor: verticalColor,
+                  boxShadow: `0 8px 20px -4px ${verticalColor}80`,
                 }}
               />
             )}
@@ -117,20 +150,18 @@ export function ServicesSection({ onSelectPlan }: ServicesSectionProps) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleTabChange(srv.key, idx)}
-                  className={`relative z-10 min-h-[40px] px-3 sm:px-3.5 lg:px-4 py-2 rounded-xl sm:rounded-full font-label text-xs sm:text-sm whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
+                  className={`relative z-10 min-h-[42px] px-3 sm:px-3.5 lg:px-4 py-2 rounded-xl lg:rounded-full font-label text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
                     isSelected
-                      ? 'text-surface-white'
+                      ? 'text-forest-deep font-bold'
                       : 'text-light-on-surface-variant hover:text-forest-deep'
                   }`}
                 >
-                  <span className="relative z-10 inline-flex items-center gap-1.5">
-                    {srv.accentHex && (
-                      <span
-                        aria-hidden="true"
-                        className="w-2 h-2 rounded-full shrink-0"
-                        style={{ backgroundColor: srv.accentHex }}
-                      />
-                    )}
+                  <span className="relative z-10 inline-flex items-center gap-2">
+                    <MakiIsotipo
+                      bgColor={isSelected ? '#003B2A' : srv.brandColor}
+                      markColor={isSelected ? srv.brandColor : '#003B2A'}
+                      className="w-6 h-6 shrink-0 transition-transform duration-300"
+                    />
                     <span>{srv.tabLabel}</span>
                   </span>
                 </button>
@@ -144,25 +175,44 @@ export function ServicesSection({ onSelectPlan }: ServicesSectionProps) {
           ref={gridReveal.ref}
           className={`reveal-item ${gridReveal.isVisible ? 'is-visible' : ''} grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch`}
         >
-          {/* Left Main Feature Cards (7 cols) — Animated on tab switch */}
+          {/* Left Main Feature Cards (7 cols) — Animated & dynamically themed on tab switch */}
           <div
             key={currentService.key}
             className={`lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6 ${
               direction === 'right' ? 'animate-panel-right' : 'animate-panel-left'
             }`}
           >
-            {/* Hero Bento Card */}
-            <article className="sm:col-span-2 bg-surface-white border border-light-outline rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-md hover:border-forest-deep/25">
-              <div className="flex items-start justify-between gap-4">
+            {/* Hero Bento Card with vivid top accent strip, tinted border & soft radial corner glow */}
+            <article
+              className="relative overflow-hidden sm:col-span-2 bg-surface-white border border-t-4 rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lg"
+              style={{
+                borderColor: `${verticalColor}66`,
+                borderTopColor: verticalColor,
+              }}
+            >
+              {/* Soft tinted radial corner glow */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 transition-all duration-500"
+                style={{
+                  background: `radial-gradient(circle at 92% 8%, ${verticalColor}1A 0%, transparent 58%)`,
+                }}
+              />
+
+              <div className="relative z-10 flex items-start justify-between gap-4">
                 <div className="min-w-0">
                   <span
-                    className={`inline-flex items-center gap-2 px-3 py-1 rounded-full font-label text-label-sm mb-3 ${
-                      currentService.accentHex
-                        ? 'bg-[#FFE54A]/35 text-forest-deep border border-[#FFE54A]'
-                        : 'bg-surface-mint text-forest-deep'
-                    }`}
+                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-label text-label-sm font-bold text-forest-deep mb-3 border transition-all duration-500"
+                    style={{
+                      backgroundColor: `${verticalColor}28`,
+                      borderColor: `${verticalColor}85`,
+                    }}
                   >
-                    <span className={`w-2 h-2 rounded-full ${currentService.dotClass}`} aria-hidden="true" />
+                    <span
+                      className="w-2.5 h-2.5 rounded-full shrink-0 transition-colors duration-500"
+                      style={{ backgroundColor: verticalColor }}
+                      aria-hidden="true"
+                    />
                     <span>{currentService.badge}</span>
                   </span>
                   <h3 className="font-headline text-2xl sm:text-headline-md text-forest-deep text-balance">
@@ -170,29 +220,34 @@ export function ServicesSection({ onSelectPlan }: ServicesSectionProps) {
                   </h3>
                 </div>
                 <span
-                  className={`w-11 h-11 sm:w-12 sm:h-12 rounded-md inline-flex items-center justify-center shrink-0 transition-transform duration-300 ${
-                    currentService.accentHex
-                      ? 'bg-[#FFE54A] text-forest-deep shadow-sm'
-                      : 'bg-forest-deep text-lime-electric'
-                  }`}
+                  className="w-12 h-12 sm:w-13 sm:h-13 rounded-xl inline-flex items-center justify-center shrink-0 text-forest-deep transition-all duration-500"
+                  style={{
+                    backgroundColor: verticalColor,
+                    boxShadow: `0 10px 22px -6px ${verticalColor}90`,
+                  }}
                 >
-                  <span className="material-symbols-outlined text-[22px] sm:text-[24px]" aria-hidden="true">
+                  <span className="material-symbols-outlined text-[24px] sm:text-[26px]" aria-hidden="true">
                     {currentService.icon}
                   </span>
                 </span>
               </div>
 
-              <p className="font-body text-body-md text-light-on-surface-variant">
+              <p className="relative z-10 font-body text-body-md text-light-on-surface-variant">
                 {currentService.desc}
               </p>
 
               {currentService.features && (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-light-outline">
+                <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-light-outline/80">
                   {currentService.features.map((feat, idx) => (
                     <div
                       key={feat.title}
-                      style={{ '--stagger-delay': `${idx * 65}ms` } as CSSProperties}
-                      className="hero-stagger p-3 rounded-md bg-surface-neutral transition-colors duration-200 hover:bg-surface-mint/60"
+                      style={
+                        {
+                          '--stagger-delay': `${idx * 65}ms`,
+                          borderLeftColor: verticalColor,
+                        } as CSSProperties
+                      }
+                      className="hero-stagger p-3 rounded-lg bg-surface-neutral/90 border border-light-outline/70 border-l-4 transition-all duration-300 hover:bg-surface-white hover:shadow-sm"
                     >
                       <p className="font-label text-label-lg text-forest-deep">{feat.title}</p>
                       <p className="font-body text-label-sm text-light-on-surface-variant">{feat.desc}</p>
@@ -207,14 +262,27 @@ export function ServicesSection({ onSelectPlan }: ServicesSectionProps) {
               currentService.subCards.map((sub, idx) => (
                 <article
                   key={sub.title}
-                  style={{ '--stagger-delay': `${140 + idx * 75}ms` } as CSSProperties}
-                  className="hero-stagger group bg-surface-white border border-light-outline rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-2.5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-md hover:border-emerald-brand/50"
+                  style={
+                    {
+                      '--stagger-delay': `${140 + idx * 75}ms`,
+                      borderColor: `${verticalColor}4D`,
+                    } as CSSProperties
+                  }
+                  className="hero-stagger group bg-surface-white border rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-3.5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-md hover:border-[var(--vertical-color)]"
                 >
                   <span
-                    className="material-symbols-outlined text-forest-deep text-[28px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 group-hover:text-emerald-brand"
-                    aria-hidden="true"
+                    className="w-11 h-11 rounded-xl inline-flex items-center justify-center shrink-0 text-forest-deep border transition-all duration-500 group-hover:scale-110"
+                    style={{
+                      backgroundColor: `${verticalColor}30`,
+                      borderColor: `${verticalColor}80`,
+                    }}
                   >
-                    {sub.icon}
+                    <span
+                      className="material-symbols-outlined text-[24px]"
+                      aria-hidden="true"
+                    >
+                      {sub.icon}
+                    </span>
                   </span>
                   <div>
                     <h4 className="font-title text-title-md text-forest-deep mb-1">{sub.title}</h4>
@@ -225,8 +293,14 @@ export function ServicesSection({ onSelectPlan }: ServicesSectionProps) {
 
             {currentService.resellerCta && (
               <article
-                style={{ '--stagger-delay': '140ms' } as CSSProperties}
-                className="hero-stagger sm:col-span-2 bg-surface-mint border-2 border-emerald-brand/45 rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-sm"
+                style={
+                  {
+                    '--stagger-delay': '140ms',
+                    borderColor: `${verticalColor}99`,
+                    backgroundColor: `${verticalColor}18`,
+                  } as CSSProperties
+                }
+                className="hero-stagger sm:col-span-2 border-2 rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-sm transition-all duration-500"
               >
                 <div className="flex flex-col gap-2">
                   <h4 className="font-title text-title-lg text-forest-deep">
@@ -239,10 +313,11 @@ export function ServicesSection({ onSelectPlan }: ServicesSectionProps) {
                     {currentService.resellerCta.highlights.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2 rounded-md bg-surface-white/90 border border-light-outline px-3 py-2.5 text-forest-deep font-label text-label-sm"
+                        style={{ borderLeftColor: verticalColor }}
+                        className="flex items-start gap-2 rounded-lg bg-surface-white/95 border border-light-outline border-l-4 px-3 py-2.5 text-forest-deep font-label text-label-sm"
                       >
                         <span
-                          className="material-symbols-outlined text-emerald-brand text-[18px] shrink-0 mt-0.5"
+                          className="material-symbols-outlined text-forest-deep text-[18px] shrink-0 mt-0.5"
                           aria-hidden="true"
                         >
                           check_circle
@@ -257,7 +332,11 @@ export function ServicesSection({ onSelectPlan }: ServicesSectionProps) {
                   <a
                     href="#contacto"
                     onClick={() => onSelectPlan(currentService.resellerCta!.preselectValue)}
-                    className="btn-sheen min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-forest-deep text-lime-electric font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                    className="btn-sheen min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-forest-deep font-label text-label-lg font-bold whitespace-nowrap shrink-0 transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.98]"
+                    style={{
+                      backgroundColor: verticalColor,
+                      boxShadow: `0 8px 20px -4px ${verticalColor}80`,
+                    }}
                   >
                     <span>{currentService.resellerCta.buttonLabel}</span>
                     <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
@@ -269,141 +348,107 @@ export function ServicesSection({ onSelectPlan }: ServicesSectionProps) {
             )}
           </div>
 
-          {/* Right: Signature Frame C (Floating Logo Tab Card) (5 cols) */}
+          {/* Right: Editorial Full-Bleed Module Showcase Card with Brand Gradient & Dynamic Floating Logo Badge (5 cols) */}
           <div className="lg:col-span-5 flex flex-col">
-            <div className="relative bg-forest-deep rounded-xl border-2 border-lime-electric/70 p-5 sm:p-7 pt-12 flex flex-col justify-center gap-6 h-full shadow-xl mt-8 lg:mt-0">
-              {/* Overlapping White Rounded Maki Logo Badge straddling top-right border */}
-              <div className="absolute -top-6 right-4 sm:right-6 transition-transform duration-300 hover:-translate-y-1">
-                <div className="animate-float-soft bg-surface-white border-2 border-forest-deep rounded-md px-3.5 py-2 flex items-center shadow-lg">
-                  <MakiLogo variant="badge" />
+            <div className="relative isolate rounded-xl min-h-[380px] sm:min-h-[430px] lg:min-h-full h-full shadow-xl mt-8 lg:mt-0">
+              {/* Overlapping White Rounded Maki Logo Badge straddling top-right border (z-30) */}
+              <div className="absolute -top-6 right-4 sm:right-6 z-30 transition-transform duration-300 hover:-translate-y-1">
+                <div
+                  className="animate-float-soft bg-surface-white border-2 rounded-xl px-3.5 py-2 flex items-center shadow-lg transition-all duration-500"
+                  style={{
+                    borderColor: '#003B2A',
+                    boxShadow: `0 12px 24px -8px ${verticalColor}75`,
+                  }}
+                >
+                  <MakiLogo
+                    variant="badge"
+                    isotipoBgColor={verticalColor}
+                    isotipoMarkColor="#003B2A"
+                  />
                 </div>
               </div>
 
-              <div className="flex flex-col gap-4">
-                <h3 className="font-display text-2xl sm:text-headline-md text-surface-white leading-tight text-balance">
-                  <span className="text-lime-electric">Maki crece contigo</span> y te da el control de tu negocio.
-                </h3>
-                <p className="font-body text-body-md text-sage-muted">
-                  Empieza con lo que necesitas hoy y suma módulos cuando tu negocio crezca, en la misma plataforma.
-                </p>
-                <div className="pt-1">
-                  <a
-                    href="#planes"
-                    className="btn-sheen min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+              {/* Clipped Full-Bleed Photo + Strengthened Directional Brand Gradient Container */}
+              <div
+                className="relative w-full h-full min-h-[380px] sm:min-h-[430px] lg:min-h-full rounded-xl overflow-hidden bg-forest-deep border-2 transition-all duration-500 flex flex-col justify-end"
+                style={{
+                  borderColor: `${verticalColor}99`,
+                  boxShadow: `0 20px 44px -16px ${verticalColor}55`,
+                }}
+              >
+                {/* Cross-fading full-bleed commercial photo per module */}
+                <div
+                  key={`eco-photo-${currentService.key}`}
+                  className="animate-hero-image absolute inset-0 z-0"
+                >
+                  <SafeImage
+                    src={currentService.rightCard.imageSrc}
+                    fallbackSrc={currentService.rightCard.fallbackImageSrc}
+                    alt={currentService.rightCard.imageAlt}
+                    className={`animate-ken-burns ${currentService.rightCard.imagePositionClass}`}
+                  />
+                </div>
+
+                {/* Strengthened directional gradient blending deep #003B2A/90 at bottom into luminous upper-right vertical brand wash */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-10 transition-all duration-500"
+                  style={{
+                    background: `linear-gradient(24deg, rgba(0, 59, 42, 0.92) 0%, rgba(0, 59, 42, 0.78) 40%, ${verticalColor}55 100%)`,
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 z-10 transition-all duration-500"
+                  style={{
+                    background: `radial-gradient(circle at 86% 14%, ${verticalColor}45 0%, transparent 56%)`,
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 z-10 bg-gradient-to-t from-forest-deep/92 via-forest-deep/45 to-transparent"
+                />
+
+                {/* Bottom Editorial Content: Vertical Pill Tag + Module Headline + Action-Oriented CTA Button */}
+                <div
+                  key={`eco-copy-${currentService.key}`}
+                  className={`relative z-20 p-6 sm:p-8 pt-24 flex flex-col items-start gap-5 ${
+                    direction === 'right' ? 'animate-panel-right' : 'animate-panel-left'
+                  }`}
+                >
+                  <span
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-label text-xs font-bold tracking-wide text-forest-deep shadow-md transition-all duration-500"
+                    style={{
+                      backgroundColor: verticalColor,
+                      boxShadow: `0 6px 16px -4px ${verticalColor}85`,
+                    }}
                   >
-                    <span>Compara planes ahora</span>
+                    <MakiIsotipo
+                      bgColor="#003B2A"
+                      markColor={verticalColor}
+                      className="w-4 h-4 shrink-0"
+                    />
+                    <span>{currentService.tabLabel}</span>
+                  </span>
+
+                  <h3 className="font-display text-2xl sm:text-[28px] xl:text-[32px] font-black text-surface-white leading-[1.14] tracking-[-0.02em] text-balance drop-shadow-sm">
+                    {currentService.rightCard.headline}
+                  </h3>
+
+                  <a
+                    href={currentService.rightCard.ctaHref}
+                    onClick={handleRightCardCta}
+                    className="btn-sheen min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-forest-deep font-label text-label-lg font-bold whitespace-nowrap shrink-0 transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.03] active:scale-[0.98]"
+                    style={{
+                      backgroundColor: verticalColor,
+                      boxShadow: `0 12px 26px -6px ${verticalColor}85`,
+                    }}
+                  >
+                    <span>{currentService.rightCard.ctaLabel}</span>
                     <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                       arrow_forward
                     </span>
                   </a>
-                </div>
-              </div>
-
-              {/* 5 Isometric Lime Wireframe Icons with staggered idle micro-motions & spring-lift glow */}
-              <div
-                className="grid grid-cols-5 gap-1.5 sm:gap-2 pt-5 mt-2 border-t border-dark-outline"
-                aria-label="Iconos del ecosistema Maki"
-              >
-                <div
-                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:bg-forest-card/75"
-                  title="Ubicaciones"
-                >
-                  <svg
-                    viewBox="0 0 48 48"
-                    className="animate-ico-pin w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:drop-shadow-[0_0_12px_rgba(187,244,59,0.85)]"
-                    fill="none"
-                    stroke="#BBF43B"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="24" cy="14" r="7" />
-                    <path d="M24 21V31" />
-                    <polygon points="14,33 24,28 34,33 24,38" />
-                    <path d="M14 33V37L24 42L34 37V33" />
-                  </svg>
-                </div>
-                <div
-                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:bg-forest-card/75"
-                  title="Delivery"
-                >
-                  <svg
-                    viewBox="0 0 48 48"
-                    className="animate-ico-scooter w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:drop-shadow-[0_0_12px_rgba(187,244,59,0.85)]"
-                    fill="none"
-                    stroke="#BBF43B"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="14" cy="34" r="4" />
-                    <circle cx="34" cy="34" r="4" />
-                    <path d="M14 34L18 22H26L30 34" />
-                    <path d="M26 22L29 14H33" />
-                    <rect x="10" y="18" width="9" height="6" rx="1" />
-                  </svg>
-                </div>
-                <div
-                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:bg-forest-card/75"
-                  title="Inventario"
-                >
-                  <svg
-                    viewBox="0 0 48 48"
-                    className="animate-ico-cube w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:drop-shadow-[0_0_12px_rgba(187,244,59,0.85)]"
-                    fill="none"
-                    stroke="#BBF43B"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <polygon points="24,8 38,16 38,32 24,40 10,32 10,16" />
-                    <path d="M10 16L24 24L38 16" />
-                    <path d="M24 24V40" />
-                    <path d="M17 12L31 20" />
-                    <path d="M31 12L17 20" />
-                  </svg>
-                </div>
-                <div
-                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:bg-forest-card/75"
-                  title="Logística"
-                >
-                  <svg
-                    viewBox="0 0 48 48"
-                    className="animate-ico-truck w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:drop-shadow-[0_0_12px_rgba(187,244,59,0.85)]"
-                    fill="none"
-                    stroke="#BBF43B"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <polygon points="8,20 22,12 34,19 20,27" />
-                    <path d="M8 20V31L20 38V27" />
-                    <path d="M20 38L34 30V19" />
-                    <path d="M34 24L40 27V33L34 36" />
-                  </svg>
-                </div>
-                <div
-                  className="group flex flex-col items-center gap-1 p-1.5 rounded-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:bg-forest-card/75"
-                  title="Tienda"
-                >
-                  <svg
-                    viewBox="0 0 48 48"
-                    className="animate-ico-basket w-8 h-8 sm:w-10 sm:h-10 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:drop-shadow-[0_0_12px_rgba(187,244,59,0.85)]"
-                    fill="none"
-                    stroke="#BBF43B"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <polygon points="10,22 24,14 38,22 24,30" />
-                    <path d="M10 22L14 34L24 40L34 34L38 22" />
-                    <path d="M18 18V10L30 17V25" />
-                  </svg>
                 </div>
               </div>
             </div>

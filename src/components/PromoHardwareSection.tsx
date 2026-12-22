@@ -1,5 +1,6 @@
+import { useEffect, useState } from 'react';
 import { CheckCircle2, Gift, QrCode, Sparkles, Stamp, Wallet } from 'lucide-react';
-import { FALLBACK_IMAGES, IMAGES } from '../data/makiData';
+import { FIDELIZACION_SLIDES } from '../data/makiData';
 import { usePointerParallax } from '../hooks/useInteractiveTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { SafeImage } from './SafeImage';
@@ -16,10 +17,11 @@ const LOYALTY_BENEFITS = [
   'Tarjetas editables',
 ];
 
+const CAROUSEL_INTERVAL_MS = 4000;
+
 function LoyaltyWalletVisual() {
   return (
     <div className="relative w-full h-full bg-gradient-to-br from-[#002D20] via-[#003B2A] to-[#123D2F] text-surface-white overflow-hidden select-none">
-      {/* Ambient emerald & lime lighting + subtle dot matrix */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -37,7 +39,6 @@ function LoyaltyWalletVisual() {
         }}
       />
 
-      {/* Safe inner margins so OPTIMIZA, CRECE, and GESTIONA z-30 pills never touch text */}
       <div className="relative z-10 w-full h-full flex flex-col justify-between pt-20 pb-14 px-5 sm:px-6 gap-3.5">
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 font-label text-[10px] sm:text-[11px] tracking-wider text-[#E8FAD8] uppercase">
@@ -50,7 +51,6 @@ function LoyaltyWalletVisual() {
           </span>
         </div>
 
-        {/* Digital Wallet Pass Card */}
         <div className="w-full rounded-2xl bg-[#07261C] border-2 border-[#1C4F3D] p-3.5 shadow-xl flex flex-col gap-3">
           <div className="flex items-center justify-between pb-2 border-b border-[#1C4F3D]">
             <span className="inline-flex items-center gap-1.5 font-label text-[11px] text-[#E8FAD8]">
@@ -89,7 +89,6 @@ function LoyaltyWalletVisual() {
           </div>
         </div>
 
-        {/* Companion Loyalty Highlights */}
         <div className="grid grid-cols-2 gap-2.5">
           <div className="rounded-xl bg-[#0B3125]/90 border border-[#1C4F3D] p-2.5 sm:p-3 flex flex-col gap-1">
             <span className="w-7 h-7 rounded-lg bg-[#1C4F3D] text-[#BBF43B] inline-flex items-center justify-center">
@@ -112,6 +111,26 @@ function LoyaltyWalletVisual() {
 export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps) {
   const reveal = useScrollReveal(0.15);
   const { ref: parallaxRef, parallaxHandlers } = usePointerParallax<HTMLDivElement>(18);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setPrefersReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % FIDELIZACION_SLIDES.length);
+    }, CAROUSEL_INTERVAL_MS);
+    return () => window.clearInterval(timer);
+  }, [isPaused, prefersReducedMotion]);
 
   return (
     <section aria-label="Fidelización de clientes Maki" className="bg-surface-white py-10 sm:py-14 lg:py-16">
@@ -124,7 +143,7 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
           {...parallaxHandlers}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
         >
-          {/* Left: Signature P6 Stepped Frame A (Strict relative isolate z-0 / z-10 / z-30 layering) */}
+          {/* Left: Signature P6 Stepped Frame with 4-Photo Cross-Fade Carousel (strict z-0 / z-10 / z-30) */}
           <div className="lg:col-span-6 relative flex justify-center">
             {/* Smooth rounded P6 stepped/L-shaped SVG clipPath carving an upper-left bay for OPTIMIZA */}
             <svg aria-hidden="true" className="absolute w-0 h-0 pointer-events-none">
@@ -135,11 +154,11 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
               </defs>
             </svg>
 
-            <div className="relative isolate w-full max-w-[340px] sm:max-w-[430px] lg:max-w-[470px] mx-auto pt-6 pb-8 pl-3 pr-5 sm:pl-4 sm:pr-7">
-              {/* Layer z-0: Solid Emerald #13D066 Geometric Backing Shape with breathing shift */}
+            <div className="relative isolate w-full max-w-[340px] sm:max-w-[430px] lg:max-w-[470px] mx-auto pt-5 pb-9 px-3 sm:px-5">
+              {/* Layer z-0: Emerald #13D066 Geometric Backing tucked cleanly behind bottom-left (zero right-edge stripe bleed) */}
               <div
                 aria-hidden="true"
-                className={`reveal-item reveal-scale ${reveal.isVisible ? 'is-visible' : ''} absolute z-0 pointer-events-none top-0 right-0 w-[72%] h-[88%]`}
+                className={`reveal-item reveal-scale ${reveal.isVisible ? 'is-visible' : ''} absolute z-0 pointer-events-none bottom-4 left-0 sm:left-1 w-[74%] h-[74%]`}
               >
                 <div
                   className="w-full h-full transition-transform duration-300 ease-out"
@@ -152,32 +171,76 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                 </div>
               </div>
 
-              {/* Layer z-10: Stepped P6 Photo Frame with real merchant photo + Ken Burns motion */}
+              {/* Layer z-10: Stepped P6 Multi-Image Cross-Fade Frame (pauses on hover, preserves smooth scale/parallax) */}
               <div
-                className={`reveal-item reveal-delay-1 ${reveal.isVisible ? 'is-visible' : ''} relative z-10 w-[92%] aspect-[4/5] drop-shadow-[0_24px_38px_rgba(0,59,42,0.22)]`}
+                onMouseEnter={() => setIsPaused(true)}
+                onMouseLeave={() => setIsPaused(false)}
+                className={`reveal-item reveal-delay-1 ${reveal.isVisible ? 'is-visible' : ''} group relative z-10 w-[94%] ml-auto aspect-[4/5] drop-shadow-[0_24px_38px_rgba(0,59,42,0.22)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.015]`}
               >
                 <div
                   className="relative w-full h-full overflow-hidden bg-forest-deep"
                   style={{ clipPath: 'url(#maki-p6-step)' }}
                 >
-                  <SafeImage
-                    src={IMAGES.promoHardwareMerchant}
-                    fallbackSrc={FALLBACK_IMAGES.promoHardwareMerchant}
-                    alt="Cliente acumulando cashback y sellos digitales con Fidelización Maki"
-                    className="animate-ken-burns object-[50%_15%]"
-                    fallback={<LoyaltyWalletVisual />}
-                  />
-                  {/* Subtle bottom dark-green scrim to anchor bottom pill */}
+                  {FIDELIZACION_SLIDES.map((slide, idx) => {
+                    const isActive = idx === activeSlide;
+                    return (
+                      <div
+                        key={slide.id}
+                        aria-hidden={!isActive}
+                        className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                          isActive
+                            ? 'opacity-100 scale-[1.04] z-10'
+                            : 'opacity-0 scale-100 z-0 pointer-events-none'
+                        }`}
+                      >
+                        <SafeImage
+                          src={slide.src}
+                          fallbackSrc={slide.fallbackSrc}
+                          alt={slide.alt}
+                          className={slide.positionClass}
+                          fallback={<LoyaltyWalletVisual />}
+                        />
+                      </div>
+                    );
+                  })}
+
+                  {/* Bottom dark-green scrim for discreet dot controls & pill legibility */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-forest-deep/55 via-forest-deep/15 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 z-20 bg-gradient-to-t from-forest-deep/75 via-forest-deep/20 to-transparent"
                   />
+
+                  {/* Discreet minimal dot controls anchored cleanly at bottom-left of the P6 frame */}
+                  <div
+                    role="tablist"
+                    aria-label="Galería de Fidelización Maki"
+                    className="absolute bottom-4 left-4 sm:bottom-5 sm:left-5 z-30 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-forest-deep/65 backdrop-blur-md border border-surface-white/15"
+                  >
+                    {FIDELIZACION_SLIDES.map((slide, idx) => {
+                      const isActive = idx === activeSlide;
+                      return (
+                        <button
+                          key={slide.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          aria-label={`Ver imagen ${idx + 1} de Fidelización`}
+                          onClick={() => setActiveSlide(idx)}
+                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-electric ${
+                            isActive
+                              ? 'w-5 bg-lime-electric'
+                              : 'w-2 bg-surface-white/55 hover:bg-surface-white'
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
               {/* Layer z-30: 3 Floating Electric-Lime Pills with independent phase-offset drifts & tactile hover pop */}
               <div
-                className={`reveal-item reveal-delay-2 ${reveal.isVisible ? 'is-visible' : ''} absolute top-6 left-0 sm:top-7 sm:left-0 z-30`}
+                className={`reveal-item reveal-delay-2 ${reveal.isVisible ? 'is-visible' : ''} absolute top-6 left-1 sm:top-7 sm:left-2 z-30`}
               >
                 <span
                   className="inline-block transition-transform duration-300 ease-out"
@@ -193,7 +256,7 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
               </div>
 
               <div
-                className={`reveal-item reveal-delay-3 ${reveal.isVisible ? 'is-visible' : ''} absolute top-[18%] right-0 sm:top-[16%] sm:-right-1 z-30`}
+                className={`reveal-item reveal-delay-3 ${reveal.isVisible ? 'is-visible' : ''} absolute top-[18%] right-0 sm:top-[16%] sm:right-0 z-30`}
               >
                 <span
                   className="inline-block transition-transform duration-300 ease-out"
@@ -249,7 +312,7 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                 </li>
               ))}
             </ul>
-            <div className="pt-2 w-full sm:w-auto">
+            <div className="pt-2 w-full flex flex-wrap items-center gap-3 sm:gap-4">
               <a
                 href="#contacto"
                 onClick={() => onSelectPlan('Fidelización')}
@@ -260,6 +323,39 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                   arrow_forward
                 </span>
               </a>
+
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#2D5446]/80">
+                  Compatible con
+                </span>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="bg-white border border-[#B8D2C6]/70 rounded-xl px-3.5 py-2 shadow-xs flex items-center gap-2 hover:-translate-y-0.5 hover:shadow-sm transition-all">
+                    <img
+                      src="https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Wallet_Icon.svg"
+                      alt="Apple Wallet"
+                      className="h-5 w-auto object-contain"
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                    />
+                    <span className="text-xs sm:text-sm font-bold text-[#003B2A]">
+                      Apple Wallet
+                    </span>
+                  </div>
+
+                  <div className="bg-white border border-[#B8D2C6]/70 rounded-xl px-3.5 py-2 shadow-xs flex items-center gap-2 hover:-translate-y-0.5 hover:shadow-sm transition-all">
+                    <img
+                      src="https://commons.wikimedia.org/wiki/Special:FilePath/Google_Wallet_icon.svg"
+                      alt="Google Wallet"
+                      className="h-5 w-auto object-contain"
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                    />
+                    <span className="text-xs sm:text-sm font-bold text-[#003B2A]">
+                      Google Wallet
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

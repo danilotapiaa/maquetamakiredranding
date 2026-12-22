@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { MAKI_BRAND_ASSETS } from './MakiLogo';
+import { MakiIsotipo } from './MakiLogo';
 
 export type ActiveModal = 'login' | 'privacidad' | 'terminos' | null;
 
@@ -83,14 +83,9 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
         <div className="animate-modal-panel bg-surface-white rounded-xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-light-outline">
           <div className="flex items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2.5 min-w-0">
-              <img
-                src={MAKI_BRAND_ASSETS.isotipo}
-                alt=""
-                aria-hidden="true"
-                className="w-8 h-8 object-contain rounded-[8px] shrink-0"
-              />
+              <MakiIsotipo className="w-8 h-8 shrink-0" />
               <h2 id="login-modal-title" className="font-headline text-title-lg text-forest-deep truncate">
-                {loginView === 'login' ? 'Ingresar a Maki POS' : 'Recuperar contraseña'}
+                {loginView === 'login' ? 'Ingresar a Maki Pos' : 'Recuperar contraseña'}
               </h2>
             </div>
             <button
@@ -181,7 +176,7 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
               ) : (
                 <form onSubmit={handleRecoverySubmit} className="flex flex-col gap-4">
                   <p className="font-body text-body-md text-light-on-surface-variant">
-                    Ingresa el correo asociado a tu cuenta de Maki POS y te enviaremos un enlace seguro para restablecer tu contraseña.
+                    Ingresa el correo asociado a tu cuenta de Maki Pos y te enviaremos un enlace seguro para restablecer tu contraseña.
                   </p>
                   <div>
                     <label
@@ -268,7 +263,7 @@ export function Modals({ activeModal, onClose }: ModalsProps) {
             </button>
           </div>
           <p className="font-body text-body-md text-light-on-surface-variant mb-4">
-            Los planes anuales de Maki POS incluyen actualizaciones continuas del sistema, alojamiento seguro en la nube y soporte técnico según la modalidad contratada. Todos los precios mostrados no incluyen IVA vigente.
+            Los planes anuales de Maki Pos incluyen actualizaciones continuas del sistema, alojamiento seguro en la nube y soporte técnico según la modalidad contratada. Todos los precios mostrados no incluyen IVA vigente.
           </p>
           <button
             type="button"

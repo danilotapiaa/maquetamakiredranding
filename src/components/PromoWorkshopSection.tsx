@@ -3,7 +3,7 @@ import { Bot, CheckCircle2, FileText, GraduationCap, Sparkles } from 'lucide-rea
 import { FALLBACK_IMAGES, IMAGES, PROMO2_SLIDES } from '../data/makiData';
 import { usePointerParallax } from '../hooks/useInteractiveTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { MAKI_BRAND_ASSETS } from './MakiLogo';
+import { MakiIsotipo } from './MakiLogo';
 import { SafeImage } from './SafeImage';
 
 interface PromoWorkshopSectionProps {
@@ -46,12 +46,7 @@ function MakiGrowthVisual({ slideId }: { slideId: number }) {
 
         <div className="flex-1 rounded-2xl bg-[#07261C]/95 border border-[#1C4F3D] p-3 flex flex-col justify-between gap-2 shadow-xl">
           <div className="flex items-center gap-2">
-            <img
-              src={MAKI_BRAND_ASSETS.isotipo}
-              alt=""
-              aria-hidden="true"
-              className="w-6 h-6 object-contain rounded-[6px] shrink-0"
-            />
+            <MakiIsotipo className="w-6 h-6 shrink-0" />
             <div className="min-w-0">
               <p className="font-title text-xs text-surface-white truncate">
                 {slideId === 0 ? 'Implementación guiada' : 'Asistente Lumora IA'}

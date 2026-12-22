@@ -68,7 +68,7 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
           href="#inicio"
           onClick={() => handleMobileLinkClick('inicio')}
           className="shrink-0 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-electric rounded-sm"
-          aria-label="Maki POS Inicio"
+          aria-label="Maki Pos Inicio"
         >
           <MakiLogo variant="header" />
         </a>

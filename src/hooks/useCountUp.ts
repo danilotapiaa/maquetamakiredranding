@@ -7,6 +7,16 @@ interface UseCountUpOptions {
   prefix?: string;
   suffix?: string;
   trigger?: boolean;
+  thousandsSeparator?: '.' | ',';
+}
+
+function formatWithSeparator(num: number, decimals: number, separator: '.' | ','): string {
+  if (decimals > 0) {
+    return num.toFixed(decimals);
+  }
+  return Math.round(num)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, separator);
 }
 
 function getPrefersReducedMotion() {
@@ -24,6 +34,7 @@ export function useCountUp({
   prefix = '',
   suffix = '',
   trigger = false,
+  thousandsSeparator = '.',
 }: UseCountUpOptions) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const hasStartedRef = useRef(false);
@@ -131,10 +142,7 @@ export function useCountUp({
   }, [target, duration, trigger]);
 
   const displayNumber = hasCompletedRef.current ? target : value;
-  const formattedNumber =
-    decimals > 0
-      ? displayNumber.toFixed(decimals)
-      : Math.round(displayNumber).toLocaleString('en-US');
+  const formattedNumber = formatWithSeparator(displayNumber, decimals, thousandsSeparator);
 
   return {
     ref,

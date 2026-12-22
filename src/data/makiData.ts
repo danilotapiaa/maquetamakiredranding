@@ -13,13 +13,14 @@ export interface HeroSlide {
   chip1Icon: string;
   chip1Label: string;
   chip1Val: string;
-  chip2Label: string;
-  chip2Val: string;
 }
 
 export interface ClientLogo {
   name: string;
-  dotColorClass: string;
+  slug: string;
+  logoUrl: string;
+  localLogoPath: string;
+  wordmarkStyle?: string;
 }
 
 export interface IndustryVertical {
@@ -28,13 +29,13 @@ export interface IndustryVertical {
 }
 
 export type ServiceTabKey = 'pos' | 'vendor' | 'contable' | 'app' | 'delivery' | 'reseller';
+export type PlanCategory = 'facturacion' | 'restaurante' | 'vendor';
 
 export interface ServiceItem {
   key: ServiceTabKey;
   tabLabel: string;
   badge: string;
-  dotClass: string;
-  accentHex?: string;
+  brandColor: string;
   icon: string;
   title: string;
   desc: string;
@@ -53,6 +54,17 @@ export interface ServiceItem {
     buttonLabel: string;
     preselectValue: string;
     highlights: string[];
+  };
+  rightCard: {
+    imageSrc: string;
+    fallbackImageSrc: string;
+    imageAlt: string;
+    imagePositionClass: string;
+    headline: string;
+    ctaLabel: string;
+    ctaHref: '#planes' | '#contacto';
+    planCategory?: PlanCategory;
+    preselectValue?: string;
   };
 }
 
@@ -91,11 +103,52 @@ export interface Promo2Slide {
   preselectValue: string;
 }
 
+export type IntegrationSlug =
+  | 'sri'
+  | 'deuna'
+  | 'whatsapp'
+  | 'fenix'
+  | 'hardware-pos'
+  | 'wallet'
+  | 'google-play'
+  | 'app-store';
+
+export interface IntegrationLogoAsset {
+  src: string;
+  alt: string;
+  className: string;
+  fallbackLabel: string;
+}
+
 export interface IntegrationItem {
-  icon: string;
+  slug: IntegrationSlug;
+  logos?: IntegrationLogoAsset[];
+  isHardwareIcon?: boolean;
   title: string;
   desc: string;
 }
+
+export interface FidelizacionSlide {
+  id: number;
+  src: string;
+  fallbackSrc: string;
+  alt: string;
+  positionClass: string;
+}
+
+export interface CommunityPhotoItem {
+  id: string;
+  caption: string;
+  src: string;
+  fallbackSrc: string;
+  alt: string;
+  positionClass?: string;
+}
+
+const ASSET_BASE = (() => {
+  const base = import.meta.env.BASE_URL || '/';
+  return base.endsWith('/') ? base : `${base}/`;
+})();
 
 export const IMAGES = {
   heroMerchantPos: 'assets/aistudio/hero-pos-sri.jpg',
@@ -120,6 +173,18 @@ export const FALLBACK_IMAGES = {
     'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1200&q=85',
   promoWorkshopMerchant:
     'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=85',
+  ecoPos:
+    'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=1200&q=85',
+  ecoVendor:
+    'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1200&q=85',
+  ecoContable:
+    'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85',
+  ecoApp:
+    'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=85',
+  ecoDelivery:
+    'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1200&q=85',
+  ecoReseller:
+    'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=85',
 };
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -135,12 +200,10 @@ export const HERO_SLIDES: HeroSlide[] = [
     img: IMAGES.heroMerchantPos,
     fallbackImg: FALLBACK_IMAGES.heroMerchantPos,
     imgPositionClass: 'object-[50%_20%]',
-    alt: 'Comerciante facturando y controlando su inventario con Maki POS desde web y celular',
+    alt: 'Comerciante facturando y controlando su inventario con Maki Pos desde web y celular',
     chip1Icon: 'receipt_long',
     chip1Label: 'FACTURACIÓN',
     chip1Val: 'Desde $4,99 al año',
-    chip2Label: 'SIN INTERNET',
-    chip2Val: 'Sigues facturando',
   },
   {
     id: 1,
@@ -158,27 +221,23 @@ export const HERO_SLIDES: HeroSlide[] = [
     chip1Icon: 'restaurant',
     chip1Label: 'MONITOR COCINA',
     chip1Val: 'En tiempo real',
-    chip2Label: 'MAPA DE MESAS',
-    chip2Val: 'Pedidos y cuentas',
   },
   {
     id: 2,
     tabCode: '03',
-    tabTitle: 'POS, App y eCommerce',
+    tabTitle: 'Pos, App y eCommerce',
     tabColorClass: 'text-lime-electric',
     eyebrow: 'ECOSISTEMA MAKI',
-    title: 'POS, Contable, App y eCommerce conectados',
+    title: 'Pos, Contable, App y eCommerce conectados',
     subtitle:
       'Tu caja, tu tienda online y tu app de pedidos con tu marca trabajan con el mismo inventario, precios y reportes.',
     img: IMAGES.heroEcosystemIso,
     fallbackImg: FALLBACK_IMAGES.heroEcosystemIso,
     imgPositionClass: 'object-[50%_22%]',
-    alt: 'Ecosistema Maki conectando caja POS, contabilidad, tienda online y app de pedidos',
+    alt: 'Ecosistema Maki conectando caja Pos, contabilidad, tienda online y app de pedidos',
     chip1Icon: 'cloud_done',
     chip1Label: 'EN LA NUBE',
     chip1Val: 'Web, iOS y Android',
-    chip2Label: 'CANALES',
-    chip2Val: 'Caja + Tienda + App',
   },
   {
     id: 3,
@@ -196,18 +255,52 @@ export const HERO_SLIDES: HeroSlide[] = [
     chip1Icon: 'hub',
     chip1Label: 'INTEGRACIÓN',
     chip1Val: 'Ventas + contabilidad',
-    chip2Label: 'COBERTURA REGIONAL',
-    chip2Val: 'Ecuador y Perú',
   },
 ];
 
 export const CLIENT_LOGOS: ClientLogo[] = [
-  { name: 'GAIA', dotColorClass: 'bg-forest-deep' },
-  { name: 'El Vaquero', dotColorClass: 'bg-emerald-brand' },
-  { name: 'Altura', dotColorClass: 'bg-vertical-ecommerce' },
-  { name: 'El Verde', dotColorClass: 'bg-lime-electric' },
-  { name: 'Las Hamburguesas del Rusty', dotColorClass: 'bg-coral-accent' },
-  { name: 'Orangine', dotColorClass: 'bg-vertical-delivery' },
+  {
+    name: 'Orangine',
+    slug: 'orangine',
+    logoUrl: 'https://orangine.com.ec/wp-content/uploads/2026/01/logo.png.webp',
+    localLogoPath: '/assets/clients/orangine.png',
+    wordmarkStyle: 'tracking-[0.04em] font-bold text-[17px]',
+  },
+  {
+    name: 'El Verde',
+    slug: 'el-verde',
+    logoUrl: 'https://restaurantelverde.com/assets/logo-BX7Ce9fO.svg',
+    localLogoPath: '/assets/clients/el-verde.svg',
+    wordmarkStyle: 'tracking-[0.04em] font-bold text-[17px]',
+  },
+  {
+    name: 'Las Hamburguesas del Rusty',
+    slug: 'rusty',
+    logoUrl: '',
+    localLogoPath: '/assets/clients/rusty.png',
+    wordmarkStyle: 'uppercase tracking-[0.06em] font-extrabold text-[15px]',
+  },
+  {
+    name: 'GAIA',
+    slug: 'gaia',
+    logoUrl: '',
+    localLogoPath: '/assets/clients/gaia.png',
+    wordmarkStyle: 'uppercase tracking-[0.28em] font-semibold text-[18px]',
+  },
+  {
+    name: 'El Vaquero',
+    slug: 'el-vaquero',
+    logoUrl: '',
+    localLogoPath: '/assets/clients/el-vaquero.png',
+    wordmarkStyle: 'tracking-[0.04em] font-bold text-[17px]',
+  },
+  {
+    name: 'Altura',
+    slug: 'altura',
+    logoUrl: '',
+    localLogoPath: '/assets/clients/altura.png',
+    wordmarkStyle: 'uppercase tracking-[0.22em] font-bold text-[17px]',
+  },
 ];
 
 export const INDUSTRY_VERTICALS: IndustryVertical[] = [
@@ -224,12 +317,12 @@ export const INDUSTRY_VERTICALS: IndustryVertical[] = [
 export const SERVICES: ServiceItem[] = [
   {
     key: 'pos',
-    tabLabel: 'POS',
-    badge: 'MAKI POS',
-    dotClass: 'bg-vertical-pos',
+    tabLabel: 'Maki Pos',
+    badge: 'Maki Pos',
+    brandColor: '#BBF43B',
     icon: 'point_of_sale',
     title: 'Punto de venta y facturación electrónica ilimitada',
-    desc: 'Vende desde computadora, tablet o celular. Emite facturas y notas de crédito ilimitadas, con o sin internet, y envíalas por WhatsApp o correo.',
+    desc: 'Vende desde tu equipo Pos, computadora o celular. Emite facturas y notas de crédito ilimitadas, con o sin internet, y envíalas por WhatsApp o correo.',
     features: [
       { title: 'Caja ordenada', desc: 'Apertura, cierre y arqueo' },
       { title: 'Inventario', desc: 'Tallas, colores y unidades' },
@@ -247,12 +340,22 @@ export const SERVICES: ServiceItem[] = [
         desc: 'Funciona con iMin, tablets Android, impresoras térmicas, lectores, cajón y balanza',
       },
     ],
+    rightCard: {
+      imageSrc: `${ASSET_BASE}assets/ecosystem/pos.jpg`,
+      fallbackImageSrc: FALLBACK_IMAGES.ecoPos,
+      imageAlt: 'Punto de venta Maki Pos operando en caja comercial',
+      imagePositionClass: 'object-center',
+      headline: 'Maki Pos crece contigo y te da el control de tu negocio.',
+      ctaLabel: 'Explorar planes Pos',
+      ctaHref: '#planes',
+      planCategory: 'facturacion',
+    },
   },
   {
     key: 'vendor',
-    tabLabel: 'Vendor',
-    badge: 'MAKI VENDOR',
-    dotClass: 'bg-vertical-vendor',
+    tabLabel: 'Maki Vendor',
+    badge: 'Maki Vendor',
+    brandColor: '#68EAC8',
     icon: 'route',
     title: 'Fuerza de ventas en ruta y toma de pedidos móvil',
     desc: 'Tus vendedores toman pedidos, envían cotizaciones y cobran desde el celular, con rutas, zonas y ubicación en tiempo real.',
@@ -273,12 +376,23 @@ export const SERVICES: ServiceItem[] = [
         desc: 'Genera y envía cotizaciones profesionales frente al cliente',
       },
     ],
+    rightCard: {
+      imageSrc: `${ASSET_BASE}assets/ecosystem/vendor.jpg`,
+      fallbackImageSrc: FALLBACK_IMAGES.ecoVendor,
+      imageAlt: 'Vendedor tomando pedidos móviles en ruta con Maki Vendor',
+      imagePositionClass: 'object-[50%_20%]',
+      headline: 'Maki Vendor impulsa a tu fuerza de ventas en cada ruta.',
+      ctaLabel: 'Cotizar Maki Vendor',
+      ctaHref: '#planes',
+      planCategory: 'vendor',
+      preselectValue: 'Vendor',
+    },
   },
   {
     key: 'contable',
-    tabLabel: 'Contable',
-    badge: 'MAKI CONTABLE',
-    dotClass: 'bg-emerald-brand',
+    tabLabel: 'Maki Contable',
+    badge: 'Maki Contable',
+    brandColor: '#FF7373',
     icon: 'account_balance_wallet',
     title: 'Contabilidad multiempresa conectada a tu punto de venta',
     desc: 'Lo que vendes en caja también vive en tu contabilidad. Un contador puede llevar a varios clientes desde una sola cuenta.',
@@ -299,12 +413,22 @@ export const SERVICES: ServiceItem[] = [
         desc: 'Gestiona la contabilidad de tus clientes Maki en un solo lugar',
       },
     ],
+    rightCard: {
+      imageSrc: `${ASSET_BASE}assets/ecosystem/contable.jpg`,
+      fallbackImageSrc: FALLBACK_IMAGES.ecoContable,
+      imageAlt: 'Gestión financiera y contabilidad multiempresa con Maki Contable',
+      imagePositionClass: 'object-center',
+      headline: 'Maki Contable ordena tus finanzas y conecta tu operación.',
+      ctaLabel: 'Conocer Maki Contable',
+      ctaHref: '#contacto',
+      preselectValue: 'Contable',
+    },
   },
   {
     key: 'app',
-    tabLabel: 'App',
-    badge: 'MAKI APP',
-    dotClass: 'bg-vertical-ecommerce',
+    tabLabel: 'Maki App',
+    badge: 'Maki App',
+    brandColor: '#71A4FF',
     icon: 'smartphone',
     title: 'Tu app de pedidos y tienda online con tu propia marca',
     desc: 'Tus clientes piden desde tu app o tu tienda online, y tú controlas pedidos, stock y facturas en Maki.',
@@ -325,13 +449,22 @@ export const SERVICES: ServiceItem[] = [
         desc: 'Cobra en línea con botón de pagos y controla despachos',
       },
     ],
+    rightCard: {
+      imageSrc: `${ASSET_BASE}assets/ecosystem/app.jpg`,
+      fallbackImageSrc: FALLBACK_IMAGES.ecoApp,
+      imageAlt: 'Pedidos desde celular con Maki App y tienda online marca blanca',
+      imagePositionClass: 'object-center',
+      headline: 'Maki App lleva tu tienda y marca al celular de tus clientes.',
+      ctaLabel: 'Lanzar mi App Maki',
+      ctaHref: '#contacto',
+      preselectValue: 'App',
+    },
   },
   {
     key: 'delivery',
-    tabLabel: 'Delivery',
-    badge: 'MAKI DELIVERY',
-    dotClass: 'bg-vertical-delivery',
-    accentHex: '#FFE54A',
+    tabLabel: 'Maki Delivery',
+    badge: 'Maki Delivery',
+    brandColor: '#FFE54A',
     icon: 'two_wheeler',
     title: 'Controla tus entregas y motorizados en vivo',
     desc: 'Asigna pedidos a tus motorizados, sigue su ubicación y el estado de cada entrega, y registra los cobros a domicilio.',
@@ -352,12 +485,22 @@ export const SERVICES: ServiceItem[] = [
         desc: 'Empieza con un motorizado y suma más cuando tu operación crezca',
       },
     ],
+    rightCard: {
+      imageSrc: `${ASSET_BASE}assets/ecosystem/delivery.jpg`,
+      fallbackImageSrc: FALLBACK_IMAGES.ecoDelivery,
+      imageAlt: 'Repartidor y control de entregas a domicilio con Maki Delivery',
+      imagePositionClass: 'object-center',
+      headline: 'Maki Delivery controla cada envío y motorizado en vivo.',
+      ctaLabel: 'Activar Maki Delivery',
+      ctaHref: '#contacto',
+      preselectValue: 'Delivery',
+    },
   },
   {
     key: 'reseller',
-    tabLabel: 'Reseller',
-    badge: 'PROGRAMA RESELLER',
-    dotClass: 'bg-vertical-seller',
+    tabLabel: 'Maki Reseller',
+    badge: 'Maki Reseller',
+    brandColor: '#FF88C1',
     icon: 'handshake',
     title: 'Crece como distribuidor autorizado de Maki',
     desc: 'Genera ingresos comercializando Maki en tu ciudad o gremio, con el respaldo comercial y técnico de Grupo Fenix Corp.',
@@ -371,6 +514,16 @@ export const SERVICES: ServiceItem[] = [
         'Acompañamiento para demos e implementación a tus clientes',
         'Presencia y soporte en Ecuador y Perú',
       ],
+    },
+    rightCard: {
+      imageSrc: `${ASSET_BASE}assets/ecosystem/reseller.jpg`,
+      fallbackImageSrc: FALLBACK_IMAGES.ecoReseller,
+      imageAlt: 'Alianza comercial de distribuidores autorizados Maki Reseller',
+      imagePositionClass: 'object-[50%_20%]',
+      headline: 'Maki Reseller te respalda para distribuir y crecer en tu ciudad.',
+      ctaLabel: 'Ser aliado Maki',
+      ctaHref: '#contacto',
+      preselectValue: 'Reseller',
     },
   },
 ];
@@ -557,44 +710,208 @@ export const PROMO2_SLIDES: Promo2Slide[] = [
   },
 ];
 
+export const FIDELIZACION_SLIDES: FidelizacionSlide[] = [
+  {
+    id: 0,
+    src: `${ASSET_BASE}assets/fidelizacion/slide-1.jpg`,
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=1000&q=85',
+    alt: 'Cliente pagando sin contacto con su billetera digital en caja con Maki',
+    positionClass: 'object-center',
+  },
+  {
+    id: 1,
+    src: `${ASSET_BASE}assets/fidelizacion/slide-2.jpg`,
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1556742208-999815fca738?auto=format&fit=crop&w=1000&q=85',
+    alt: 'Escaneo de código QR en tienda para acumular cashback y sellos digitales',
+    positionClass: 'object-[50%_25%]',
+  },
+  {
+    id: 2,
+    src: `${ASSET_BASE}assets/fidelizacion/slide-3.jpg`,
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1000&q=85',
+    alt: 'Cliente frecuente sonriendo en caja al canjear beneficios de fidelización',
+    positionClass: 'object-[50%_18%]',
+  },
+  {
+    id: 3,
+    src: `${ASSET_BASE}assets/fidelizacion/slide-4.jpg`,
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1556740772-1a741367b93e?auto=format&fit=crop&w=1000&q=85',
+    alt: 'Experiencia de recompensas y tarjetas digitales en comercio local',
+    positionClass: 'object-[50%_20%]',
+  },
+];
+
+export const COMMUNITY_PHOTOS: CommunityPhotoItem[] = [
+  {
+    id: 'cafeterias',
+    caption: 'Cafeterías',
+    src: `${ASSET_BASE}assets/comunidad/cafeterias.jpg`,
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=640&q=80',
+    alt: 'Barista atendiendo pedidos en cafetería',
+    positionClass: 'object-[50%_20%]',
+  },
+  {
+    id: 'retail',
+    caption: 'Retail',
+    src: `${ASSET_BASE}assets/comunidad/retail.jpg`,
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1556742393-d75f468bfcb0?auto=format&fit=crop&w=640&q=80',
+    alt: 'Emprendedora en punto de venta retail',
+    positionClass: 'object-[50%_18%]',
+  },
+  {
+    id: 'restaurantes',
+    caption: 'Restaurantes',
+    src: `${ASSET_BASE}assets/comunidad/restaurantes.jpg`,
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=640&q=80',
+    alt: 'Equipo de cocina y salón en restaurante',
+    positionClass: 'object-[50%_22%]',
+  },
+  {
+    id: 'distribuidoras',
+    caption: 'Distribuidoras',
+    src: `${ASSET_BASE}assets/comunidad/distribuidoras.jpg`,
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=640&q=80',
+    alt: 'Operación logística en bodega distribuidora',
+    positionClass: 'object-center',
+  },
+  {
+    id: 'panaderias',
+    caption: 'Panaderías',
+    src: `${ASSET_BASE}assets/comunidad/panaderias.jpg`,
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=640&q=80',
+    alt: 'Mostrador artesanal de panadería',
+    positionClass: 'object-center',
+  },
+  {
+    id: 'comercio-local',
+    caption: 'Comercio local',
+    src: `${ASSET_BASE}assets/comunidad/comercio-local.jpg`,
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1556741533-411cf82e4e2d?auto=format&fit=crop&w=640&q=80',
+    alt: 'Comerciante sonriendo al atender a sus clientes',
+    positionClass: 'object-[50%_20%]',
+  },
+  {
+    id: 'equipos',
+    caption: 'Equipos en crecimiento',
+    src: `${ASSET_BASE}assets/comunidad/equipos.jpg`,
+    fallbackSrc:
+      'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=640&q=80',
+    alt: 'Equipo empresarial colaborando con herramientas digitales',
+    positionClass: 'object-[50%_25%]',
+  },
+];
+
 export const INTEGRATIONS: IntegrationItem[] = [
   {
-    icon: 'account_balance',
+    slug: 'sri',
+    logos: [
+      {
+        src: 'https://commons.wikimedia.org/wiki/Special:FilePath/SRI.svg',
+        alt: 'Logo oficial del SRI Ecuador',
+        className: 'h-7 w-auto max-w-[96px] object-contain',
+        fallbackLabel: 'SRI',
+      },
+    ],
     title: 'SRI Ecuador',
     desc: 'Facturación electrónica e importación de documentos',
   },
   {
-    icon: 'qr_code_2',
+    slug: 'deuna',
+    logos: [
+      {
+        src: 'https://www.deuna.ec/_astro/logo-deuna-new.NKgWk8TW.svg',
+        alt: 'Logo oficial de Deuna, Banco Pichincha',
+        className: 'h-6 w-auto max-w-[110px] object-contain',
+        fallbackLabel: 'Deuna',
+      },
+    ],
     title: 'Deuna, Banco Pichincha',
     desc: 'Cobra con Deuna directo desde tu caja',
   },
   {
-    icon: 'chat',
+    slug: 'whatsapp',
+    logos: [
+      {
+        src: 'https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg',
+        alt: 'Logo oficial de WhatsApp',
+        className: 'h-7 w-7 object-contain',
+        fallbackLabel: 'WhatsApp',
+      },
+    ],
     title: 'WhatsApp',
     desc: 'Envía comprobantes y recibe pedidos de tus clientes',
   },
   {
-    icon: 'hub',
+    slug: 'fenix',
+    logos: [
+      {
+        src: 'https://fenixcorp.fenixerp.com/web/image/website/1/logo/ADS%20SOFTWARE%20CIA.%20LTDA?unique=b9ed220',
+        alt: 'Logo oficial de FENIX',
+        className: 'h-7 w-auto max-w-[120px] object-contain',
+        fallbackLabel: 'FENIX',
+      },
+    ],
     title: 'FENIX',
     desc: 'Integra tus ventas Maki con tu contabilidad',
   },
   {
-    icon: 'print',
-    title: 'Hardware POS',
+    slug: 'hardware-pos',
+    isHardwareIcon: true,
+    title: 'Hardware Pos',
     desc: 'iMin, impresoras térmicas, lectores, cajón y balanza',
   },
   {
-    icon: 'wallet',
+    slug: 'wallet',
+    logos: [
+      {
+        src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Wallet_Icon.svg',
+        alt: 'Logo oficial de Apple Wallet',
+        className: 'h-7 w-auto object-contain',
+        fallbackLabel: 'Apple Wallet',
+      },
+      {
+        src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Google_Wallet_icon.svg',
+        alt: 'Logo oficial de Google Wallet',
+        className: 'h-6 w-auto object-contain',
+        fallbackLabel: 'Google Wallet',
+      },
+    ],
     title: 'Apple y Google Wallet',
     desc: 'Tarjetas de fidelización en el celular',
   },
   {
-    icon: 'android',
+    slug: 'google-play',
+    logos: [
+      {
+        src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Google_Play_2022_icon.svg',
+        alt: 'Logo oficial de Google Play',
+        className: 'h-7 w-7 object-contain',
+        fallbackLabel: 'Google Play',
+      },
+    ],
     title: 'Google Play',
     desc: 'App oficial para celulares y tablets Android',
   },
   {
-    icon: 'phone_iphone',
+    slug: 'app-store',
+    logos: [
+      {
+        src: 'https://cdn.simpleicons.org/appstore/0D96F6',
+        alt: 'Logo oficial de App Store',
+        className: 'h-7 w-7 object-contain',
+        fallbackLabel: 'App Store',
+      },
+    ],
     title: 'App Store',
     desc: 'Gestiona tu negocio desde iPhone y iPad',
   },

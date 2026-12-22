@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 
 interface SafeImageProps {
@@ -6,12 +6,11 @@ interface SafeImageProps {
   fallbackSrc?: string;
   alt: string;
   className?: string;
+  bare?: boolean;
   fallback?: ReactNode;
   fallbackIcon?: string;
   fallbackTitle?: string;
 }
-
-type ImageStage = 'primary' | 'fallbackSrc' | 'fallbackNode';
 
 function resolveAssetPath(src: string): string {
   if (!src) return '';
@@ -20,6 +19,9 @@ function resolveAssetPath(src: string): string {
   }
   const base = import.meta.env.BASE_URL || '/';
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  if (src.startsWith(normalizedBase)) {
+    return src;
+  }
   const normalizedSrc = src.replace(/^\.?\//, '');
   return `${normalizedBase}${normalizedSrc}`;
 }
@@ -29,48 +31,55 @@ export function SafeImage({
   fallbackSrc,
   alt,
   className = '',
+  bare = false,
   fallback,
   fallbackIcon = 'point_of_sale',
-  fallbackTitle = 'Maki POS',
+  fallbackTitle = 'Maki Pos',
 }: SafeImageProps) {
   const resolvedPrimary = resolveAssetPath(src);
   const resolvedFallback = fallbackSrc ? resolveAssetPath(fallbackSrc) : '';
 
-  const getInitialStage = (): ImageStage => {
-    if (resolvedPrimary) return 'primary';
-    if (resolvedFallback) return 'fallbackSrc';
-    return 'fallbackNode';
-  };
+  const [primaryLoaded, setPrimaryLoaded] = useState(false);
+  const [fallbackFailed, setFallbackFailed] = useState(false);
 
-  const [stage, setStage] = useState<ImageStage>(getInitialStage);
-  const imgRef = useRef<HTMLImageElement | null>(null);
-
+  // Probe local brand asset in background without ever causing a dark/broken-image flash
   useEffect(() => {
-    setStage(getInitialStage());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    setPrimaryLoaded(false);
+    setFallbackFailed(false);
+
+    if (!resolvedPrimary) return;
+
+    let cancelled = false;
+    const probe = new Image();
+    probe.referrerPolicy = 'no-referrer';
+    probe.onload = () => {
+      if (!cancelled && probe.naturalWidth > 0) {
+        setPrimaryLoaded(true);
+      }
+    };
+    probe.onerror = () => {
+      // Keep fallbackSrc or fallback ReactNode seamlessly visible
+    };
+    probe.src = resolvedPrimary;
+
+    return () => {
+      cancelled = true;
+    };
   }, [resolvedPrimary, resolvedFallback]);
 
-  const advanceStage = () => {
-    setStage((prev) => {
-      if (prev === 'primary' && resolvedFallback) {
-        return 'fallbackSrc';
-      }
-      return 'fallbackNode';
-    });
-  };
+  const activeImgSrc = primaryLoaded
+    ? resolvedPrimary
+    : !fallbackFailed && resolvedFallback
+      ? resolvedFallback
+      : '';
 
-  useEffect(() => {
-    if (stage === 'fallbackNode') return;
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth === 0) {
-      advanceStage();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stage, resolvedPrimary, resolvedFallback]);
-
-  if (stage === 'fallbackNode') {
+  if (!activeImgSrc) {
     if (fallback) {
-      return (
+      return bare ? (
+        <span role="img" aria-label={alt} className="inline-flex items-center">
+          {fallback}
+        </span>
+      ) : (
         <div role="img" aria-label={alt} className="w-full h-full">
           {fallback}
         </div>
@@ -93,16 +102,19 @@ export function SafeImage({
     );
   }
 
-  const activeSrc = stage === 'primary' ? resolvedPrimary : resolvedFallback;
-
   return (
     <img
-      ref={imgRef}
-      src={activeSrc}
+      src={activeImgSrc}
       alt={alt}
       referrerPolicy="no-referrer"
-      onError={advanceStage}
-      className={`object-cover w-full h-full ${className}`.trim()}
+      onError={() => {
+        if (primaryLoaded) {
+          setPrimaryLoaded(false);
+        } else {
+          setFallbackFailed(true);
+        }
+      }}
+      className={bare ? className.trim() : `object-cover w-full h-full ${className}`.trim()}
     />
   );
 }

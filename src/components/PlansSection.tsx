@@ -1,18 +1,18 @@
-import { useState, useRef, useLayoutEffect, useCallback } from 'react';
+import { useState, useRef, useLayoutEffect, useCallback, useEffect } from 'react';
 import {
   FACTURACION_PLANS,
   RESTAURANTE_PLANS,
   VENDOR_PLANS,
   FacturacionPlan,
+  PlanCategory,
   TierPlan,
 } from '../data/makiData';
 import { useInteractiveTilt } from '../hooks/useInteractiveTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
-type PlanCategory = 'facturacion' | 'restaurante' | 'vendor';
-
 interface PlansSectionProps {
   onSelectPlan: (planName: string) => void;
+  requestedCategory?: { category: PlanCategory; tick: number } | null;
 }
 
 const PLAN_TABS: { key: PlanCategory; label: string }[] = [
@@ -216,11 +216,22 @@ function TierCard({
   );
 }
 
-export function PlansSection({ onSelectPlan }: PlansSectionProps) {
+export function PlansSection({ onSelectPlan, requestedCategory }: PlansSectionProps) {
   const [activeCategory, setActiveCategory] = useState<PlanCategory>('facturacion');
   const [direction, setDirection] = useState<'right' | 'left'>('right');
   const [withFirma, setWithFirma] = useState(false);
   const reveal = useScrollReveal();
+
+  useEffect(() => {
+    if (!requestedCategory) return;
+    setActiveCategory((prev) => {
+      if (prev === requestedCategory.category) return prev;
+      const prevIdx = PLAN_TABS.findIndex((t) => t.key === prev);
+      const nextIdx = PLAN_TABS.findIndex((t) => t.key === requestedCategory.category);
+      setDirection(nextIdx >= prevIdx ? 'right' : 'left');
+      return requestedCategory.category;
+    });
+  }, [requestedCategory]);
 
   // Sliding active tab indicator for the 3 categories
   const catListRef = useRef<HTMLDivElement | null>(null);

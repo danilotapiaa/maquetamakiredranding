@@ -1,7 +1,32 @@
+import { useState } from 'react';
 import type { CSSProperties } from 'react';
-import { INTEGRATIONS, IntegrationItem } from '../data/makiData';
+import { Printer } from 'lucide-react';
+import { INTEGRATIONS, IntegrationItem, IntegrationLogoAsset } from '../data/makiData';
 import { useInteractiveTilt } from '../hooks/useInteractiveTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+
+function OfficialBrandImage({ logo }: { logo: IntegrationLogoAsset }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <span className="font-label text-xs font-bold text-forest-deep whitespace-nowrap">
+        {logo.fallbackLabel}
+      </span>
+    );
+  }
+
+  return (
+    <img
+      src={logo.src}
+      alt={logo.alt}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className={logo.className}
+    />
+  );
+}
 
 function IntegrationCard({
   item,
@@ -24,20 +49,21 @@ function IntegrationCard({
       <article
         ref={cardRef}
         {...tiltHandlers}
-        className="spotlight-card group bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-2.5 h-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-lime-electric/75 hover:shadow-[0_14px_30px_rgba(19,208,102,0.2)]"
+        className="spotlight-card group bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-3 h-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-lime-electric/75 hover:shadow-[0_14px_30px_rgba(19,208,102,0.2)]"
       >
-        <span className="w-10 h-10 rounded-lg bg-forest-deep/85 border border-dark-outline inline-flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-lime-electric/65 group-hover:bg-lime-electric/15 group-hover:shadow-[0_0_16px_rgba(187,244,59,0.28)]">
-          <span
-            className="material-symbols-outlined text-lime-electric text-[24px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-115 group-hover:-rotate-6 group-hover:drop-shadow-[0_0_8px_rgba(187,244,59,0.65)]"
-            aria-hidden="true"
-          >
-            {item.icon}
-          </span>
-        </span>
-        <h3 className="font-title text-title-md text-surface-white transition-colors duration-200 group-hover:text-lime-electric">
-          {item.title}
-        </h3>
-        <p className="font-body text-label-sm text-sage-muted text-pretty">{item.desc}</p>
+        <div className="h-12 px-3.5 rounded-2xl bg-white shadow-sm flex items-center justify-center gap-2.5 w-fit transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:shadow-[0_6px_18px_rgba(187,244,59,0.28)]">
+          {item.isHardwareIcon ? (
+            <Printer className="w-6 h-6 text-[#003B2A]" aria-hidden="true" />
+          ) : (
+            item.logos?.map((logo) => <OfficialBrandImage key={logo.src} logo={logo} />)
+          )}
+        </div>
+        <div className="flex flex-col gap-1">
+          <h3 className="font-title text-title-md text-surface-white transition-colors duration-200 group-hover:text-lime-electric">
+            {item.title}
+          </h3>
+          <p className="font-body text-label-sm text-sage-muted text-pretty">{item.desc}</p>
+        </div>
       </article>
     </div>
   );
@@ -71,7 +97,7 @@ export function IntegrationsSection() {
         >
           {INTEGRATIONS.map((item, idx) => (
             <IntegrationCard
-              key={item.title}
+              key={item.slug}
               item={item}
               index={idx}
               isVisible={gridReveal.isVisible}
