@@ -1,5 +1,6 @@
+import { useEffect, useRef, useState } from 'react';
 import { COMMUNITY_PHOTOS } from '../data/makiData';
-import { useCountUp } from '../hooks/useCountUp';
+import { CountUpEasing, useCountUp } from '../hooks/useCountUp';
 import { useInteractiveTilt } from '../hooks/useInteractiveTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { SafeImage } from './SafeImage';
@@ -11,6 +12,8 @@ interface MetricBarCardProps {
   contextLabel: string;
   barPercent: number;
   accentColor: string;
+  duration: number;
+  easing: CountUpEasing;
   delayClass: string;
   isVisible: boolean;
 }
@@ -22,15 +25,19 @@ function MetricBarCard({
   contextLabel,
   barPercent,
   accentColor,
+  duration,
+  easing,
   delayClass,
   isVisible,
 }: MetricBarCardProps) {
   const { ref: countRef, displayValue } = useCountUp({
     target,
     suffix,
-    duration: 1200,
+    duration,
+    easing,
     trigger: isVisible,
     thousandsSeparator: '.',
+    threshold: 0.25,
   });
   const { ref: tiltRef, tiltHandlers } = useInteractiveTilt<HTMLDivElement>({
     maxTilt: 2.8,
@@ -63,15 +70,12 @@ function MetricBarCard({
 
         {/* Didactic Animated Progress Bar */}
         <div className="space-y-1.5 pt-1">
-          <div className="flex items-center justify-between gap-2 text-[11px] font-label text-light-on-surface-variant">
+          <div className="flex items-center text-[11px] font-label text-light-on-surface-variant">
             <span>{contextLabel}</span>
-            <span className="tabular-nums text-forest-deep/80 opacity-85 group-hover:opacity-100 transition-opacity">
-              {barPercent}%
-            </span>
           </div>
           <div className="h-2.5 w-full rounded-full bg-surface-neutral border border-light-outline/60 overflow-hidden">
             <div
-              className="h-full rounded-full transition-[width,transform,filter] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] origin-left group-hover:scale-y-115 group-hover:brightness-105"
+              className="h-full rounded-full transition-[width,transform,filter] duration-[2000ms] ease-out origin-left group-hover:scale-y-115 group-hover:brightness-105"
               style={{
                 width: isVisible ? `${barPercent}%` : '0%',
                 background: `linear-gradient(90deg, #003B2A 0%, ${accentColor} 100%)`,
@@ -86,6 +90,39 @@ function MetricBarCard({
 
 export function AboutSection() {
   const reveal = useScrollReveal(0.1);
+  const metricsRef = useRef<HTMLDivElement | null>(null);
+  const [metricsVisible, setMetricsVisible] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return (
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  });
+
+  useEffect(() => {
+    if (metricsVisible) return;
+    const el = metricsRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setMetricsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setMetricsVisible(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [metricsVisible]);
 
   return (
     <section id="nosotros" className="bg-surface-mint py-10 sm:py-14 lg:py-16 overflow-x-clip">
@@ -109,17 +146,22 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Interactive Didactic Metric Bars (4 exact 2026 KPIs) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8 sm:mb-10">
+        {/* Interactive Didactic Metric Bars (triggered at threshold 0.25 when metric cards enter viewport) */}
+        <div
+          ref={metricsRef}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8 sm:mb-10"
+        >
           <MetricBarCard
-            target={24}
+            target={25}
             suffix=""
-            label="años de FENIX"
+            label="Años de FENIX"
             contextLabel="Trayectoria corporativa"
             barPercent={88}
             accentColor="#13D066"
+            duration={2400}
+            easing="gentleEaseOut"
             delayClass="reveal-delay-1"
-            isVisible={reveal.isVisible}
+            isVisible={metricsVisible}
           />
           <MetricBarCard
             target={15000}
@@ -128,8 +170,10 @@ export function AboutSection() {
             contextLabel="Comunidad activa"
             barPercent={96}
             accentColor="#BBF43B"
+            duration={2200}
+            easing="easeOut"
             delayClass="reveal-delay-2"
-            isVisible={reveal.isVisible}
+            isVisible={metricsVisible}
           />
           <MetricBarCard
             target={12}
@@ -138,8 +182,10 @@ export function AboutSection() {
             contextLabel="Ecosistema modular"
             barPercent={82}
             accentColor="#68EAC8"
+            duration={2400}
+            easing="linear"
             delayClass="reveal-delay-3"
-            isVisible={reveal.isVisible}
+            isVisible={metricsVisible}
           />
           <MetricBarCard
             target={2}
@@ -148,8 +194,10 @@ export function AboutSection() {
             contextLabel="Cobertura regional"
             barPercent={74}
             accentColor="#FF925A"
+            duration={1800}
+            easing="discrete"
             delayClass="reveal-delay-4"
-            isVisible={reveal.isVisible}
+            isVisible={metricsVisible}
           />
         </div>
       </div>

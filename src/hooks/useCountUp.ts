@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
+export type CountUpEasing = 'easeOut' | 'gentleEaseOut' | 'linear' | 'discrete';
+
 interface UseCountUpOptions {
   target: number;
   duration?: number;
@@ -8,6 +10,8 @@ interface UseCountUpOptions {
   suffix?: string;
   trigger?: boolean;
   thousandsSeparator?: '.' | ',';
+  easing?: CountUpEasing;
+  threshold?: number;
 }
 
 function formatWithSeparator(num: number, decimals: number, separator: '.' | ','): string {
@@ -27,6 +31,29 @@ function getPrefersReducedMotion() {
   );
 }
 
+function computeCountValue(target: number, progress: number, easing: CountUpEasing): number {
+  switch (easing) {
+    case 'discrete': {
+      // Deliberate integer steps (e.g., for target=2 over 1800ms: 0 -> 1 -> 2 at ~650ms intervals)
+      return Math.min(target, Math.floor(progress * (target + 0.75)));
+    }
+    case 'linear': {
+      return Math.min(target, Math.floor(progress * target));
+    }
+    case 'gentleEaseOut': {
+      // Gentle quadratic ease-out so every integer step on small numbers stays clearly visible
+      const eased = 1 - Math.pow(1 - progress, 2);
+      return Math.min(target, Math.floor(target * eased));
+    }
+    case 'easeOut':
+    default: {
+      // Smooth cubic ease-out for larger numbers (e.g., 15.000+)
+      const eased = 1 - Math.pow(1 - progress, 3);
+      return target * eased;
+    }
+  }
+}
+
 export function useCountUp({
   target,
   duration = 1200,
@@ -35,6 +62,8 @@ export function useCountUp({
   suffix = '',
   trigger = false,
   thousandsSeparator = '.',
+  easing = 'easeOut',
+  threshold = 0.25,
 }: UseCountUpOptions) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const hasStartedRef = useRef(false);
@@ -102,9 +131,8 @@ export function useCountUp({
           return;
         }
 
-        // Ease-out quartic curve for smooth deceleration
-        const eased = 1 - Math.pow(1 - progress, 4);
-        setValue(target * eased);
+        const nextVal = computeCountValue(target, progress, easing);
+        setValue(nextVal);
         rafIdRef.current = window.requestAnimationFrame(tick);
       };
 
@@ -130,7 +158,7 @@ export function useCountUp({
           }
         }
       },
-      { threshold: 0.1 },
+      { threshold },
     );
 
     observer.observe(el);
@@ -139,7 +167,7 @@ export function useCountUp({
     return () => {
       observer.disconnect();
     };
-  }, [target, duration, trigger]);
+  }, [target, duration, trigger, easing, threshold]);
 
   const displayNumber = hasCompletedRef.current ? target : value;
   const formattedNumber = formatWithSeparator(displayNumber, decimals, thousandsSeparator);
