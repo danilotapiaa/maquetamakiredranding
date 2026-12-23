@@ -129,6 +129,7 @@ export interface IntegrationLogoAsset {
   className: string;
   fallbackLabel: string;
   fallbackClassName?: string;
+  imgFilter?: string;
 }
 
 export interface IntegrationItem {
@@ -906,12 +907,20 @@ export const INTEGRATIONS: IntegrationItem[] = [
   },
   {
     slug: 'whatsapp',
+    badgeContainerClass:
+      'bg-white px-3.5 h-12 rounded-full shadow-sm inline-flex items-center justify-center gap-2.5 w-fit',
     logos: [
       {
         src: 'https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg',
-        alt: 'Logo oficial de WhatsApp',
+        alt: 'WhatsApp',
         className: 'h-7 w-7 object-contain',
         fallbackLabel: 'WhatsApp',
+      },
+      {
+        src: 'https://commons.wikimedia.org/wiki/Special:FilePath/WhatsApp_Business_icon.png',
+        alt: 'WhatsApp Business',
+        className: 'h-7 w-7 object-contain',
+        fallbackLabel: 'WhatsApp Business',
       },
     ],
     title: 'WhatsApp',
@@ -932,7 +941,16 @@ export const INTEGRATIONS: IntegrationItem[] = [
   },
   {
     slug: 'hardware-pos',
-    isHardwareIcon: true,
+    badgeContainerClass:
+      'bg-white px-4 h-12 rounded-full shadow-sm inline-flex items-center justify-center w-fit',
+    logos: [
+      {
+        src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlQ-2B8sOoDkThhVZGgQQXjii_VbBWFp3h9G2ebTAWmASRk-ze0X3_zBo&s=10',
+        alt: 'iMin Mobile Pos',
+        className: 'max-h-8 max-w-[130px] w-auto object-contain',
+        fallbackLabel: 'iMin Mobile Pos',
+      },
+    ],
     title: 'Hardware Pos',
     desc: 'iMin, impresoras térmicas, lectores, cajón y balanza',
   },
@@ -983,18 +1001,13 @@ export const INTEGRATIONS: IntegrationItem[] = [
   },
   {
     slug: 'fenix-erp-odoo',
-    showLogoDivider: true,
+    badgeContainerClass:
+      'bg-white px-4 h-12 rounded-full shadow-sm inline-flex items-center justify-center w-fit',
     logos: [
-      {
-        src: 'https://fenixcorp.fenixerp.com/web/image/website/1/logo/ADS%20SOFTWARE%20CIA.%20LTDA?unique=b9ed220',
-        alt: 'FENIX ERP',
-        className: 'h-6 w-auto max-w-[92px] object-contain',
-        fallbackLabel: 'FENIX ERP',
-      },
       {
         src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Odoo_logo.svg',
         alt: 'Odoo',
-        className: 'h-6 w-auto max-w-[82px] object-contain',
+        className: 'max-h-7 w-auto object-contain',
         fallbackLabel: 'Odoo',
       },
     ],
@@ -1004,14 +1017,17 @@ export const INTEGRATIONS: IntegrationItem[] = [
   {
     slug: 'datafast',
     badgeContainerClass:
-      'bg-[#007A3D] px-4 h-12 rounded-full shadow-sm inline-flex items-center justify-center gap-2 w-fit',
+      'bg-white px-4 h-12 rounded-full shadow-sm inline-flex items-center justify-center w-fit',
     logos: [
       {
         src: 'https://www.datafast.com.ec/images/logo.png',
         alt: 'Datafast',
-        className: 'h-7 w-auto max-w-[125px] object-contain',
+        className: 'max-h-7 w-auto object-contain',
+        imgFilter:
+          'brightness(0) saturate(100%) invert(32%) sepia(89%) saturate(1352%) hue-rotate(128deg) brightness(92%) contrast(101%)',
         fallbackLabel: 'Datafast',
-        fallbackClassName: 'font-label text-sm font-bold text-white tracking-tight whitespace-nowrap',
+        fallbackClassName:
+          'font-label text-sm font-bold text-[#008542] tracking-tight whitespace-nowrap',
       },
     ],
     title: 'Datafast',
@@ -1020,12 +1036,12 @@ export const INTEGRATIONS: IntegrationItem[] = [
   {
     slug: 'paymentez',
     badgeContainerClass:
-      'bg-white px-3 h-12 rounded-full shadow-sm inline-flex items-center justify-center gap-2 w-fit',
+      'bg-white px-4 h-12 rounded-full shadow-sm inline-flex items-center justify-center w-fit',
     logos: [
       {
-        src: 'https://avatars.githubusercontent.com/u/98315?s=200&v=4',
+        src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3YjZwc2lWpHxzi9dDPkgIh_Sce9mtnX4a2znOjnD2hQ&s=10',
         alt: 'Paymentez',
-        className: 'max-h-9 w-auto object-contain rounded-md',
+        className: 'max-h-8 max-w-[140px] w-auto object-contain',
         fallbackLabel: 'Paymentez',
       },
     ],

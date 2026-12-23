@@ -28,6 +28,7 @@ function OfficialBrandImage({ logo }: { logo: IntegrationLogoAsset }) {
       loading="lazy"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
+      style={logo.imgFilter ? { filter: logo.imgFilter } : undefined}
       className={logo.className}
     />
   );
