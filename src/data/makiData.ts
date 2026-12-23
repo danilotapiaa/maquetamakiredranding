@@ -19,11 +19,14 @@ export interface ClientLogo {
   name: string;
   slug: string;
   logoUrl: string;
+  fallbackLogoUrl?: string;
   localLogoPath: string;
   wordmarkStyle?: string;
   darkOnLight?: boolean;
   invertToDark?: boolean;
   roundedLogo?: boolean;
+  styleVariant?: 'roundBadge' | 'iconWithName';
+  darkTile?: boolean;
 }
 
 export interface IndustryVertical {
@@ -305,10 +308,20 @@ export const CLIENT_LOGOS: ClientLogo[] = [
     name: "Morocho D'Betico",
     slug: 'morocho-dbetico',
     logoUrl:
+      'https://scontent-atl3-2.xx.fbcdn.net/v/t39.30808-1/362296261_305215868685193_5710908207897173123_n.jpg?stp=dst-jpg_tt6&cstp=mx960x960&ctp=s720x720&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=3ab345&_nc_ohc=uzsqw602W1wQ7kNvwEFtsqC&_nc_oc=AdreXjyLgIKwZvFTQzdXwWEP9j5oNyDPHYW1Z-euhLTa7q4xrV50V1P3LXvrpJnAX_g&_nc_zt=24&_nc_ht=scontent-atl3-2.xx&_nc_gid=ArQwxRyL3hkjJiJ0Dr4EKA&_nc_ss=72389&oh=00_AQXgjtsTT3zmQV0BUcS3s8CRPcN0ZspeCX-pDlKvI6GgTw&oe=6B31E4C7',
+    fallbackLogoUrl:
       'https://pedidosya.dhmedia.io/image/pedidosya/restaurants/morocho-d-betico.jpg?quality=70&width=100',
     localLogoPath: '/assets/clients/morocho-dbetico.png',
-    roundedLogo: true,
+    styleVariant: 'roundBadge',
     wordmarkStyle: 'tracking-[0.04em] font-bold text-[16px]',
+  },
+  {
+    name: 'VanService',
+    slug: 'vanservice',
+    logoUrl: 'https://www.vanservice.com.ec/images1/logo-vanservice.png',
+    localLogoPath: '/assets/clients/vanservice.png',
+    darkTile: true,
+    wordmarkStyle: 'tracking-[0.06em] font-bold text-[16px]',
   },
   {
     name: 'Orangine',
@@ -325,10 +338,12 @@ export const CLIENT_LOGOS: ClientLogo[] = [
     wordmarkStyle: 'tracking-[0.04em] font-bold text-[17px]',
   },
   {
-    name: 'Las Hamburguesas del Rusty',
+    name: 'Hamburguesas de Rusty',
     slug: 'rusty',
-    logoUrl: '',
+    logoUrl:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRn0Gc2-vZSJrHdkOWmQJ7-juJMQpbrBaCWTR9jKmHL3KNpBdtpkC4QDJ9V&s=10',
     localLogoPath: '/assets/clients/rusty.png',
+    styleVariant: 'iconWithName',
     wordmarkStyle: 'uppercase tracking-[0.06em] font-extrabold text-[15px]',
   },
   {
