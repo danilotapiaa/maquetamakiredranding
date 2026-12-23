@@ -29,8 +29,13 @@ function ClientLogoCard({ client }: { client: ClientLogo }) {
     }
   };
 
+  const imageToneClass = client.invertToDark
+    ? 'brightness-0 opacity-85 group-hover:opacity-100'
+    : 'opacity-90 group-hover:opacity-100';
+  const imageShapeClass = client.roundedLogo ? 'rounded-full' : '';
+
   return (
-    <div className="group h-16 sm:h-[68px] px-7 rounded-2xl bg-white border border-[#003B2A]/10 flex items-center justify-center shrink-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#003B2A]/25 hover:shadow-sm">
+    <div className="group h-[72px] px-7 rounded-2xl bg-white border border-[#003B2A]/10 flex items-center justify-center shrink-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#003B2A]/25 hover:shadow-sm">
       {stage !== 'wordmark' && activeSrc ? (
         <img
           src={activeSrc}
@@ -38,7 +43,7 @@ function ClientLogoCard({ client }: { client: ClientLogo }) {
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={handleImageError}
-          className="max-h-10 max-w-[150px] w-auto object-contain transition-all duration-300 opacity-90 group-hover:opacity-100 group-hover:scale-[1.03]"
+          className={`max-h-11 max-w-[165px] w-auto object-contain transition-all duration-300 group-hover:scale-[1.03] ${imageToneClass} ${imageShapeClass}`.trim()}
         />
       ) : (
         <span
@@ -70,7 +75,7 @@ export function ClientsMarquee() {
 
       {/* Dual-Row Seamless Infinite Marquee (two identical >100vw halves per row) */}
       <div className="marquee-wrapper marquee-fade-mask flex flex-col gap-3 py-1">
-        {/* Row 1: Uniform Horizontal Client Logo Tiles (real logo image -> local override -> clean editorial wordmark) */}
+        {/* Row 1: Uniform White Client Logo Tiles */}
         <div className="marquee-track-left py-1">
           {[0, 1].map((halfIdx) => (
             <div
@@ -78,7 +83,7 @@ export function ClientsMarquee() {
               aria-hidden={halfIdx === 1 ? true : undefined}
               className="min-w-max shrink-0 flex items-center gap-4 pr-4"
             >
-              {[0, 1, 2].map((rep) =>
+              {[0, 1].map((rep) =>
                 CLIENT_LOGOS.map((client) => (
                   <ClientLogoCard key={`${client.slug}-${halfIdx}-${rep}`} client={client} />
                 )),

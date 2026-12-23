@@ -21,6 +21,9 @@ export interface ClientLogo {
   logoUrl: string;
   localLogoPath: string;
   wordmarkStyle?: string;
+  darkOnLight?: boolean;
+  invertToDark?: boolean;
+  roundedLogo?: boolean;
 }
 
 export interface IndustryVertical {
@@ -111,19 +114,26 @@ export type IntegrationSlug =
   | 'hardware-pos'
   | 'wallet'
   | 'google-play'
-  | 'app-store';
+  | 'app-store'
+  | 'fenix-erp-odoo'
+  | 'datafast'
+  | 'paymentez'
+  | 'payphone';
 
 export interface IntegrationLogoAsset {
   src: string;
   alt: string;
   className: string;
   fallbackLabel: string;
+  fallbackClassName?: string;
 }
 
 export interface IntegrationItem {
   slug: IntegrationSlug;
   logos?: IntegrationLogoAsset[];
   isHardwareIcon?: boolean;
+  showLogoDivider?: boolean;
+  badgeContainerClass?: string;
   title: string;
   desc: string;
 }
@@ -259,6 +269,47 @@ export const HERO_SLIDES: HeroSlide[] = [
 ];
 
 export const CLIENT_LOGOS: ClientLogo[] = [
+  {
+    name: 'Balance Products',
+    slug: 'balance-products',
+    logoUrl: 'https://balanceproducts.com.ec/site/wp-content/uploads/2018/11/balance.web_-1.png',
+    localLogoPath: '/assets/clients/balance-products.png',
+    darkOnLight: false,
+    wordmarkStyle: 'tracking-[0.04em] font-bold text-[16px]',
+  },
+  {
+    name: 'JEP Importaciones',
+    slug: 'jep-importaciones',
+    logoUrl: 'https://jepimportaciones.com.ec/img/logo-1767716684.jpg',
+    localLogoPath: '/assets/clients/jep-importaciones.jpg',
+    darkOnLight: false,
+    wordmarkStyle: 'tracking-[0.04em] font-bold text-[16px]',
+  },
+  {
+    name: 'Disgarta',
+    slug: 'disgarta',
+    logoUrl: 'https://disgarta.com/wp-content/uploads/2024/05/logo-horizontal.png',
+    localLogoPath: '/assets/clients/disgarta.png',
+    darkOnLight: false,
+    wordmarkStyle: 'uppercase tracking-[0.12em] font-extrabold text-[16px]',
+  },
+  {
+    name: 'Paseo San Francisco',
+    slug: 'paseo-san-francisco',
+    logoUrl: 'https://paseosanfrancisco.ec/wp-content/uploads/2025/10/LogoPSFBlanco.svg',
+    localLogoPath: '/assets/clients/paseo-san-francisco.svg',
+    invertToDark: true,
+    wordmarkStyle: 'uppercase tracking-[0.1em] font-bold text-[15px]',
+  },
+  {
+    name: "Morocho D'Betico",
+    slug: 'morocho-dbetico',
+    logoUrl:
+      'https://pedidosya.dhmedia.io/image/pedidosya/restaurants/morocho-d-betico.jpg?quality=70&width=100',
+    localLogoPath: '/assets/clients/morocho-dbetico.png',
+    roundedLogo: true,
+    wordmarkStyle: 'tracking-[0.04em] font-bold text-[16px]',
+  },
   {
     name: 'Orangine',
     slug: 'orangine',
@@ -914,6 +965,73 @@ export const INTEGRATIONS: IntegrationItem[] = [
     ],
     title: 'App Store',
     desc: 'Gestiona tu negocio desde iPhone y iPad',
+  },
+  {
+    slug: 'fenix-erp-odoo',
+    showLogoDivider: true,
+    logos: [
+      {
+        src: 'https://fenixcorp.fenixerp.com/web/image/website/1/logo/ADS%20SOFTWARE%20CIA.%20LTDA?unique=b9ed220',
+        alt: 'FENIX ERP',
+        className: 'h-6 w-auto max-w-[92px] object-contain',
+        fallbackLabel: 'FENIX ERP',
+      },
+      {
+        src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Odoo_logo.svg',
+        alt: 'Odoo',
+        className: 'h-6 w-auto max-w-[82px] object-contain',
+        fallbackLabel: 'Odoo',
+      },
+    ],
+    title: 'FENIX ERP Odoo',
+    desc: 'Sincroniza tus ventas, inventario y facturación con FENIX ERP y Odoo',
+  },
+  {
+    slug: 'datafast',
+    badgeContainerClass:
+      'bg-[#007A3D] px-4 h-12 rounded-full shadow-sm inline-flex items-center justify-center gap-2 w-fit',
+    logos: [
+      {
+        src: 'https://www.datafast.com.ec/images/logo.png',
+        alt: 'Datafast',
+        className: 'h-7 w-auto max-w-[125px] object-contain',
+        fallbackLabel: 'Datafast',
+        fallbackClassName: 'font-label text-sm font-bold text-white tracking-tight whitespace-nowrap',
+      },
+    ],
+    title: 'Datafast',
+    desc: 'Acepta pagos con tarjetas de crédito y débito directo desde tu punto de venta',
+  },
+  {
+    slug: 'paymentez',
+    badgeContainerClass:
+      'bg-white px-3 h-12 rounded-full shadow-sm inline-flex items-center justify-center gap-2 w-fit',
+    logos: [
+      {
+        src: 'https://avatars.githubusercontent.com/u/98315?s=200&v=4',
+        alt: 'Paymentez',
+        className: 'max-h-9 w-auto object-contain rounded-md',
+        fallbackLabel: 'Paymentez',
+      },
+    ],
+    title: 'Paymentez',
+    desc: 'Procesa pagos en línea y cobros con tarjeta de forma segura en Ecuador',
+  },
+  {
+    slug: 'payphone',
+    badgeContainerClass:
+      'bg-[#FE541D] px-4 h-12 rounded-full shadow-sm inline-flex items-center justify-center gap-2 w-fit',
+    logos: [
+      {
+        src: 'https://cdn.prod.website-files.com/68013add215ea6b316cbe481/68487a4f8d35fc4edbd61921_LogoPayphoneWhite.png',
+        alt: 'Payphone',
+        className: 'h-6 w-auto max-w-[125px] object-contain',
+        fallbackLabel: 'Payphone',
+        fallbackClassName: 'font-label text-sm font-bold text-white tracking-tight whitespace-nowrap',
+      },
+    ],
+    title: 'Payphone',
+    desc: 'Cobra con tarjeta desde el celular, links de pago y códigos QR',
   },
 ];
 

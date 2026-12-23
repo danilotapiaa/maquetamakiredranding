@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Printer } from 'lucide-react';
 import { INTEGRATIONS, IntegrationItem, IntegrationLogoAsset } from '../data/makiData';
@@ -10,7 +10,12 @@ function OfficialBrandImage({ logo }: { logo: IntegrationLogoAsset }) {
 
   if (failed) {
     return (
-      <span className="font-label text-xs font-bold text-forest-deep whitespace-nowrap">
+      <span
+        className={
+          logo.fallbackClassName ??
+          'font-label text-xs font-bold text-forest-deep whitespace-nowrap'
+        }
+      >
         {logo.fallbackLabel}
       </span>
     );
@@ -41,9 +46,13 @@ function IntegrationCard({
     enableTilt: false,
   });
 
+  const badgeContainerClass =
+    item.badgeContainerClass ??
+    'h-12 px-3.5 rounded-2xl bg-white shadow-sm flex items-center justify-center gap-2.5 w-fit';
+
   return (
     <div
-      style={{ '--reveal-delay': `${index * 55}ms` } as CSSProperties}
+      style={{ '--reveal-delay': `${index * 45}ms` } as CSSProperties}
       className={`reveal-item ${isVisible ? 'is-visible' : ''} h-full`}
     >
       <article
@@ -51,11 +60,20 @@ function IntegrationCard({
         {...tiltHandlers}
         className="spotlight-card group bg-forest-card border border-dark-outline rounded-lg p-gutter-md flex flex-col gap-3 h-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-lime-electric/75 hover:shadow-[0_14px_30px_rgba(19,208,102,0.2)]"
       >
-        <div className="h-12 px-3.5 rounded-2xl bg-white shadow-sm flex items-center justify-center gap-2.5 w-fit transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:shadow-[0_6px_18px_rgba(187,244,59,0.28)]">
+        <div
+          className={`${badgeContainerClass} transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:shadow-[0_6px_18px_rgba(187,244,59,0.28)]`}
+        >
           {item.isHardwareIcon ? (
             <Printer className="w-6 h-6 text-[#003B2A]" aria-hidden="true" />
           ) : (
-            item.logos?.map((logo) => <OfficialBrandImage key={logo.src} logo={logo} />)
+            item.logos?.map((logo, logoIdx) => (
+              <Fragment key={logo.src}>
+                {item.showLogoDivider && logoIdx > 0 && (
+                  <span aria-hidden="true" className="h-5 w-px bg-gray-200 mx-1 shrink-0" />
+                )}
+                <OfficialBrandImage logo={logo} />
+              </Fragment>
+            ))
           )}
         </div>
         <div className="flex flex-col gap-1">
