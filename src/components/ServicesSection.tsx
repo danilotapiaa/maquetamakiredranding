@@ -1,4 +1,4 @@
-import { useState, useRef, useLayoutEffect, useCallback } from 'react';
+import { useState, useRef, useLayoutEffect, useEffect, useCallback } from 'react';
 import type { CSSProperties } from 'react';
 import { PlanCategory, SERVICES, ServiceTabKey } from '../data/makiData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -10,12 +10,37 @@ interface ServicesSectionProps {
   onSelectPlanCategory?: (category: PlanCategory) => void;
 }
 
+function getPrefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+const TOUR_SEQUENCE: { key: ServiceTabKey; direction: 'right' | 'left' }[] = [
+  { key: 'vendor', direction: 'right' },
+  { key: 'contable', direction: 'right' },
+  { key: 'app', direction: 'right' },
+  { key: 'delivery', direction: 'right' },
+  { key: 'reseller', direction: 'right' },
+  { key: 'pos', direction: 'left' },
+];
+
 export function ServicesSection({
   onSelectPlan,
   onSelectPlanCategory,
 }: ServicesSectionProps) {
   const [activeKey, setActiveKey] = useState<ServiceTabKey>('pos');
   const [direction, setDirection] = useState<'right' | 'left'>('right');
+  const [expandedCount, setExpandedCount] = useState<number>(() =>
+    getPrefersReducedMotion() ? SERVICES.length : 1,
+  );
+
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const hasTriggeredTourRef = useRef(getPrefersReducedMotion());
+  const tourTimeoutsRef = useRef<number[]>([]);
+
   const headerReveal = useScrollReveal();
   const gridReveal = useScrollReveal();
 
@@ -26,6 +51,11 @@ export function ServicesSection({
   const currentIndex = SERVICES.findIndex((s) => s.key === activeKey);
   const currentService = SERVICES[currentIndex] ?? SERVICES[0];
   const verticalColor = currentService.brandColor;
+
+  const clearTourTimeouts = useCallback(() => {
+    tourTimeoutsRef.current.forEach((id) => window.clearTimeout(id));
+    tourTimeoutsRef.current = [];
+  }, []);
 
   const updatePill = useCallback(() => {
     const activeBtn = tabRefs.current[activeKey];
@@ -68,9 +98,86 @@ export function ServicesSection({
       cancelled = true;
       ro.disconnect();
     };
-  }, [updatePill]);
+  }, [updatePill, expandedCount]);
+
+  // One-time scroll-triggered onboarding choreography: Phase 1 accordion reveal -> Phase 2 guided preview tour
+  useEffect(() => {
+    if (hasTriggeredTourRef.current) return;
+
+    const sectionEl = sectionRef.current;
+    if (!sectionEl || typeof IntersectionObserver === 'undefined') {
+      hasTriggeredTourRef.current = true;
+      setExpandedCount(SERVICES.length);
+      return;
+    }
+
+    const startOnboardingTour = () => {
+      if (hasTriggeredTourRef.current) return;
+      hasTriggeredTourRef.current = true;
+
+      if (getPrefersReducedMotion()) {
+        setExpandedCount(SERVICES.length);
+        return;
+      }
+
+      const schedule = (fn: () => void, delayMs: number) => {
+        const id = window.setTimeout(fn, delayMs);
+        tourTimeoutsRef.current.push(id);
+      };
+
+      // Phase 1: Horizontal accordion expansion of tabs 2..6 (250ms initial pause + 100ms stagger)
+      for (let count = 2; count <= SERVICES.length; count += 1) {
+        const stepDelay = 250 + (count - 2) * 100;
+        schedule(() => {
+          setExpandedCount((prev) => Math.max(prev, count));
+        }, stepDelay);
+      }
+
+      // Phase 2: Smooth guided preview tour (~600ms per vertical, returning to Maki Pos)
+      const tourStartMs = 950;
+      const stepIntervalMs = 600;
+      TOUR_SEQUENCE.forEach((step, idx) => {
+        schedule(() => {
+          setDirection(step.direction);
+          setActiveKey(step.key);
+        }, tourStartMs + idx * stepIntervalMs);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            observer.disconnect();
+            startOnboardingTour();
+            break;
+          }
+        }
+      },
+      { threshold: 0.3 },
+    );
+
+    observer.observe(sectionEl);
+
+    return () => {
+      observer.disconnect();
+      clearTourTimeouts();
+    };
+  }, [clearTourTimeouts]);
+
+  // Cleanup any pending timeouts on unmount
+  useEffect(() => {
+    return () => {
+      clearTourTimeouts();
+    };
+  }, [clearTourTimeouts]);
 
   const handleTabChange = (nextKey: ServiceTabKey, nextIdx: number) => {
+    // Immediately cancel intro choreography so animation never fights user intent
+    clearTourTimeouts();
+    hasTriggeredTourRef.current = true;
+    setExpandedCount(SERVICES.length);
+
     if (nextKey === activeKey) return;
     setDirection(nextIdx > currentIndex ? 'right' : 'left');
     setActiveKey(nextKey);
@@ -89,8 +196,9 @@ export function ServicesSection({
   return (
     <section
       id="servicios"
+      ref={sectionRef}
       style={{ '--vertical-color': verticalColor } as CSSProperties}
-      className="bg-surface-neutral py-10 sm:py-14 lg:py-16"
+      className="bg-surface-neutral py-10 sm:py-14 lg:py-16 overflow-x-clip"
     >
       <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div
@@ -99,74 +207,79 @@ export function ServicesSection({
         >
           <div className="w-full max-w-none">
             <span
-              className="inline-flex items-center gap-2 font-label text-label-sm text-forest-deep px-3.5 py-1 rounded-full mb-2 border transition-all duration-500"
+              className="inline-flex items-center font-label text-label-sm text-forest-deep px-3.5 py-1 rounded-full mb-2 border transition-all duration-300 ease-out"
               style={{
                 backgroundColor: `${verticalColor}26`,
                 borderColor: `${verticalColor}70`,
               }}
             >
-              <span
-                className="w-2 h-2 rounded-full shrink-0 transition-colors duration-500"
-                style={{ backgroundColor: verticalColor }}
-                aria-hidden="true"
-              />
-              <span>ECOSISTEMA MAKI</span>
+              ECOSISTEMA MAKI
             </span>
             <h2 className="font-headline text-2xl sm:text-3xl lg:text-[34px] xl:text-[40px] font-extrabold tracking-tight leading-tight text-[#003B2A] lg:whitespace-nowrap">
               Una sola plataforma para vender, controlar y crecer
             </h2>
           </div>
 
-          {/* 6 Official Maki Ecosystem Tabs with official MakiIsotipo & vivid vertical brand color highlight */}
-          <div
-            ref={tabListRef}
-            role="tablist"
-            aria-label="Ecosistema Maki"
-            className="relative isolate flex flex-wrap items-center gap-1.5 bg-surface-white p-1.5 rounded-2xl lg:rounded-full border border-light-outline shadow-sm w-full lg:w-fit max-w-full"
-          >
-            {pillStyle.ready && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute left-0 z-0 rounded-xl lg:rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                style={{
-                  top: `${pillStyle.top}px`,
-                  width: `${pillStyle.width}px`,
-                  height: `${pillStyle.height}px`,
-                  transform: `translateX(${pillStyle.left}px)`,
-                  backgroundColor: verticalColor,
-                  boxShadow: `0 8px 20px -4px ${verticalColor}80`,
-                }}
-              />
-            )}
-            {SERVICES.map((srv, idx) => {
-              const isSelected = srv.key === activeKey;
-              return (
-                <button
-                  key={srv.key}
-                  ref={(el) => {
-                    tabRefs.current[srv.key] = el;
+          {/* 6 Official Maki Ecosystem Tabs with horizontal accordion reveal & smooth guided preview */}
+          <div className="w-full max-w-full overflow-x-auto pb-1 md:pb-0 md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div
+              ref={tabListRef}
+              role="tablist"
+              aria-label="Ecosistema Maki"
+              className="relative isolate inline-flex flex-nowrap md:flex-wrap items-center bg-surface-white p-1.5 rounded-2xl lg:rounded-full border border-light-outline shadow-sm w-fit max-w-none md:max-w-full transition-all duration-500 ease-out"
+            >
+              {pillStyle.ready && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-0 z-0 rounded-xl lg:rounded-full transition-all duration-300 ease-out"
+                  style={{
+                    top: `${pillStyle.top}px`,
+                    width: `${pillStyle.width}px`,
+                    height: `${pillStyle.height}px`,
+                    transform: `translateX(${pillStyle.left}px)`,
+                    backgroundColor: verticalColor,
+                    boxShadow: `0 8px 20px -4px ${verticalColor}80`,
                   }}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => handleTabChange(srv.key, idx)}
-                  className={`relative z-10 min-h-[42px] px-3 sm:px-3.5 lg:px-4 py-2 rounded-xl lg:rounded-full font-label text-xs sm:text-sm whitespace-nowrap shrink-0 transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
-                    isSelected
-                      ? 'text-forest-deep font-bold'
-                      : 'text-light-on-surface-variant hover:text-forest-deep'
-                  }`}
-                >
-                  <span className="relative z-10 inline-flex items-center gap-2">
-                    <MakiIsotipo
-                      bgColor={isSelected ? '#003B2A' : srv.brandColor}
-                      markColor={isSelected ? srv.brandColor : '#003B2A'}
-                      className="w-6 h-6 shrink-0 transition-transform duration-300"
-                    />
-                    <span>{srv.tabLabel}</span>
-                  </span>
-                </button>
-              );
-            })}
+                />
+              )}
+              {SERVICES.map((srv, idx) => {
+                const isSelected = srv.key === activeKey;
+                const isExpanded = idx < expandedCount;
+                return (
+                  <button
+                    key={srv.key}
+                    ref={(el) => {
+                      tabRefs.current[srv.key] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    tabIndex={isExpanded ? 0 : -1}
+                    onClick={() => handleTabChange(srv.key, idx)}
+                    className={`relative z-10 min-h-[42px] py-2 rounded-xl lg:rounded-full font-label text-xs sm:text-sm whitespace-nowrap shrink-0 overflow-hidden transition-all duration-[400ms] ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
+                      isExpanded
+                        ? `max-w-[240px] opacity-100 scale-100 px-3 sm:px-3.5 lg:px-4 pointer-events-auto ${
+                            idx > 0 ? 'ml-1.5' : ''
+                          }`
+                        : 'max-w-0 opacity-0 scale-95 px-0 ml-0 pointer-events-none'
+                    } ${
+                      isSelected
+                        ? 'text-forest-deep font-bold'
+                        : 'text-light-on-surface-variant hover:text-forest-deep hover:bg-surface-neutral/80 hover:-translate-y-0.5'
+                    }`}
+                  >
+                    <span className="relative z-10 inline-flex items-center gap-2">
+                      <MakiIsotipo
+                        bgColor={isSelected ? '#003B2A' : srv.brandColor}
+                        markColor={isSelected ? srv.brandColor : '#003B2A'}
+                        className="w-6 h-6 shrink-0 transition-transform duration-300"
+                      />
+                      <span>{srv.tabLabel}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -184,7 +297,7 @@ export function ServicesSection({
           >
             {/* Hero Bento Card with vivid top accent strip, tinted border & soft radial corner glow */}
             <article
-              className="relative overflow-hidden sm:col-span-2 bg-surface-white border border-t-4 rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lg"
+              className="relative overflow-hidden sm:col-span-2 bg-surface-white border border-t-4 rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg"
               style={{
                 borderColor: `${verticalColor}66`,
                 borderTopColor: verticalColor,
@@ -193,7 +306,7 @@ export function ServicesSection({
               {/* Soft tinted radial corner glow */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 transition-all duration-500"
+                className="pointer-events-none absolute inset-0 transition-all duration-300 ease-out"
                 style={{
                   background: `radial-gradient(circle at 92% 8%, ${verticalColor}1A 0%, transparent 58%)`,
                 }}
@@ -202,25 +315,20 @@ export function ServicesSection({
               <div className="relative z-10 flex items-start justify-between gap-4">
                 <div className="min-w-0">
                   <span
-                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-label text-label-sm font-bold text-forest-deep mb-3 border transition-all duration-500"
+                    className="inline-flex items-center px-3 py-1 rounded-full font-label text-label-sm font-bold text-forest-deep mb-3 border transition-all duration-300 ease-out"
                     style={{
                       backgroundColor: `${verticalColor}28`,
                       borderColor: `${verticalColor}85`,
                     }}
                   >
-                    <span
-                      className="w-2.5 h-2.5 rounded-full shrink-0 transition-colors duration-500"
-                      style={{ backgroundColor: verticalColor }}
-                      aria-hidden="true"
-                    />
-                    <span>{currentService.badge}</span>
+                    {currentService.badge}
                   </span>
                   <h3 className="font-headline text-2xl sm:text-headline-md text-forest-deep text-balance">
                     {currentService.title}
                   </h3>
                 </div>
                 <span
-                  className="w-12 h-12 sm:w-13 sm:h-13 rounded-xl inline-flex items-center justify-center shrink-0 text-forest-deep transition-all duration-500"
+                  className="w-12 h-12 sm:w-13 sm:h-13 rounded-xl inline-flex items-center justify-center shrink-0 text-forest-deep transition-all duration-300 ease-out"
                   style={{
                     backgroundColor: verticalColor,
                     boxShadow: `0 10px 22px -6px ${verticalColor}90`,
@@ -268,10 +376,10 @@ export function ServicesSection({
                       borderColor: `${verticalColor}4D`,
                     } as CSSProperties
                   }
-                  className="hero-stagger group bg-surface-white border rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-3.5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-md hover:border-[var(--vertical-color)]"
+                  className="hero-stagger group bg-surface-white border rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-3.5 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-md hover:border-[var(--vertical-color)]"
                 >
                   <span
-                    className="w-11 h-11 rounded-xl inline-flex items-center justify-center shrink-0 text-forest-deep border transition-all duration-500 group-hover:scale-110"
+                    className="w-11 h-11 rounded-xl inline-flex items-center justify-center shrink-0 text-forest-deep border transition-all duration-300 ease-out group-hover:scale-110"
                     style={{
                       backgroundColor: `${verticalColor}30`,
                       borderColor: `${verticalColor}80`,
@@ -300,7 +408,7 @@ export function ServicesSection({
                     backgroundColor: `${verticalColor}18`,
                   } as CSSProperties
                 }
-                className="hero-stagger sm:col-span-2 border-2 rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-sm transition-all duration-500"
+                className="hero-stagger sm:col-span-2 border-2 rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-5 shadow-sm transition-all duration-300 ease-out"
               >
                 <div className="flex flex-col gap-2">
                   <h4 className="font-title text-title-lg text-forest-deep">
@@ -354,7 +462,7 @@ export function ServicesSection({
               {/* Overlapping White Rounded Maki Logo Badge straddling top-right border (z-30) */}
               <div className="absolute -top-6 right-4 sm:right-6 z-30 transition-transform duration-300 hover:-translate-y-1">
                 <div
-                  className="animate-float-soft bg-surface-white border-2 rounded-xl px-3.5 py-2 flex items-center shadow-lg transition-all duration-500"
+                  className="animate-float-soft bg-surface-white border-2 rounded-xl px-3.5 py-2 flex items-center shadow-lg transition-all duration-300 ease-out"
                   style={{
                     borderColor: '#003B2A',
                     boxShadow: `0 12px 24px -8px ${verticalColor}75`,
@@ -370,7 +478,7 @@ export function ServicesSection({
 
               {/* Clipped Full-Bleed Photo + Strengthened Directional Brand Gradient Container */}
               <div
-                className="relative w-full h-full min-h-[380px] sm:min-h-[430px] lg:min-h-full rounded-xl overflow-hidden bg-forest-deep border-2 transition-all duration-500 flex flex-col justify-end"
+                className="relative w-full h-full min-h-[380px] sm:min-h-[430px] lg:min-h-full rounded-xl overflow-hidden bg-forest-deep border-2 transition-all duration-300 ease-out flex flex-col justify-end"
                 style={{
                   borderColor: `${verticalColor}99`,
                   boxShadow: `0 20px 44px -16px ${verticalColor}55`,
@@ -392,14 +500,14 @@ export function ServicesSection({
                 {/* Strengthened directional gradient blending deep #003B2A/90 at bottom into luminous upper-right vertical brand wash */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-10 transition-all duration-500"
+                  className="pointer-events-none absolute inset-0 z-10 transition-all duration-300 ease-out"
                   style={{
                     background: `linear-gradient(24deg, rgba(0, 59, 42, 0.92) 0%, rgba(0, 59, 42, 0.78) 40%, ${verticalColor}55 100%)`,
                   }}
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-10 transition-all duration-500"
+                  className="pointer-events-none absolute inset-0 z-10 transition-all duration-300 ease-out"
                   style={{
                     background: `radial-gradient(circle at 86% 14%, ${verticalColor}45 0%, transparent 56%)`,
                   }}
@@ -417,7 +525,7 @@ export function ServicesSection({
                   }`}
                 >
                   <span
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-label text-xs font-bold tracking-wide text-forest-deep shadow-md transition-all duration-500"
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-label text-xs font-bold tracking-wide text-forest-deep shadow-md transition-all duration-300 ease-out"
                     style={{
                       backgroundColor: verticalColor,
                       boxShadow: `0 6px 16px -4px ${verticalColor}85`,
