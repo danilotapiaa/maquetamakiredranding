@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { CheckCircle2, Gift, QrCode, Sparkles, Stamp, Wallet } from 'lucide-react';
 import { FIDELIZACION_SLIDES } from '../data/makiData';
 import { usePointerParallax } from '../hooks/useInteractiveTilt';
@@ -132,6 +133,8 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
     return () => window.clearInterval(timer);
   }, [isPaused, prefersReducedMotion]);
 
+  const activePills = (FIDELIZACION_SLIDES[activeSlide] ?? FIDELIZACION_SLIDES[0]).pills;
+
   return (
     <section aria-label="Fidelización de clientes Maki" className="bg-surface-white py-10 sm:py-14 lg:py-16">
       <div
@@ -238,7 +241,7 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                 </div>
               </div>
 
-              {/* Layer z-30: 3 Floating Electric-Lime Pills with independent phase-offset drifts & tactile hover pop */}
+              {/* Layer z-30: 3 Floating Electric-Lime Pills synced to active carousel slide with staggered swap */}
               <div
                 className={`reveal-item reveal-delay-2 ${reveal.isVisible ? 'is-visible' : ''} absolute top-6 left-1 sm:top-7 sm:left-2 z-30`}
               >
@@ -249,8 +252,14 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                       'translate3d(calc(var(--px, 0px) * 0.9), calc(var(--py, 0px) * 0.8), 0)',
                   }}
                 >
-                  <span className="animate-drift-a inline-block px-3.5 py-1.5 text-[11px] sm:px-5 sm:py-2 sm:text-xs rounded-full bg-lime-electric text-forest-deep font-label tracking-wider shadow-lg transition-transform duration-200 hover:scale-105 cursor-default">
-                    OPTIMIZA
+                  <span className="animate-drift-a inline-flex items-center justify-center min-w-[96px] sm:min-w-[108px] text-center whitespace-nowrap px-3.5 py-1.5 text-[11px] sm:px-5 sm:py-2 sm:text-xs rounded-full bg-[#BBF43B] text-[#003B2A] font-label font-bold uppercase tracking-wider shadow-lg transition-transform duration-200 hover:scale-105 cursor-default">
+                    <span
+                      key={`tl-${activeSlide}`}
+                      style={{ '--pill-delay': '0ms' } as CSSProperties}
+                      className="animate-pill-swap"
+                    >
+                      {activePills.topLeft}
+                    </span>
                   </span>
                 </span>
               </div>
@@ -265,8 +274,14 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                       'translate3d(calc(var(--px, 0px) * -0.55), calc(var(--py, 0px) * 0.65), 0)',
                   }}
                 >
-                  <span className="animate-drift-b inline-block px-3.5 py-1.5 text-[11px] sm:px-5 sm:py-2 sm:text-xs rounded-full bg-lime-electric text-forest-deep font-label tracking-wider shadow-lg transition-transform duration-200 hover:scale-105 cursor-default">
-                    CRECE
+                  <span className="animate-drift-b inline-flex items-center justify-center min-w-[96px] sm:min-w-[108px] text-center whitespace-nowrap px-3.5 py-1.5 text-[11px] sm:px-5 sm:py-2 sm:text-xs rounded-full bg-[#BBF43B] text-[#003B2A] font-label font-bold uppercase tracking-wider shadow-lg transition-transform duration-200 hover:scale-105 cursor-default">
+                    <span
+                      key={`tr-${activeSlide}`}
+                      style={{ '--pill-delay': '70ms' } as CSSProperties}
+                      className="animate-pill-swap"
+                    >
+                      {activePills.topRight}
+                    </span>
                   </span>
                 </span>
               </div>
@@ -281,8 +296,14 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                       'translate3d(calc(var(--px, 0px) * 0.75), calc(var(--py, 0px) * -0.65), 0)',
                   }}
                 >
-                  <span className="animate-drift-c inline-block px-3.5 py-1.5 text-[11px] sm:px-5 sm:py-2 sm:text-xs rounded-full bg-lime-electric text-forest-deep font-label tracking-wider shadow-lg transition-transform duration-200 hover:scale-105 cursor-default">
-                    GESTIONA
+                  <span className="animate-drift-c inline-flex items-center justify-center min-w-[96px] sm:min-w-[108px] text-center whitespace-nowrap px-3.5 py-1.5 text-[11px] sm:px-5 sm:py-2 sm:text-xs rounded-full bg-[#BBF43B] text-[#003B2A] font-label font-bold uppercase tracking-wider shadow-lg transition-transform duration-200 hover:scale-105 cursor-default">
+                    <span
+                      key={`br-${activeSlide}`}
+                      style={{ '--pill-delay': '140ms' } as CSSProperties}
+                      className="animate-pill-swap"
+                    >
+                      {activePills.bottomRight}
+                    </span>
                   </span>
                 </span>
               </div>

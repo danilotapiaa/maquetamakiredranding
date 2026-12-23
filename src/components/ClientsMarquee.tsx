@@ -21,9 +21,13 @@ function ClientLogoCard({ client }: { client: ClientLogo }) {
 
   const tileThemeClass = client.darkTile
     ? 'bg-[#003B2A] border border-[#003B2A]/20 px-6 hover:border-[#003B2A]/45 hover:shadow-md'
-    : client.styleVariant === 'iconWithName'
-      ? 'bg-white border border-[#003B2A]/10 px-5 gap-3 hover:border-[#003B2A]/25 hover:shadow-sm'
-      : 'bg-white border border-[#003B2A]/10 px-7 hover:border-[#003B2A]/25 hover:shadow-sm';
+    : client.styleVariant === 'roundBadge'
+      ? 'bg-white border border-[#003B2A]/10 px-2.5 py-1 overflow-hidden hover:border-[#003B2A]/25 hover:shadow-sm'
+      : client.styleVariant === 'iconWithName'
+        ? 'bg-white border border-[#003B2A]/10 px-4 gap-3 hover:border-[#003B2A]/25 hover:shadow-sm'
+        : client.invertToDark
+          ? 'bg-white border border-[#003B2A]/10 px-7 hover:border-[#003B2A]/25 hover:shadow-sm'
+          : 'bg-white border border-[#003B2A]/10 px-6 hover:border-[#003B2A]/25 hover:shadow-sm';
 
   const handleImageError = () => {
     setSourceIndex((prev) => prev + 1);
@@ -43,6 +47,19 @@ function ClientLogoCard({ client }: { client: ClientLogo }) {
     }
 
     if (client.styleVariant === 'roundBadge') {
+      if (client.slug === 'orangine') {
+        return (
+          <img
+            src={activeSrc}
+            alt={client.name}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={handleImageError}
+            className="h-[80px] w-[80px] object-contain scale-[1.14] transition-transform duration-300 group-hover:scale-[1.17]"
+          />
+        );
+      }
+
       return (
         <img
           src={activeSrc}
@@ -50,7 +67,7 @@ function ClientLogoCard({ client }: { client: ClientLogo }) {
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={handleImageError}
-          className="h-12 w-12 rounded-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+          className="h-[78px] w-[78px] rounded-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
       );
     }
@@ -64,9 +81,9 @@ function ClientLogoCard({ client }: { client: ClientLogo }) {
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={handleImageError}
-            className="h-11 w-11 rounded-xl object-cover shrink-0 transition-transform duration-300 group-hover:scale-[1.04]"
+            className="h-[64px] w-[64px] rounded-xl object-cover shrink-0 transition-transform duration-300 group-hover:scale-[1.04]"
           />
-          <span className="font-bold text-sm text-[#003B2A] whitespace-nowrap">
+          <span className="font-bold text-[15px] text-[#003B2A] whitespace-nowrap">
             {client.name}
           </span>
         </>
@@ -81,14 +98,24 @@ function ClientLogoCard({ client }: { client: ClientLogo }) {
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={handleImageError}
-          className="max-h-12 max-w-[160px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+          className="max-h-14 max-w-[185px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
         />
       );
     }
 
-    const imageToneClass = client.invertToDark
-      ? 'brightness-0 opacity-85 group-hover:opacity-100'
-      : 'opacity-90 group-hover:opacity-100';
+    if (client.invertToDark) {
+      return (
+        <img
+          src={activeSrc}
+          alt={client.name}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={handleImageError}
+          className="h-14 max-w-[200px] w-auto object-contain scale-115 brightness-0 opacity-90 transition-all duration-300 group-hover:opacity-100"
+        />
+      );
+    }
+
     const imageShapeClass = client.roundedLogo ? 'rounded-full' : '';
 
     return (
@@ -98,14 +125,14 @@ function ClientLogoCard({ client }: { client: ClientLogo }) {
         loading="lazy"
         referrerPolicy="no-referrer"
         onError={handleImageError}
-        className={`max-h-11 max-w-[165px] w-auto object-contain transition-all duration-300 group-hover:scale-[1.03] ${imageToneClass} ${imageShapeClass}`.trim()}
+        className={`max-h-14 max-w-[185px] w-auto object-contain opacity-90 transition-all duration-300 group-hover:opacity-100 group-hover:scale-[1.03] ${imageShapeClass}`.trim()}
       />
     );
   };
 
   return (
     <div
-      className={`group h-[72px] rounded-2xl flex items-center justify-center shrink-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${tileThemeClass}`}
+      className={`group h-[88px] rounded-2xl flex items-center justify-center shrink-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${tileThemeClass}`}
     >
       {renderContent()}
     </div>
@@ -127,9 +154,9 @@ export function ClientsMarquee() {
         </span>
       </div>
 
-      {/* Dual-Row Seamless Infinite Marquee (two identical >100vw halves per row) */}
-      <div className="marquee-wrapper marquee-fade-mask flex flex-col gap-3 py-1">
-        {/* Row 1: Uniform 72px Client Logo Tiles */}
+      {/* Dual-Row Seamless Continuous Infinite Marquee (never pauses on hover) */}
+      <div className="marquee-continuous marquee-fade-mask flex flex-col gap-3.5 py-1">
+        {/* Row 1: Uniform 88px Client Logo Tiles */}
         <div className="marquee-track-left py-1">
           {[0, 1].map((halfIdx) => (
             <div

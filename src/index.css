@@ -340,6 +340,22 @@ section {
   animation: pricePop 320ms var(--ease-apple) both;
 }
 
+@keyframes pillWordSwap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-pill-swap {
+  display: inline-block;
+  animation: pillWordSwap 350ms ease-out var(--pill-delay, 0ms) both;
+}
+
 /* Directional panel transitions */
 @keyframes panelSlideFromRight {
   0% {
@@ -536,8 +552,8 @@ section {
   animation: marqueeRight 50s linear infinite;
 }
 
-.marquee-wrapper:hover .marquee-track-left,
-.marquee-wrapper:hover .marquee-track-right {
+.marquee-wrapper:not(.marquee-continuous):hover .marquee-track-left,
+.marquee-wrapper:not(.marquee-continuous):hover .marquee-track-right {
   animation-play-state: paused;
 }
 
@@ -795,6 +811,7 @@ section {
   .marquee-track-right,
   .badge-shimmer::after,
   .animate-price-pop,
+  .animate-pill-swap,
   .animate-panel-right,
   .animate-panel-left,
   .hero-stagger,

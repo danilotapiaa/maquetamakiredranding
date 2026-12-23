@@ -148,6 +148,11 @@ export interface FidelizacionSlide {
   fallbackSrc: string;
   alt: string;
   positionClass: string;
+  pills: {
+    topLeft: string;
+    topRight: string;
+    bottomRight: string;
+  };
 }
 
 export interface CommunityPhotoItem {
@@ -329,6 +334,7 @@ export const CLIENT_LOGOS: ClientLogo[] = [
     slug: 'orangine',
     logoUrl: 'https://orangine.com.ec/wp-content/uploads/2026/01/logo.png.webp',
     localLogoPath: '/assets/clients/orangine.png',
+    styleVariant: 'roundBadge',
     wordmarkStyle: 'tracking-[0.04em] font-bold text-[17px]',
   },
   {
@@ -785,6 +791,7 @@ export const FIDELIZACION_SLIDES: FidelizacionSlide[] = [
       'https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=1000&q=85',
     alt: 'Cliente pagando sin contacto con su billetera digital en caja con Maki',
     positionClass: 'object-center',
+    pills: { topLeft: 'OPTIMIZA', topRight: 'CRECE', bottomRight: 'GESTIONA' },
   },
   {
     id: 1,
@@ -793,6 +800,7 @@ export const FIDELIZACION_SLIDES: FidelizacionSlide[] = [
       'https://images.unsplash.com/photo-1556742208-999815fca738?auto=format&fit=crop&w=1000&q=85',
     alt: 'Escaneo de código QR en tienda para acumular cashback y sellos digitales',
     positionClass: 'object-[50%_25%]',
+    pills: { topLeft: 'FIDELIZA', topRight: 'PREMIA', bottomRight: 'CONECTA' },
   },
   {
     id: 2,
@@ -801,6 +809,7 @@ export const FIDELIZACION_SLIDES: FidelizacionSlide[] = [
       'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1000&q=85',
     alt: 'Cliente frecuente sonriendo en caja al canjear beneficios de fidelización',
     positionClass: 'object-[50%_18%]',
+    pills: { topLeft: 'CASHBACK', topRight: 'SELLOS', bottomRight: 'CUPONES' },
   },
   {
     id: 3,
@@ -809,6 +818,7 @@ export const FIDELIZACION_SLIDES: FidelizacionSlide[] = [
       'https://images.unsplash.com/photo-1556740772-1a741367b93e?auto=format&fit=crop&w=1000&q=85',
     alt: 'Experiencia de recompensas y tarjetas digitales en comercio local',
     positionClass: 'object-[50%_20%]',
+    pills: { topLeft: 'ESCANEA', topRight: 'ACUMULA', bottomRight: 'VUELVE' },
   },
 ];
 
