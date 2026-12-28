@@ -356,7 +356,7 @@ const CLIENTIFY_311924_SRCDOC = `<!DOCTYPE html>
           );
 
           if (scrollH > 80) {
-            var clamped = Math.max(450, Math.min(scrollH + 20, 720));
+            var clamped = Math.max(400, Math.min(scrollH + 10, 480));
             if (Math.abs(clamped - lastHeight) > 2) {
               lastHeight = clamped;
               window.parent.postMessage({ type: 'clientify-maki-pos-height', height: clamped }, '*');
@@ -390,7 +390,7 @@ const CLIENTIFY_311924_SRCDOC = `<!DOCTYPE html>
 </html>`;
 
 export function MakiPosClientifyForm() {
-  const [iframeHeight, setIframeHeight] = useState(480);
+  const [iframeHeight, setIframeHeight] = useState(430);
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
@@ -403,7 +403,7 @@ export function MakiPosClientifyForm() {
       if (!Number.isFinite(rawHeight) || rawHeight <= 0) {
         return;
       }
-      const nextHeight = Math.max(450, Math.min(Math.ceil(rawHeight), 720));
+      const nextHeight = Math.max(400, Math.min(Math.ceil(rawHeight), 480));
       setIframeHeight(nextHeight);
       setIsLoaded(true);
     };

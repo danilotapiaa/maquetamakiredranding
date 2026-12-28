@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   BarChart3,
@@ -15,7 +16,6 @@ import {
   FileDown,
   Gift,
   Headphones,
-  HeartHandshake,
   MessageCircle,
   Monitor,
   Pause,
@@ -27,55 +27,90 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
-  Store,
   UserCheck,
   UtensilsCrossed,
   Wallet,
   Warehouse,
   WifiOff,
 } from 'lucide-react';
-import heroPosVisual from '../assets/images/hero_maki_pos_showcase_1798469032933.jpg';
-import videoDemoPoster from '../assets/images/video_maki_pos_demo_1798469037498.jpg';
 import { MakiIsotipo } from '../components/MakiLogo';
 import { MakiPosClientifyForm } from '../components/MakiPosClientifyForm';
 import { HardwareDeviceKey, MakiPosHardwareArt } from '../components/MakiPosHardwareArt';
+import { RevealOnScroll } from '../components/RevealOnScroll';
+import { useCountUp } from '../hooks/useCountUp';
 
 interface MakiPosPageProps {
   onNavigateHome: (sectionId?: string) => void;
 }
+
+const ASSET_BASE = (() => {
+  const base = import.meta.env.BASE_URL || '/';
+  return base.endsWith('/') ? base : `${base}/`;
+})();
+
+const makiPosMedia = (filename: string) => `${ASSET_BASE}assets/aistudio/${filename}`;
+
+const MEDIA = {
+  heroMockup: makiPosMedia('01_banner_MOCKUP_31e6520c.jpg'),
+  bizProfesionales: makiPosMedia('03a_negocio_profesionales_servicios_COLLAGE_d1cd0534.jpg'),
+  bizComercial: makiPosMedia('03b_negocio_minimarkets_boutiques_33689bc1.jpg'),
+  bizRestaurante: makiPosMedia('03c_opcion3_platos_a_la_carta_3258ca9a.jpg'),
+  bizFidelizacion: makiPosMedia('03d_negocio_fidelizacion_e51c2fa2.jpg'),
+  facturacionMockup: makiPosMedia('04_facturacion_electronica_MOCKUP_46f83b4b.jpg'),
+  comercialPhoto: makiPosMedia('05_pos_comercial_contable_b59f05f2.jpg'),
+  contableMockup: makiPosMedia('05b_bloque_maki_contable_MOCKUP_0749f8ab.jpg'),
+  restauranteMockup: makiPosMedia('06_restaurante_MOCKUP_1cc493fe.jpg'),
+  fidelizacionPhoto: makiPosMedia('07_fidelizacion_60ecf6b6.jpg'),
+  videoPoster: makiPosMedia('08_video_portada_ae0ef032.jpg'),
+  pasosPhoto: makiPosMedia('09_empieza_3_pasos_6caf946a.jpg'),
+  equiposBanner: makiPosMedia('10_equipos_integraciones_77007d5b.jpg'),
+  asesoraPhoto: makiPosMedia('12_formulario_asesora_34cf92da.jpg'),
+} as const;
 
 const BUSINESS_TYPES = [
   {
     id: 'profesionales',
     title: 'Profesionales y servicios',
     desc: 'Solo necesitas facturar desde el celular.',
+    tag: 'Desde $4,99 / año',
     targetId: 'facturacion-electronica',
     ctaLabel: 'Ver facturación',
-    icon: Smartphone,
+    image: MEDIA.bizProfesionales,
+    imageAlt: 'Médica, abogado y transportista emitiendo facturas electrónicas desde el celular con Maki Pos',
+    imagePosition: 'object-top',
   },
   {
     id: 'comercial',
     title: 'Minimarkets, boutiques y repuestos',
     desc: 'Inventario, caja y ventas rápidas.',
+    tag: 'Maki Pos Comercial',
     targetId: 'maki-pos-comercial',
     ctaLabel: 'Ver Maki Pos Comercial',
-    icon: Store,
+    image: MEDIA.bizComercial,
+    imageAlt: 'Comerciante escaneando productos y cobrando en caja con Maki Pos Comercial',
+    imagePosition: 'object-center',
   },
   {
     id: 'restaurante',
     title: 'Restaurantes, cafeterías y bares',
     desc: 'Mesas, comandas, cocina y menú con QR.',
+    tag: 'Desde $150 / año',
     targetId: 'maki-pos-restaurante',
     ctaLabel: 'Ver Maki Pos Restaurante',
-    icon: UtensilsCrossed,
+    image: MEDIA.bizRestaurante,
+    imageAlt: 'Mesera tomando pedido en mesa familiar con Maki Pos Restaurante',
+    imagePosition: 'object-center',
   },
   {
     id: 'fidelizacion',
     title: 'Cualquier negocio que quiere que sus clientes vuelvan',
     desc: 'Cashback y sellos.',
+    tag: 'Desde $12 / mes',
     targetId: 'fidelizacion-maki',
     ctaLabel: 'Ver Fidelización Maki',
-    icon: HeartHandshake,
+    image: MEDIA.bizFidelizacion,
+    imageAlt: 'Barista atendiendo a una cliente frecuente en mostrador con Fidelización Maki',
+    imagePosition: 'object-top',
   },
 ] as const;
 
@@ -165,49 +200,49 @@ const COMERCIAL_BENEFITS = [
     desc: 'Maneja tallas, colores y sabores, y vende por kilo, litro o metro.',
     icon: Boxes,
     isNew: false,
-    spanClass: 'md:col-span-3 lg:col-span-4',
+    spanClass: 'sm:col-span-1 lg:col-span-3',
   },
   {
     title: 'Caja ordenada',
     desc: 'Apertura, cierre y arqueo de caja para saber cuánto vendiste cada día.',
     icon: Calculator,
     isNew: false,
-    spanClass: 'md:col-span-3 lg:col-span-4',
+    spanClass: 'sm:col-span-1 lg:col-span-3',
   },
   {
     title: 'Compras sin digitar',
     desc: 'Importa tus documentos electrónicos del SRI directo al sistema.',
     icon: FileDown,
     isNew: false,
-    spanClass: 'md:col-span-3 lg:col-span-4',
+    spanClass: 'sm:col-span-1 lg:col-span-3',
   },
   {
     title: 'Varias bodegas',
     desc: 'Transfiere mercadería entre bodegas con aprobación y toma física desde la app.',
     icon: Warehouse,
     isNew: false,
-    spanClass: 'md:col-span-3 lg:col-span-6',
+    spanClass: 'sm:col-span-1 lg:col-span-3',
   },
   {
     title: 'Reportes Smart',
     desc: 'Revisa ventas, caja y servicios desde la web o tu celular.',
     icon: BarChart3,
     isNew: false,
-    spanClass: 'md:col-span-6 lg:col-span-6',
+    spanClass: 'sm:col-span-2 lg:col-span-4',
   },
   {
     title: 'Producción directa',
     desc: 'Controla los insumos de lo que fabricas, como helados, chocolates o prendas.',
     icon: Factory,
     isNew: true,
-    spanClass: 'md:col-span-3 lg:col-span-6',
+    spanClass: 'sm:col-span-1 lg:col-span-4',
   },
   {
     title: 'Publicidad en tu caja',
     desc: 'Muestra tus promociones en equipos de doble pantalla.',
     icon: Monitor,
     isNew: true,
-    spanClass: 'md:col-span-3 lg:col-span-6',
+    spanClass: 'sm:col-span-1 lg:col-span-4',
   },
 ] as const;
 
@@ -364,49 +399,56 @@ const VIDEO_CHAPTERS = [
     label: 'Abrir caja',
     time: '0:00',
     headline: 'Abre turno en segundos con control de efectivo inicial',
-    detail: 'Registra tu fondo de caja, selecciona usuario y deja todo listo para vender desde la web, tablet o terminal iMin.',
+    detail:
+      'Registra tu fondo de caja, selecciona usuario y deja todo listo para vender desde la web, tablet o terminal iMin.',
   },
   {
     id: 'factura-sri',
     label: 'Factura SRI',
     time: '0:18',
     headline: 'Consulta RUC o cédula y emite tu factura al instante',
-    detail: 'Los datos del cliente se completan solos y el comprobante autorizado llega por WhatsApp o correo electrónico.',
+    detail:
+      'Los datos del cliente se completan solos y el comprobante autorizado llega por WhatsApp o correo electrónico.',
   },
   {
     id: 'modo-offline',
     label: 'Modo sin internet',
     time: '0:36',
     headline: 'Sigue vendiendo aunque se vaya la señal',
-    detail: 'Maki Pos guarda tus facturas en cola local y las sincroniza automáticamente con el SRI apenas vuelve la conexión.',
+    detail:
+      'Maki Pos guarda tus facturas en cola local y las sincroniza automáticamente con el SRI apenas vuelve la conexión.',
   },
   {
     id: 'inventario',
     label: 'Inventario',
     time: '0:54',
     headline: 'Stock actualizado por bodega, talla, color o unidad',
-    detail: 'Cada venta descuenta inventario en vivo e importa tus compras electrónicas del SRI sin digitación manual.',
+    detail:
+      'Cada venta descuenta inventario en vivo e importa tus compras electrónicas del SRI sin digitación manual.',
   },
   {
     id: 'restaurante-qr',
     label: 'Restaurante QR',
     time: '1:12',
     headline: 'Mapa de mesas, comandas a cocina y menú con QR',
-    detail: 'Toma pedidos por mesa o cliente, divide cuentas fácilmente y cobra en efectivo, tarjeta o Deuna.',
+    detail:
+      'Toma pedidos por mesa o cliente, divide cuentas fácilmente y cobra en efectivo, tarjeta o Deuna.',
   },
   {
     id: 'fidelizacion-wallet',
     label: 'Fidelización Wallet',
     time: '1:28',
     headline: 'Tarjetas de cashback y sellos directo en Apple y Google Wallet',
-    detail: 'Tus clientes escanean un QR, acumulan beneficios en cada factura y vuelven por sus premios.',
+    detail:
+      'Tus clientes escanean un QR, acumulan beneficios en cada factura y vuelven por sus premios.',
   },
   {
     id: 'reportes-smart',
     label: 'Reportes Smart',
     time: '1:44',
     headline: 'Cierra caja y revisa tus ventas desde el celular',
-    detail: 'Consulta arqueos, productos más vendidos y el estado de tu operación en tiempo real desde cualquier lugar.',
+    detail:
+      'Consulta arqueos, productos más vendidos y el estado de tu operación en tiempo real desde cualquier lugar.',
   },
 ] as const;
 
@@ -431,50 +473,50 @@ const ONBOARDING_STEPS = [
 const HARDWARE_ITEMS: {
   key: HardwareDeviceKey;
   name: string;
-  category: string;
-  note?: string;
+  pillText: string;
+  highlighted?: boolean;
 }[] = [
   {
     key: 'imin-d4',
     name: 'iMin D4',
-    category: 'Terminal de escritorio doble pantalla',
+    pillText: 'Escritorio doble pantalla',
   },
   {
     key: 'imin-falcon',
     name: 'iMin Falcon',
-    category: 'Terminal compacto de mostrador',
+    pillText: 'Compacto todo en uno',
   },
   {
     key: 'imin-swift-2-pro',
     name: 'iMin Swift 2 Pro',
-    category: 'Terminal portátil con impresora',
-    note: 'Comercio y facturación; no aplica para Restaurante',
+    pillText: 'Portátil · No aplica Restaurante',
+    highlighted: true,
   },
   {
     key: 'imin-swan',
     name: 'iMin Swan',
-    category: 'Terminal premium de alto rendimiento',
-    note: 'Requerido para Restaurante Silver y Gold',
+    pillText: 'Requerido para Silver y Gold',
+    highlighted: true,
   },
   {
     key: 'tablets-android',
     name: 'Tablets Android',
-    category: 'Movilidad para caja y meseros',
+    pillText: 'Caja y meseros móviles',
   },
   {
     key: 'impresoras-termicas',
     name: 'Impresoras térmicas',
-    category: 'Tickets, facturas y comandas 58 mm / 80 mm',
+    pillText: 'Tickets y comandas 58/80 mm',
   },
   {
     key: 'lectores-codigo',
     name: 'Lectores de código de barras',
-    category: 'Cobro ágil e inventario rápido',
+    pillText: 'Cobro ágil e inventario',
   },
   {
     key: 'cajon-balanza',
     name: 'Cajón de dinero y balanza',
-    category: 'Integración directa para venta por peso',
+    pillText: 'Venta por peso integrada',
   },
 ];
 
@@ -520,7 +562,7 @@ const OFFICIAL_INTEGRATIONS = [
   },
   {
     id: 'wallets',
-    title: 'Apple Wallet y Google Wallet',
+    title: 'Apple y Google Wallet',
     subtitle: 'Tarjetas de fidelización en el celular',
     logos: [
       {
@@ -612,7 +654,43 @@ function LogoWithFallback({
     <img
       src={src}
       alt={alt}
-      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className={className}
+    />
+  );
+}
+
+function ShowcaseImage({
+  src,
+  alt,
+  className = 'w-full h-full object-cover',
+  fallbackTitle = 'Maki Pos',
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  fallbackTitle?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div
+        role="img"
+        aria-label={alt}
+        className="w-full h-full min-h-[160px] flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#003B2A] via-[#1C4F3D] to-[#003B2A] text-white p-6 text-center"
+      >
+        <MakiIsotipo bgColor="#BBF43B" markColor="#003B2A" className="w-12 h-12" />
+        <span className="font-title text-base font-bold">{fallbackTitle}</span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
@@ -625,10 +703,24 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
   const [isTourPlaying, setIsTourPlaying] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-  const [heroImgFailed, setHeroImgFailed] = useState(false);
-  const [videoImgFailed, setVideoImgFailed] = useState(false);
 
   const carouselRef = useRef<HTMLDivElement | null>(null);
+
+  const usersCount = useCountUp({
+    target: 15000,
+    prefix: '+',
+    thousandsSeparator: '.',
+    duration: 1300,
+    threshold: 0.2,
+  });
+
+  const modulesCount = useCountUp({
+    target: 12,
+    prefix: '+',
+    duration: 1000,
+    easing: 'gentleEaseOut',
+    threshold: 0.2,
+  });
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -641,7 +733,6 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
     });
   };
 
-  // Interactive video tour playback advancing smoothly across chapters when playing
   useEffect(() => {
     if (!isTourPlaying) return;
     const timer = window.setInterval(() => {
@@ -653,7 +744,7 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
   const scrollCarousel = (direction: 'prev' | 'next') => {
     const container = carouselRef.current;
     if (!container) return;
-    const step = Math.max(280, Math.round(container.clientWidth * 0.72));
+    const step = Math.max(260, Math.round(container.clientWidth * 0.72));
     container.scrollBy({
       left: direction === 'next' ? step : -step,
       behavior: 'smooth',
@@ -667,8 +758,7 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
       {/* ============================================================
           SECTION 1 — BANNER DE ENTRADA (DARK #003B2A HERO)
          ============================================================ */}
-      <section className="relative bg-[#003B2A] text-white pt-24 sm:pt-28 pb-14 sm:pb-20 lg:pb-24 overflow-hidden">
-        {/* Subtle ambient lime & emerald architectural gradients */}
+      <section className="relative bg-[#003B2A] text-white pt-22 sm:pt-26 pb-14 lg:pb-20 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-28 right-[-8%] w-[520px] h-[520px] rounded-full bg-[#BBF43B]/12 blur-[120px]"
@@ -679,8 +769,7 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
         />
 
         <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          {/* Subtle back link to Home */}
-          <div className="mb-6 sm:mb-8">
+          <div className="mb-5 sm:mb-6">
             <a
               href="#/"
               onClick={(e) => {
@@ -694,22 +783,22 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Copy Column */}
-            <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start">
-              <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#BBF43B]/15 border border-[#BBF43B]/35 text-[#BBF43B] font-label text-xs font-bold tracking-wider mb-5">
+            <div className="lg:col-span-6 flex flex-col items-start">
+              <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#BBF43B]/15 border border-[#BBF43B]/35 text-[#BBF43B] font-label text-xs font-bold tracking-wider mb-4">
                 Maki Pos · Punto de venta
               </span>
 
-              <h1 className="font-display text-[34px] sm:text-[44px] xl:text-[52px] font-black leading-[1.08] tracking-[-0.025em] text-white text-balance mb-5">
+              <h1 className="font-display text-[32px] sm:text-[42px] xl:text-[50px] font-black leading-[1.08] tracking-[-0.025em] text-white text-balance mb-4">
                 Vende, factura y fideliza a tus clientes en un solo lugar
               </h1>
 
-              <p className="font-body text-base sm:text-lg text-[#CBE8DA] leading-relaxed max-w-xl mb-8">
+              <p className="font-body text-base sm:text-lg text-[#CBE8DA] leading-relaxed max-w-xl mb-7">
                 Facturación electrónica, inventario, caja, restaurante y fidelización desde la web o el celular, aunque se vaya el internet.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 w-full sm:w-auto mb-8">
+              <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto mb-7">
                 <button
                   type="button"
                   onClick={() => scrollToSection('demo-maki-pos')}
@@ -728,7 +817,7 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
               </div>
 
               {/* 3 Clean Trust Badges */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 pt-6 border-t border-white/12 w-full">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-5 border-t border-white/12 w-full">
                 {[
                   { label: 'Factura con o sin internet', icon: WifiOff },
                   { label: 'Web, Android e iOS', icon: Smartphone },
@@ -752,46 +841,16 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
               </div>
             </div>
 
-            {/* Right Sleek Hero Visual */}
-            <div className="lg:col-span-6 xl:col-span-6">
-              <div className="relative rounded-3xl p-2 sm:p-2.5 bg-gradient-to-br from-[#BBF43B]/45 via-white/10 to-[#13D066]/35 shadow-2xl shadow-black/35">
-                <div className="relative rounded-[20px] overflow-hidden bg-[#12382B] aspect-[4/3]">
-                  {!heroImgFailed ? (
-                    <img
-                      src={heroPosVisual}
-                      alt="Terminal Maki Pos de doble pantalla y celular en punto de venta moderno"
-                      referrerPolicy="no-referrer"
-                      onError={() => setHeroImgFailed(true)}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-[#003B2A] via-[#1C4F3D] to-[#003B2A] p-8 text-center">
-                      <MakiIsotipo bgColor="#BBF43B" markColor="#003B2A" className="w-16 h-16" />
-                      <p className="font-headline text-xl text-white">Maki Pos</p>
-                    </div>
-                  )}
-
-                  {/* Subtle dark bottom scrim for crisp Maki Pos corner mark */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#003B2A]/85 via-[#003B2A]/35 to-transparent"
+            {/* Right Mockup Showcase Frame (01_banner_MOCKUP.jpg — no colliding edge pills) */}
+            <div className="lg:col-span-6">
+              <div className="group rounded-3xl bg-white/95 p-2 shadow-2xl shadow-black/35 transition-transform duration-500 ease-out hover:-translate-y-1.5">
+                <div className="rounded-[20px] overflow-hidden bg-[#F4FAF5]">
+                  <ShowcaseImage
+                    src={MEDIA.heroMockup}
+                    alt="Panel web, punto de venta y facturación móvil de Maki Pos funcionando juntos"
+                    className="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                    fallbackTitle="Maki Pos"
                   />
-
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
-                    <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-[#003B2A]/90 backdrop-blur-md border border-[#BBF43B]/35">
-                      <MakiIsotipo bgColor="#BBF43B" markColor="#003B2A" className="w-7 h-7 shrink-0" />
-                      <div className="leading-tight">
-                        <p className="font-label text-xs font-bold text-white">Maki Pos</p>
-                        <p className="font-body text-[11px] text-[#9DD2BA]">
-                          Caja, facturación y fidelización
-                        </p>
-                      </div>
-                    </div>
-
-                    <span className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-[#BBF43B] text-[#003B2A] font-label text-xs font-extrabold tabular-nums">
-                      Desde $4,99 / año
-                    </span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -800,140 +859,168 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
       </section>
 
       {/* ============================================================
-          SECTION 2 — FRANJA DE CONFIANZA
+          SECTION 2 — FRANJA DE CONFIANZA (COMPACT + COUNT-UP)
          ============================================================ */}
-      <section className="bg-[#F4FAF5] border-y border-[#003B2A]/10 py-8 sm:py-10">
+      <section className="bg-[#F4FAF5] border-y border-[#003B2A]/10 py-7 sm:py-8">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <p className="font-label text-xs sm:text-[13px] font-extrabold tracking-[0.12em] uppercase text-[#2D5446] text-center lg:text-left">
-              NEGOCIOS QUE YA VENDEN CON MAKI
-            </p>
+          <RevealOnScroll>
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+              <p className="font-label text-xs sm:text-[13px] font-extrabold tracking-[0.12em] uppercase text-[#2D5446] text-center lg:text-left">
+                NEGOCIOS QUE YA VENDEN CON MAKI
+              </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 sm:divide-x sm:divide-[#003B2A]/12 flex-1 lg:max-w-3xl">
-              <div className="flex flex-col items-center lg:items-start sm:px-6 first:sm:pl-0">
-                <span className="font-display text-2xl sm:text-[28px] font-black text-[#003B2A] tabular-nums tracking-tight">
-                  +15.000
-                </span>
-                <span className="font-body text-sm text-[#2D5446]">usuarios activos</span>
-              </div>
-              <div className="flex flex-col items-center lg:items-start sm:px-6">
-                <span className="font-display text-2xl sm:text-[28px] font-black text-[#003B2A] tabular-nums tracking-tight">
-                  +12 módulos
-                </span>
-                <span className="font-body text-sm text-[#2D5446]">en un solo ecosistema</span>
-              </div>
-              <div className="flex flex-col items-center lg:items-start sm:px-6 last:sm:pr-0">
-                <span className="font-display text-2xl sm:text-[28px] font-black text-[#003B2A] tracking-tight">
-                  Ecuador y Perú
-                </span>
-                <span className="font-body text-sm text-[#2D5446]">acompañamiento regional</span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 sm:divide-x sm:divide-[#003B2A]/12 flex-1 lg:max-w-3xl">
+                <div className="flex flex-col items-center lg:items-start sm:px-6 first:sm:pl-0">
+                  <span
+                    ref={usersCount.ref}
+                    className="font-display text-2xl sm:text-[28px] font-black text-[#003B2A] tabular-nums tracking-tight"
+                  >
+                    {usersCount.displayValue}
+                  </span>
+                  <span className="font-body text-sm text-[#2D5446]">usuarios activos</span>
+                </div>
+                <div className="flex flex-col items-center lg:items-start sm:px-6">
+                  <span className="font-display text-2xl sm:text-[28px] font-black text-[#003B2A] tabular-nums tracking-tight">
+                    <span ref={modulesCount.ref}>{modulesCount.displayValue}</span> módulos
+                  </span>
+                  <span className="font-body text-sm text-[#2D5446]">en un solo ecosistema</span>
+                </div>
+                <div className="flex flex-col items-center lg:items-start sm:px-6 last:sm:pr-0">
+                  <span className="font-display text-2xl sm:text-[28px] font-black text-[#003B2A] tracking-tight">
+                    Ecuador y Perú
+                  </span>
+                  <span className="font-body text-sm text-[#2D5446]">presencia regional</span>
+                </div>
               </div>
             </div>
-          </div>
+          </RevealOnScroll>
         </div>
       </section>
 
       {/* ============================================================
-          SECTION 3 — ¿PARA QUÉ NEGOCIO?
+          SECTION 3 — ¿PARA QUÉ NEGOCIO? (4 RICH VISUAL PHOTO CARDS)
          ============================================================ */}
-      <section id="para-tu-negocio" className="bg-white py-14 sm:py-16 lg:py-20">
+      <section id="para-tu-negocio" className="bg-white py-14 lg:py-20">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="max-w-2xl mb-10">
+          <RevealOnScroll className="max-w-2xl mb-8 sm:mb-10">
             <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider uppercase mb-3">
               PARA TU NEGOCIO
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance">
               Elige la solución para tu tipo de negocio
             </h2>
-          </div>
+          </RevealOnScroll>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {BUSINESS_TYPES.map((item) => {
-              const Icon = item.icon;
-              return (
+            {BUSINESS_TYPES.map((item, idx) => (
+              <RevealOnScroll key={item.id} delayMs={idx * 60} className="h-full">
                 <button
-                  key={item.id}
                   type="button"
                   onClick={() => scrollToSection(item.targetId)}
-                  className="group text-left bg-[#FAFDFB] hover:bg-white border border-[#003B2A]/10 hover:border-[#003B2A]/30 rounded-3xl p-6 flex flex-col justify-between gap-6 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#003B2A]/8 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2"
+                  className="group w-full h-full text-left rounded-3xl overflow-hidden bg-white border border-[#003B2A]/10 hover:border-[#003B2A]/30 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#003B2A]/10 transition-all duration-300 flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2"
                 >
-                  <div>
-                    <span
-                      className="w-12 h-12 rounded-2xl bg-[#003B2A] text-[#BBF43B] inline-flex items-center justify-center mb-5 transition-transform duration-200 group-hover:scale-105"
-                      aria-hidden="true"
-                    >
-                      <Icon className="w-6 h-6 stroke-[2]" />
-                    </span>
-                    <h3 className="font-title text-[19px] font-bold text-[#003B2A] leading-snug mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="font-body text-[15px] text-[#2D5446] leading-relaxed">
-                      {item.desc}
-                    </p>
+                  <div className="h-40 w-full overflow-hidden bg-[#F4FAF5] shrink-0">
+                    <ShowcaseImage
+                      src={item.image}
+                      alt={item.imageAlt}
+                      className={`w-full h-full object-cover ${item.imagePosition} transition-transform duration-500 group-hover:scale-105`}
+                      fallbackTitle={item.title}
+                    />
                   </div>
 
-                  <span className="inline-flex items-center gap-2 font-label text-sm font-bold text-[#003B2A] group-hover:text-[#004E38]">
-                    <span>{item.ctaLabel}</span>
-                    <ArrowRight
-                      className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </span>
+                  <div className="p-5 flex flex-col justify-between gap-4 flex-1">
+                    <div>
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-[11px] font-bold mb-2.5 tabular-nums">
+                        {item.tag}
+                      </span>
+                      <h3 className="font-title text-[18px] font-bold text-[#003B2A] leading-snug mb-1.5">
+                        {item.title}
+                      </h3>
+                      <p className="font-body text-sm text-[#2D5446] leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+
+                    <span className="inline-flex items-center gap-1.5 font-label text-sm font-bold text-[#003B2A] group-hover:text-[#004E38]">
+                      <span>{item.ctaLabel}</span>
+                      <ArrowRight
+                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
                 </button>
-              );
-            })}
+              </RevealOnScroll>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ============================================================
-          SECTION 4 — FACTURACIÓN ELECTRÓNICA
+          SECTION 4 — FACTURACIÓN ELECTRÓNICA (2-COL TOP + 6 ALIGNED PLANS)
          ============================================================ */}
       <section
         id="facturacion-electronica"
-        className="bg-gradient-to-b from-[#F4FAF5] via-[#FAFDFB] to-white py-14 sm:py-16 lg:py-20 border-t border-[#003B2A]/8"
+        className="bg-gradient-to-b from-[#F4FAF5] via-[#FAFDFB] to-white py-14 lg:py-20 border-t border-[#003B2A]/8"
       >
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="max-w-3xl mx-auto text-center mb-10">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider uppercase mb-3">
-              FACTURACIÓN ELECTRÓNICA
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance mb-3">
-              Factura desde tu celular, desde $4,99 al año
-            </h2>
-            <p className="font-body text-base sm:text-[17px] text-[#2D5446] leading-relaxed">
-              Emite facturas y notas de crédito autorizadas por el SRI, con o sin internet, y envíalas por WhatsApp o correo.
-            </p>
-          </div>
+          {/* Balanced 2-Column Top Split: Header + 2x2 Benefits LEFT, Mockup RIGHT */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10">
+            <RevealOnScroll className="lg:col-span-7 flex flex-col gap-6">
+              <div>
+                <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider uppercase mb-3">
+                  FACTURACIÓN ELECTRÓNICA
+                </span>
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance mb-3">
+                  Factura desde tu celular, desde $4,99 al año
+                </h2>
+                <p className="font-body text-base sm:text-[17px] text-[#2D5446] leading-relaxed max-w-2xl">
+                  Emite facturas y notas de crédito autorizadas por el SRI, con o sin internet, y envíalas por WhatsApp o correo.
+                </p>
+              </div>
 
-          {/* 4 Concise Benefit Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-            {FACTURACION_BENEFITS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <article
-                  key={item.title}
-                  className="bg-white border border-[#003B2A]/10 rounded-2xl p-5 flex flex-col gap-3"
-                >
-                  <span
-                    className="w-10 h-10 rounded-xl bg-[#E8FAD8] text-[#003B2A] inline-flex items-center justify-center shrink-0"
-                    aria-hidden="true"
-                  >
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <div>
-                    <h3 className="font-title text-base font-bold text-[#003B2A] mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="font-body text-sm text-[#2D5446] leading-relaxed">{item.desc}</p>
-                  </div>
-                </article>
-              );
-            })}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {FACTURACION_BENEFITS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <article
+                      key={item.title}
+                      className="bg-white border border-[#003B2A]/10 rounded-2xl p-4 flex items-start gap-3.5"
+                    >
+                      <span
+                        className="w-10 h-10 rounded-xl bg-[#E8FAD8] text-[#003B2A] inline-flex items-center justify-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        <Icon className="w-5 h-5" />
+                      </span>
+                      <div>
+                        <h3 className="font-title text-[15px] font-bold text-[#003B2A] mb-0.5">
+                          {item.title}
+                        </h3>
+                        <p className="font-body text-sm text-[#2D5446] leading-snug">{item.desc}</p>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </RevealOnScroll>
+
+            <RevealOnScroll delayMs={100} className="lg:col-span-5">
+              <div className="group rounded-3xl bg-[#F4FAF5] border border-[#003B2A]/10 p-2.5 shadow-lg overflow-hidden">
+                <div className="rounded-[20px] overflow-hidden bg-white">
+                  <ShowcaseImage
+                    src={MEDIA.facturacionMockup}
+                    alt="Facturación electrónica móvil autorizada por el SRI con envío por WhatsApp en Maki Pos"
+                    className="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-105"
+                    fallbackTitle="Facturación electrónica SRI"
+                  />
+                </div>
+              </div>
+            </RevealOnScroll>
           </div>
 
           {/* Interactive Toggle Switch: Solo facturación vs Con firma electrónica */}
-          <div className="flex justify-center mb-10">
+          <div className="flex justify-center mb-9">
             <div className="bg-white border border-[#003B2A]/12 rounded-full px-4 sm:px-5 py-2.5 shadow-sm inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-3 sm:gap-4 max-w-full">
               <button
                 type="button"
@@ -968,71 +1055,116 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
               <button
                 type="button"
                 onClick={() => setWithFirma(true)}
-                className="inline-flex items-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:underline"
+                className={`font-label text-sm whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:underline ${
+                  withFirma
+                    ? 'font-bold text-[#003B2A]'
+                    : 'font-medium text-[#2D5446]/65 hover:text-[#003B2A]'
+                }`}
               >
-                <span
-                  className={`font-label text-sm transition-colors duration-150 ${
-                    withFirma
-                      ? 'font-bold text-[#003B2A]'
-                      : 'font-medium text-[#2D5446]/65 hover:text-[#003B2A]'
-                  }`}
-                >
-                  Con firma electrónica
-                </span>
+                Con firma electrónica
               </button>
             </div>
           </div>
 
-          {/* 6 Facturación Pricing Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-[1200px] mx-auto items-stretch">
-            {FACTURACION_PLANS_PAGE.map((plan) => {
+          {/* 6 Facturación Pricing Cards — Uniform Top/Title/Price/Button Baseline */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-[1200px] mx-auto items-stretch pt-3">
+            {FACTURACION_PLANS_PAGE.map((plan, idx) => {
               const displayPrice = withFirma ? plan.firmaPrice : plan.soloPrice;
               const priceKey = `${plan.id}-${withFirma ? 'firma' : 'solo'}`;
 
-              if (plan.popular) {
-                return (
+              return (
+                <RevealOnScroll key={plan.id} delayMs={idx * 60} className="h-full">
                   <article
-                    key={plan.id}
-                    className="relative bg-[#003B2A] text-white border-2 border-[#BBF43B] rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-xl shadow-[#003B2A]/20 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5"
+                    className={`relative h-full rounded-3xl p-6 flex flex-col justify-between gap-5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 ${
+                      plan.popular
+                        ? 'bg-[#003B2A] text-white border-2 border-[#BBF43B] shadow-xl shadow-[#003B2A]/20'
+                        : 'bg-white text-[#003B2A] border border-[#003B2A]/10 hover:shadow-xl hover:border-[#003B2A]/25'
+                    }`}
                   >
-                    <span className="badge-shimmer absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 inline-flex items-center px-4 py-1 rounded-full bg-[#BBF43B] text-[#003B2A] font-label font-extrabold text-[11px] tracking-wider uppercase whitespace-nowrap shadow-md">
-                      MÁS POPULAR
-                    </span>
+                    {plan.popular && (
+                      <span className="badge-shimmer absolute -top-3.5 right-6 z-10 inline-flex items-center px-3 py-1 rounded-full bg-[#BBF43B] text-[#003B2A] font-label font-extrabold text-[11px] tracking-wider uppercase whitespace-nowrap shadow-md">
+                        MÁS POPULAR
+                      </span>
+                    )}
 
-                    <div className="pt-1">
-                      <h3 className="font-title text-[22px] font-bold text-white tracking-tight">
+                    <div>
+                      <h3
+                        className={`font-title text-[22px] font-bold tracking-tight ${
+                          plan.popular ? 'text-white' : 'text-[#003B2A]'
+                        }`}
+                      >
                         {plan.name}
                       </h3>
-                      <p className="font-body text-sm text-[#9DD2BA] mt-1">{plan.docs}</p>
+                      <p
+                        className={`font-body text-sm mt-1 ${
+                          plan.popular ? 'text-[#9DD2BA]' : 'text-[#2D5446]'
+                        }`}
+                      >
+                        {plan.docs}
+                      </p>
 
-                      <div className="mt-5">
-                        <p className="font-display text-[38px] font-extrabold leading-none text-[#BBF43B] tabular-nums tracking-tight">
+                      <div className="mt-4">
+                        <p
+                          className={`font-display text-[36px] font-extrabold leading-none tabular-nums tracking-tight ${
+                            plan.popular ? 'text-[#BBF43B]' : 'text-[#003B2A]'
+                          }`}
+                        >
                           <span key={priceKey} className="animate-price-pop">
                             {displayPrice}
                           </span>
                         </p>
-                        <p className="font-label text-xs font-semibold text-[#9DD2BA] mt-1.5">
+                        <p
+                          className={`font-label text-xs font-semibold mt-1.5 ${
+                            plan.popular ? 'text-[#9DD2BA]' : 'text-[#2D5446]/75'
+                          }`}
+                        >
                           + IVA / año
                         </p>
                       </div>
 
-                      <div className="h-px w-full bg-white/12 my-5" />
+                      <div
+                        className={`h-px w-full my-4 ${
+                          plan.popular ? 'bg-white/12' : 'bg-[#003B2A]/8'
+                        }`}
+                      />
 
-                      <ul className="space-y-3 text-[15px] text-white/90">
+                      <ul
+                        className={`space-y-2.5 text-[15px] ${
+                          plan.popular ? 'text-white/90' : 'text-[#2D5446]'
+                        }`}
+                      >
                         <li className="flex items-center gap-2.5">
-                          <span className="w-5 h-5 rounded-full bg-[#BBF43B]/20 text-[#BBF43B] inline-flex items-center justify-center shrink-0">
+                          <span
+                            className={`w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 ${
+                              plan.popular
+                                ? 'bg-[#BBF43B]/20 text-[#BBF43B]'
+                                : 'bg-[#E8FAD8] text-[#003B2A]'
+                            }`}
+                          >
                             <Check className="w-3.5 h-3.5 stroke-[2.75]" />
                           </span>
                           <span>{plan.docs}</span>
                         </li>
                         <li className="flex items-center gap-2.5">
-                          <span className="w-5 h-5 rounded-full bg-[#BBF43B]/20 text-[#BBF43B] inline-flex items-center justify-center shrink-0">
+                          <span
+                            className={`w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 ${
+                              plan.popular
+                                ? 'bg-[#BBF43B]/20 text-[#BBF43B]'
+                                : 'bg-[#E8FAD8] text-[#003B2A]'
+                            }`}
+                          >
                             <Check className="w-3.5 h-3.5 stroke-[2.75]" />
                           </span>
                           <span>{plan.users}</span>
                         </li>
                         <li className="flex items-center gap-2.5">
-                          <span className="w-5 h-5 rounded-full bg-[#BBF43B]/20 text-[#BBF43B] inline-flex items-center justify-center shrink-0">
+                          <span
+                            className={`w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 ${
+                              plan.popular
+                                ? 'bg-[#BBF43B]/20 text-[#BBF43B]'
+                                : 'bg-[#E8FAD8] text-[#003B2A]'
+                            }`}
+                          >
                             <Check className="w-3.5 h-3.5 stroke-[2.75]" />
                           </span>
                           <span>
@@ -1045,76 +1177,22 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
                     <button
                       type="button"
                       onClick={() => scrollToSection('demo-maki-pos')}
-                      className="btn-sheen min-h-[46px] inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-[#BBF43B] hover:bg-[#c8fa52] text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-transform duration-200 hover:scale-[1.015] active:scale-[0.985] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BBF43B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#003B2A]"
+                      className={
+                        plan.popular
+                          ? 'btn-sheen min-h-[46px] inline-flex items-center justify-center gap-2 w-full px-5 py-2.5 rounded-full bg-[#BBF43B] hover:bg-[#c8fa52] text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-transform duration-200 hover:scale-[1.015] active:scale-[0.985] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BBF43B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#003B2A]'
+                          : 'min-h-[46px] inline-flex items-center justify-center w-full px-5 py-2.5 rounded-full border border-[#003B2A]/25 bg-white text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-all duration-200 hover:bg-[#003B2A] hover:text-white hover:border-[#003B2A] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2'
+                      }
                     >
                       <span>Elegir plan</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      {plan.popular && <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />}
                     </button>
                   </article>
-                );
-              }
-
-              return (
-                <article
-                  key={plan.id}
-                  className="bg-white text-[#003B2A] border border-[#003B2A]/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-xl hover:border-[#003B2A]/25"
-                >
-                  <div>
-                    <h3 className="font-title text-[22px] font-bold text-[#003B2A] tracking-tight">
-                      {plan.name}
-                    </h3>
-                    <p className="font-body text-sm text-[#2D5446] mt-1">{plan.docs}</p>
-
-                    <div className="mt-5">
-                      <p className="font-display text-[38px] font-extrabold leading-none text-[#003B2A] tabular-nums tracking-tight">
-                        <span key={priceKey} className="animate-price-pop">
-                          {displayPrice}
-                        </span>
-                      </p>
-                      <p className="font-label text-xs font-semibold text-[#2D5446]/75 mt-1.5">
-                        + IVA / año
-                      </p>
-                    </div>
-
-                    <div className="h-px w-full bg-[#003B2A]/8 my-5" />
-
-                    <ul className="space-y-3 text-[15px] text-[#2D5446]">
-                      <li className="flex items-center gap-2.5">
-                        <span className="w-5 h-5 rounded-full bg-[#E8FAD8] text-[#003B2A] inline-flex items-center justify-center shrink-0">
-                          <Check className="w-3.5 h-3.5 stroke-[2.75]" />
-                        </span>
-                        <span>{plan.docs}</span>
-                      </li>
-                      <li className="flex items-center gap-2.5">
-                        <span className="w-5 h-5 rounded-full bg-[#E8FAD8] text-[#003B2A] inline-flex items-center justify-center shrink-0">
-                          <Check className="w-3.5 h-3.5 stroke-[2.75]" />
-                        </span>
-                        <span>{plan.users}</span>
-                      </li>
-                      <li className="flex items-center gap-2.5">
-                        <span className="w-5 h-5 rounded-full bg-[#E8FAD8] text-[#003B2A] inline-flex items-center justify-center shrink-0">
-                          <Check className="w-3.5 h-3.5 stroke-[2.75]" />
-                        </span>
-                        <span>
-                          {withFirma ? 'Incluye firma electrónica' : 'Implementación gratis'}
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection('demo-maki-pos')}
-                    className="min-h-[46px] inline-flex items-center justify-center w-full px-5 py-3 rounded-full border border-[#003B2A]/25 bg-white text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-all duration-200 hover:bg-[#003B2A] hover:text-white hover:border-[#003B2A] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2"
-                  >
-                    Elegir plan
-                  </button>
-                </article>
+                </RevealOnScroll>
               );
             })}
           </div>
 
-          <p className="mt-8 text-center font-body text-xs sm:text-sm text-[#2D5446]/80">
+          <p className="mt-7 text-center font-body text-xs sm:text-sm text-[#2D5446]/80">
             Usuario adicional $15 + IVA (pago anual) · Aplican términos y condiciones.
           </p>
         </div>
@@ -1123,239 +1201,275 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
       {/* ============================================================
           SECTION 5 — MAKI POS COMERCIAL + MAKI CONTABLE
          ============================================================ */}
-      <section id="maki-pos-comercial" className="bg-white py-14 sm:py-16 lg:py-20 border-t border-[#003B2A]/8">
+      <section
+        id="maki-pos-comercial"
+        className="bg-white py-14 lg:py-20 border-t border-[#003B2A]/8"
+      >
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="max-w-3xl mb-10">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider mb-3">
-              Maki Pos Comercial
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance mb-3">
-              Tu punto de venta y tu contabilidad, en un solo sistema
-            </h2>
-            <p className="font-body text-base sm:text-[17px] text-[#2D5446] leading-relaxed">
-              Factura, controla tu inventario y tu caja, y lo que vendes pasa directo a tu contabilidad con Maki Contable.
-            </p>
+          {/* Balanced 2-Column Top Split: Header & CTA LEFT, Photo RIGHT */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10">
+            <RevealOnScroll className="lg:col-span-6 flex flex-col items-start">
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider mb-3">
+                Maki Pos Comercial
+              </span>
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance mb-3">
+                Tu punto de venta y tu contabilidad, en un solo sistema
+              </h2>
+              <p className="font-body text-base sm:text-[17px] text-[#2D5446] leading-relaxed mb-6">
+                Factura, controla tu inventario y tu caja, y lo que vendes pasa directo a tu contabilidad con Maki Contable.
+              </p>
+              <button
+                type="button"
+                onClick={() => scrollToSection('demo-maki-pos')}
+                className="btn-sheen min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#003B2A] hover:bg-[#004E38] text-[#BBF43B] font-label text-[15px] font-bold whitespace-nowrap transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2"
+              >
+                <span>Solicitar cotización</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </button>
+            </RevealOnScroll>
+
+            <RevealOnScroll delayMs={100} className="lg:col-span-6">
+              <div className="group rounded-3xl overflow-hidden shadow-lg border border-[#003B2A]/10 bg-[#F4FAF5] aspect-[16/10]">
+                <ShowcaseImage
+                  src={MEDIA.comercialPhoto}
+                  alt="Emprendedora revisando inventario y ventas de su tienda desde el celular con Maki Pos Comercial"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  fallbackTitle="Maki Pos Comercial"
+                />
+              </div>
+            </RevealOnScroll>
           </div>
 
-          {/* 7 Benefit Cards in Asymmetric Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5 mb-7">
-            {COMERCIAL_BENEFITS.map((item) => {
+          {/* Tight, Well-Proportioned 7-Card Bento Grid (4 + 3 on Desktop, Zero Oversized Empty Cards) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 mb-7">
+            {COMERCIAL_BENEFITS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <article
+                <RevealOnScroll
                   key={item.title}
-                  className={`${item.spanClass} bg-[#FAFDFB] border border-[#003B2A]/10 rounded-3xl p-6 flex flex-col justify-between gap-4 transition-all duration-200 hover:bg-white hover:border-[#003B2A]/25 hover:shadow-lg hover:shadow-[#003B2A]/6`}
+                  delayMs={idx * 60}
+                  className={`${item.spanClass} h-full`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <span
-                      className="w-11 h-11 rounded-2xl bg-[#003B2A] text-[#BBF43B] inline-flex items-center justify-center shrink-0"
-                      aria-hidden="true"
-                    >
-                      <Icon className="w-5 h-5" />
-                    </span>
-                    {item.isNew && (
-                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#BBF43B] text-[#003B2A] font-label text-[11px] font-extrabold tracking-wider uppercase whitespace-nowrap">
-                        NUEVO
+                  <article className="h-full bg-[#FAFDFB] border border-[#003B2A]/10 rounded-2xl p-5 flex flex-col justify-between gap-3.5 transition-all duration-200 hover:bg-white hover:border-[#003B2A]/25 hover:shadow-md">
+                    <div className="flex items-start justify-between gap-3">
+                      <span
+                        className="w-10 h-10 rounded-xl bg-[#003B2A] text-[#BBF43B] inline-flex items-center justify-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        <Icon className="w-5 h-5" />
                       </span>
-                    )}
-                  </div>
-                  <div>
-                    <h3 className="font-title text-[19px] font-bold text-[#003B2A] mb-1.5">
-                      {item.title}
-                    </h3>
-                    <p className="font-body text-[15px] text-[#2D5446] leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </article>
+                      {item.isNew && (
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#BBF43B] text-[#003B2A] font-label text-[11px] font-extrabold tracking-wider uppercase whitespace-nowrap">
+                          NUEVO
+                        </span>
+                      )}
+                    </div>
+                    <div>
+                      <h3 className="font-title text-[17px] font-bold text-[#003B2A] mb-1">
+                        {item.title}
+                      </h3>
+                      <p className="font-body text-sm text-[#2D5446] leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </article>
+                </RevealOnScroll>
               );
             })}
           </div>
 
-          {/* 2 Highlighted Callouts Side-by-Side */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-8">
-            <article className="rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-[#FFF4F2] via-[#FAFDFB] to-[#F4FAF5] border border-[#FF7373]/30 flex items-start gap-4">
-              <MakiIsotipo
-                bgColor="#FF7373"
-                markColor="#003B2A"
-                className="w-12 h-12 shrink-0 rounded-2xl"
-              />
-              <div>
-                <p className="font-label text-xs font-extrabold tracking-wider text-[#003B2A] mb-1.5">
-                  Maki Contable integrado
-                </p>
-                <p className="font-body text-[15px] sm:text-base text-[#003B2A] leading-relaxed font-medium">
-                  Lo que vendes en caja también vive en tu contabilidad. Tu contador trabaja en la misma plataforma, con su propio usuario.
-                </p>
-              </div>
-            </article>
+          {/* Sleek 2-Column Bloque Maki Contable Highlight Card + Compact Soporte Callout */}
+          <RevealOnScroll>
+            <div className="rounded-3xl p-5 sm:p-7 bg-gradient-to-br from-[#FFF4F2] via-[#FAFDFB] to-[#F4FAF5] border border-[#FF7373]/30 mb-4">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                <div className="lg:col-span-5 flex flex-col items-start gap-4">
+                  <div className="inline-flex items-center gap-3">
+                    <MakiIsotipo
+                      bgColor="#FF7373"
+                      markColor="#003B2A"
+                      className="w-11 h-11 shrink-0 rounded-2xl"
+                    />
+                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FF7373]/15 text-[#003B2A] font-label text-xs font-extrabold tracking-wider">
+                      Maki Contable integrado
+                    </span>
+                  </div>
+                  <h3 className="font-title text-xl sm:text-2xl font-bold text-[#003B2A] leading-snug">
+                    Tu caja y tu contabilidad, siempre conectadas
+                  </h3>
+                  <p className="font-body text-[15px] sm:text-base text-[#2D5446] leading-relaxed">
+                    Lo que vendes en caja también vive en tu contabilidad. Tu contador trabaja en la misma plataforma, con su propio usuario.
+                  </p>
+                </div>
 
-            <article className="rounded-3xl p-6 sm:p-7 bg-[#F4FAF5] border border-[#003B2A]/12 flex items-start gap-4">
+                <div className="lg:col-span-7">
+                  <div className="group rounded-2xl bg-white p-1.5 border border-[#003B2A]/10 shadow-md overflow-hidden">
+                    <ShowcaseImage
+                      src={MEDIA.contableMockup}
+                      alt="Módulo Maki Contable con libro diario, asientos automáticos desde ventas y declaraciones SRI"
+                      className="w-full h-auto block rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                      fallbackTitle="Maki Contable"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl px-5 py-4 bg-[#F4FAF5] border border-[#003B2A]/12 flex flex-col sm:flex-row sm:items-center gap-3.5">
               <span
-                className="w-12 h-12 rounded-2xl bg-[#003B2A] text-[#BBF43B] inline-flex items-center justify-center shrink-0"
+                className="w-10 h-10 rounded-xl bg-[#003B2A] text-[#BBF43B] inline-flex items-center justify-center shrink-0"
                 aria-hidden="true"
               >
-                <Headphones className="w-6 h-6" />
+                <Headphones className="w-5 h-5" />
               </span>
-              <div>
-                <p className="font-label text-xs font-extrabold tracking-wider uppercase text-[#003B2A] mb-1.5">
-                  Acompañamiento y soporte
-                </p>
-                <p className="font-body text-[15px] sm:text-base text-[#003B2A] leading-relaxed font-medium">
-                  Capacitación virtual de 4 horas, Help Desk con IA, base de conocimiento y consultas de RUC ilimitadas.
-                </p>
-              </div>
-            </article>
-          </div>
-
-          <div>
-            <button
-              type="button"
-              onClick={() => scrollToSection('demo-maki-pos')}
-              className="btn-sheen min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#003B2A] hover:bg-[#004E38] text-[#BBF43B] font-label text-[15px] font-bold whitespace-nowrap transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2"
-            >
-              <span>Solicitar cotización</span>
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </button>
-          </div>
+              <p className="font-body text-sm sm:text-[15px] text-[#003B2A] leading-relaxed font-medium">
+                <strong className="font-label font-bold">Acompañamiento incluido:</strong>{' '}
+                Capacitación virtual de 4 horas, Help Desk con IA, base de conocimiento y consultas de RUC ilimitadas.
+              </p>
+            </div>
+          </RevealOnScroll>
         </div>
       </section>
 
       {/* ============================================================
-          SECTION 6 — MAKI POS RESTAURANTE
+          SECTION 6 — MAKI POS RESTAURANTE (2-COL TOP + 4 ALIGNED PLANS)
          ============================================================ */}
       <section
         id="maki-pos-restaurante"
-        className="bg-gradient-to-b from-[#F4FAF5] via-[#FAFDFB] to-white py-14 sm:py-16 lg:py-20 border-t border-[#003B2A]/8"
+        className="bg-gradient-to-b from-[#F4FAF5] via-[#FAFDFB] to-white py-14 lg:py-20 border-t border-[#003B2A]/8"
       >
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="max-w-3xl mb-10">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider mb-3">
-              Maki Pos Restaurante
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance mb-3">
-              Tu restaurante bajo control, de la mesa a la cocina
-            </h2>
-            <p className="font-body text-base sm:text-[17px] text-[#2D5446] leading-relaxed">
-              Toma pedidos, envía comandas a cocina, divide cuentas y cobra rápido, con facturación electrónica ilimitada.
-            </p>
-          </div>
+          {/* 2-Column Top Split: Header + 2x2 Benefits LEFT, Table Map & Kitchen Mockup RIGHT */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10">
+            <RevealOnScroll className="lg:col-span-6 flex flex-col gap-6">
+              <div>
+                <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider mb-3">
+                  Maki Pos Restaurante
+                </span>
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance mb-3">
+                  Tu restaurante bajo control, de la mesa a la cocina
+                </h2>
+                <p className="font-body text-base sm:text-[17px] text-[#2D5446] leading-relaxed">
+                  Toma pedidos, envía comandas a cocina, divide cuentas y cobra rápido, con facturación electrónica ilimitada.
+                </p>
+              </div>
 
-          {/* 4 Benefit Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
-            {RESTAURANTE_BENEFITS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <article
-                  key={item.title}
-                  className="bg-white border border-[#003B2A]/10 rounded-3xl p-6 flex flex-col gap-4"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <span
-                      className="w-11 h-11 rounded-2xl bg-[#E8FAD8] text-[#003B2A] inline-flex items-center justify-center shrink-0"
-                      aria-hidden="true"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {RESTAURANTE_BENEFITS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <article
+                      key={item.title}
+                      className="bg-white border border-[#003B2A]/10 rounded-2xl p-4 flex flex-col gap-2.5"
                     >
-                      <Icon className="w-5 h-5" />
-                    </span>
-                    {item.isNew && (
-                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#BBF43B] text-[#003B2A] font-label text-[11px] font-extrabold tracking-wider uppercase whitespace-nowrap">
-                        NUEVO
-                      </span>
-                    )}
-                  </div>
-                  <div>
-                    <h3 className="font-title text-lg font-bold text-[#003B2A] mb-1.5">
-                      {item.title}
-                    </h3>
-                    <p className="font-body text-sm sm:text-[15px] text-[#2D5446] leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
+                      <div className="flex items-start justify-between gap-2">
+                        <span
+                          className="w-9 h-9 rounded-xl bg-[#E8FAD8] text-[#003B2A] inline-flex items-center justify-center shrink-0"
+                          aria-hidden="true"
+                        >
+                          <Icon className="w-4 h-4" />
+                        </span>
+                        {item.isNew && (
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#BBF43B] text-[#003B2A] font-label text-[10px] font-extrabold tracking-wider uppercase whitespace-nowrap">
+                            NUEVO
+                          </span>
+                        )}
+                      </div>
+                      <div>
+                        <h3 className="font-title text-[15px] font-bold text-[#003B2A] mb-0.5">
+                          {item.title}
+                        </h3>
+                        <p className="font-body text-sm text-[#2D5446] leading-snug">{item.desc}</p>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </RevealOnScroll>
+
+            <RevealOnScroll delayMs={100} className="lg:col-span-6">
+              <div className="group rounded-3xl bg-white border border-[#003B2A]/10 p-2 shadow-lg overflow-hidden">
+                <div className="rounded-[20px] overflow-hidden bg-[#F4FAF5]">
+                  <ShowcaseImage
+                    src={MEDIA.restauranteMockup}
+                    alt="Mapa de mesas y monitor de cocina con comandas en tiempo real en Maki Pos Restaurante"
+                    className="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                    fallbackTitle="Maki Pos Restaurante"
+                  />
+                </div>
+              </div>
+            </RevealOnScroll>
           </div>
 
-          {/* 4 Annual Plan Comparison Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch pt-2">
-            {RESTAURANTE_PLANS_PAGE.map((plan) => {
-              if (plan.popular) {
-                return (
-                  <article
-                    key={plan.id}
-                    className="relative bg-[#003B2A] text-white border-2 border-[#BBF43B] rounded-3xl p-6 flex flex-col justify-between gap-6 shadow-xl shadow-[#003B2A]/20 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5"
-                  >
-                    <span className="badge-shimmer absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 inline-flex items-center px-4 py-1 rounded-full bg-[#BBF43B] text-[#003B2A] font-label font-extrabold text-[11px] tracking-wider uppercase whitespace-nowrap shadow-md">
+          {/* 4 Annual Plan Comparison Cards — Uniform Horizontal Baseline */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch pt-3">
+            {RESTAURANTE_PLANS_PAGE.map((plan, idx) => (
+              <RevealOnScroll key={plan.id} delayMs={idx * 60} className="h-full">
+                <article
+                  className={`relative h-full rounded-3xl p-6 flex flex-col justify-between gap-5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 ${
+                    plan.popular
+                      ? 'bg-[#003B2A] text-white border-2 border-[#BBF43B] shadow-xl shadow-[#003B2A]/20'
+                      : 'bg-white text-[#003B2A] border border-[#003B2A]/10 hover:shadow-xl hover:border-[#003B2A]/25'
+                  }`}
+                >
+                  {plan.popular && (
+                    <span className="badge-shimmer absolute -top-3.5 right-5 z-10 inline-flex items-center px-3 py-1 rounded-full bg-[#BBF43B] text-[#003B2A] font-label font-extrabold text-[11px] tracking-wider uppercase whitespace-nowrap shadow-md">
                       MÁS POPULAR
                     </span>
+                  )}
 
-                    <div className="pt-1">
-                      <h3 className="font-title text-[22px] font-bold text-white">{plan.name}</h3>
-                      <p className="font-body text-sm text-[#9DD2BA] mt-1">
-                        Ideal para: {plan.idealFor}
-                      </p>
-
-                      <div className="mt-5">
-                        <p className="font-display text-[36px] font-extrabold leading-none text-[#BBF43B] tabular-nums tracking-tight">
-                          {plan.price}
-                        </p>
-                        <p className="font-label text-xs font-semibold text-[#9DD2BA] mt-1.5">
-                          + IVA / año
-                        </p>
-                      </div>
-
-                      <div className="h-px w-full bg-white/12 my-5" />
-
-                      <ul className="space-y-2.5 text-sm sm:text-[15px] text-white/90">
-                        {plan.features.map((feat) => (
-                          <li key={feat} className="flex items-start gap-2.5">
-                            <span className="mt-0.5 w-5 h-5 rounded-full bg-[#BBF43B]/20 text-[#BBF43B] inline-flex items-center justify-center shrink-0">
-                              <Check className="w-3.5 h-3.5 stroke-[2.75]" />
-                            </span>
-                            <span className="leading-snug">{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection('demo-maki-pos')}
-                      className="btn-sheen min-h-[46px] inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-[#BBF43B] hover:bg-[#c8fa52] text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-transform duration-200 hover:scale-[1.015] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BBF43B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#003B2A]"
-                    >
-                      <span>Elegir plan</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    </button>
-                  </article>
-                );
-              }
-
-              return (
-                <article
-                  key={plan.id}
-                  className="bg-white text-[#003B2A] border border-[#003B2A]/10 rounded-3xl p-6 flex flex-col justify-between gap-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-xl hover:border-[#003B2A]/25"
-                >
                   <div>
-                    <h3 className="font-title text-[22px] font-bold text-[#003B2A]">{plan.name}</h3>
-                    <p className="font-body text-sm text-[#2D5446] mt-1">
+                    <h3
+                      className={`font-title text-[22px] font-bold ${
+                        plan.popular ? 'text-white' : 'text-[#003B2A]'
+                      }`}
+                    >
+                      {plan.name}
+                    </h3>
+                    <p
+                      className={`font-body text-sm mt-1 ${
+                        plan.popular ? 'text-[#9DD2BA]' : 'text-[#2D5446]'
+                      }`}
+                    >
                       Ideal para: {plan.idealFor}
                     </p>
 
-                    <div className="mt-5">
-                      <p className="font-display text-[36px] font-extrabold leading-none text-[#003B2A] tabular-nums tracking-tight">
+                    <div className="mt-4">
+                      <p
+                        className={`font-display text-[36px] font-extrabold leading-none tabular-nums tracking-tight ${
+                          plan.popular ? 'text-[#BBF43B]' : 'text-[#003B2A]'
+                        }`}
+                      >
                         {plan.price}
                       </p>
-                      <p className="font-label text-xs font-semibold text-[#2D5446]/75 mt-1.5">
+                      <p
+                        className={`font-label text-xs font-semibold mt-1.5 ${
+                          plan.popular ? 'text-[#9DD2BA]' : 'text-[#2D5446]/75'
+                        }`}
+                      >
                         + IVA / año
                       </p>
                     </div>
 
-                    <div className="h-px w-full bg-[#003B2A]/8 my-5" />
+                    <div
+                      className={`h-px w-full my-4 ${
+                        plan.popular ? 'bg-white/12' : 'bg-[#003B2A]/8'
+                      }`}
+                    />
 
-                    <ul className="space-y-2.5 text-sm sm:text-[15px] text-[#2D5446]">
+                    <ul
+                      className={`space-y-2.5 text-sm sm:text-[15px] ${
+                        plan.popular ? 'text-white/90' : 'text-[#2D5446]'
+                      }`}
+                    >
                       {plan.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2.5">
-                          <span className="mt-0.5 w-5 h-5 rounded-full bg-[#E8FAD8] text-[#003B2A] inline-flex items-center justify-center shrink-0">
+                          <span
+                            className={`mt-0.5 w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 ${
+                              plan.popular
+                                ? 'bg-[#BBF43B]/20 text-[#BBF43B]'
+                                : 'bg-[#E8FAD8] text-[#003B2A]'
+                            }`}
+                          >
                             <Check className="w-3.5 h-3.5 stroke-[2.75]" />
                           </span>
                           <span className="leading-snug">{feat}</span>
@@ -1367,227 +1481,257 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
                   <button
                     type="button"
                     onClick={() => scrollToSection('demo-maki-pos')}
-                    className="min-h-[46px] inline-flex items-center justify-center w-full px-5 py-3 rounded-full border border-[#003B2A]/25 bg-white text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-all duration-200 hover:bg-[#003B2A] hover:text-white hover:border-[#003B2A] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2"
+                    className={
+                      plan.popular
+                        ? 'btn-sheen min-h-[46px] inline-flex items-center justify-center gap-2 w-full px-5 py-2.5 rounded-full bg-[#BBF43B] hover:bg-[#c8fa52] text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-transform duration-200 hover:scale-[1.015] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BBF43B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#003B2A]'
+                        : 'min-h-[46px] inline-flex items-center justify-center w-full px-5 py-2.5 rounded-full border border-[#003B2A]/25 bg-white text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-all duration-200 hover:bg-[#003B2A] hover:text-white hover:border-[#003B2A] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2'
+                    }
                   >
-                    Elegir plan
+                    <span>Elegir plan</span>
+                    {plan.popular && <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />}
                   </button>
                 </article>
-              );
-            })}
+              </RevealOnScroll>
+            ))}
           </div>
 
-          <p className="mt-8 text-center font-body text-xs sm:text-sm text-[#2D5446]/85">
+          <p className="mt-7 text-center font-body text-xs sm:text-sm text-[#2D5446]/85">
             Silver y Gold funcionan únicamente en el equipo iMin Swan. El plan Light no incluye arranque.
           </p>
         </div>
       </section>
 
       {/* ============================================================
-          SECTION 7 — FIDELIZACIÓN DE CLIENTES
+          SECTION 7 — FIDELIZACIÓN MAKI (2-COL TOP + FLOW + 3 ALIGNED PLANS)
          ============================================================ */}
-      <section id="fidelizacion-maki" className="bg-white py-14 sm:py-16 lg:py-20 border-t border-[#003B2A]/8">
+      <section
+        id="fidelizacion-maki"
+        className="bg-white py-14 lg:py-20 border-t border-[#003B2A]/8"
+      >
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider uppercase mb-3">
-                FIDELIZACIÓN MAKI
-              </span>
-              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance mb-3">
-                Dale a tus clientes una razón para volver
-              </h2>
-              <p className="font-body text-base sm:text-[17px] text-[#2D5446] leading-relaxed">
-                Cashback, sellos, gift cards y cupones en Apple Wallet, Google Wallet o tarjeta física, integrados a tu Maki Pos.
-              </p>
-            </div>
-
-            {/* Official Apple Wallet & Google Wallet Badge */}
-            <div className="inline-flex items-center gap-4 px-5 py-3 rounded-2xl bg-[#FAFDFB] border border-[#003B2A]/10 w-fit shrink-0">
-              <div className="inline-flex items-center gap-2">
-                <LogoWithFallback
-                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Wallet_Icon.svg"
-                  alt="Logo oficial de Apple Wallet"
-                  label="Apple Wallet"
-                  className="h-7 w-auto object-contain"
-                />
-                <span className="font-label text-xs font-bold text-[#003B2A] whitespace-nowrap">
-                  Apple Wallet
+          {/* 2-Column Top Split: Header, Wallets & 3 Benefits LEFT; Photo RIGHT */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10">
+            <RevealOnScroll className="lg:col-span-7 flex flex-col gap-5">
+              <div>
+                <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider uppercase mb-3">
+                  FIDELIZACIÓN MAKI
                 </span>
-              </div>
-              <span aria-hidden="true" className="h-5 w-px bg-[#003B2A]/15" />
-              <div className="inline-flex items-center gap-2">
-                <LogoWithFallback
-                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Google_Wallet_icon.svg"
-                  alt="Logo oficial de Google Wallet"
-                  label="Google Wallet"
-                  className="h-6 w-auto object-contain"
-                />
-                <span className="font-label text-xs font-bold text-[#003B2A] whitespace-nowrap">
-                  Google Wallet
-                </span>
-              </div>
-            </div>
-          </div>
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance mb-3">
+                  Dale a tus clientes una razón para volver
+                </h2>
+                <p className="font-body text-base sm:text-[17px] text-[#2D5446] leading-relaxed mb-4">
+                  Cashback, sellos, gift cards y cupones en Apple Wallet, Google Wallet o tarjeta física, integrados a tu Maki Pos.
+                </p>
 
-          {/* 3 Benefit Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-            {FIDELIZACION_BENEFITS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <article
-                  key={item.title}
-                  className="bg-[#FAFDFB] border border-[#003B2A]/10 rounded-3xl p-6 flex flex-col gap-4"
-                >
-                  <span
-                    className="w-11 h-11 rounded-2xl bg-[#003B2A] text-[#BBF43B] inline-flex items-center justify-center shrink-0"
-                    aria-hidden="true"
-                  >
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <div>
-                    <h3 className="font-title text-lg font-bold text-[#003B2A] mb-1.5">
-                      {item.title}
-                    </h3>
-                    <p className="font-body text-[15px] text-[#2D5446] leading-relaxed">
-                      {item.desc}
-                    </p>
+                {/* Official Apple Wallet & Google Wallet Badge */}
+                <div className="inline-flex items-center gap-4 px-4 py-2.5 rounded-2xl bg-[#FAFDFB] border border-[#003B2A]/10 w-fit">
+                  <div className="inline-flex items-center gap-2">
+                    <LogoWithFallback
+                      src="https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Wallet_Icon.svg"
+                      alt="Logo oficial de Apple Wallet"
+                      label="Apple Wallet"
+                      className="h-6 w-auto object-contain"
+                    />
+                    <span className="font-label text-xs font-bold text-[#003B2A] whitespace-nowrap">
+                      Apple Wallet
+                    </span>
                   </div>
-                </article>
-              );
-            })}
+                  <span aria-hidden="true" className="h-4 w-px bg-[#003B2A]/15" />
+                  <div className="inline-flex items-center gap-2">
+                    <LogoWithFallback
+                      src="https://commons.wikimedia.org/wiki/Special:FilePath/Google_Wallet_icon.svg"
+                      alt="Logo oficial de Google Wallet"
+                      label="Google Wallet"
+                      className="h-5 w-auto object-contain"
+                    />
+                    <span className="font-label text-xs font-bold text-[#003B2A] whitespace-nowrap">
+                      Google Wallet
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* 3 Compact Benefit Items */}
+              <div className="space-y-3">
+                {FIDELIZACION_BENEFITS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <article
+                      key={item.title}
+                      className="bg-[#FAFDFB] border border-[#003B2A]/10 rounded-2xl p-4 flex items-start gap-3.5"
+                    >
+                      <span
+                        className="w-10 h-10 rounded-xl bg-[#003B2A] text-[#BBF43B] inline-flex items-center justify-center shrink-0"
+                        aria-hidden="true"
+                      >
+                        <Icon className="w-5 h-5" />
+                      </span>
+                      <div>
+                        <h3 className="font-title text-[16px] font-bold text-[#003B2A] mb-0.5">
+                          {item.title}
+                        </h3>
+                        <p className="font-body text-sm text-[#2D5446] leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </RevealOnScroll>
+
+            <RevealOnScroll delayMs={100} className="lg:col-span-5">
+              <div className="group rounded-3xl overflow-hidden shadow-lg border border-[#003B2A]/10 bg-[#F4FAF5] aspect-[4/5] max-h-[470px] w-full">
+                <ShowcaseImage
+                  src={MEDIA.fidelizacionPhoto}
+                  alt="Cliente mostrando tarjeta digital de sellos con QR en su celular al cobrar en cafetería"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  fallbackTitle="Fidelización Maki"
+                />
+              </div>
+            </RevealOnScroll>
           </div>
 
-          {/* 3-Step Visual Flow: Cómo funciona */}
-          <div className="rounded-3xl bg-[#F4FAF5] border border-[#003B2A]/10 p-6 sm:p-8 mb-12">
-            <h3 className="font-title text-lg sm:text-xl font-bold text-[#003B2A] mb-6">
+          {/* Compact 3-Step Horizontal Flow with Directional Arrows */}
+          <RevealOnScroll className="rounded-3xl bg-[#F4FAF5] border border-[#003B2A]/10 p-5 sm:p-7 mb-10">
+            <h3 className="font-title text-base sm:text-lg font-bold text-[#003B2A] mb-5">
               Cómo funciona
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {FIDELIZACION_STEPS.map((step) => {
+            <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+              {FIDELIZACION_STEPS.map((step, idx) => {
                 const Icon = step.icon;
                 return (
-                  <div key={step.num} className="flex items-start gap-4">
-                    <div className="flex flex-col items-center shrink-0">
-                      <span className="w-11 h-11 rounded-2xl bg-[#003B2A] text-[#BBF43B] font-display text-base font-extrabold tabular-nums inline-flex items-center justify-center">
+                  <div key={step.num} className="contents">
+                    <div className="flex items-start gap-3.5 flex-1">
+                      <span className="w-10 h-10 rounded-2xl bg-[#003B2A] text-[#BBF43B] font-display text-sm font-extrabold tabular-nums inline-flex items-center justify-center shrink-0">
                         {step.num}
                       </span>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <Icon className="w-4 h-4 text-[#003B2A]" aria-hidden="true" />
-                        <h4 className="font-title text-[17px] font-bold text-[#003B2A]">
-                          {step.title}
-                        </h4>
+                      <div>
+                        <div className="flex items-center gap-1.5 mb-0.5">
+                          <Icon className="w-4 h-4 text-[#003B2A]" aria-hidden="true" />
+                          <h4 className="font-title text-base font-bold text-[#003B2A]">
+                            {step.title}
+                          </h4>
+                        </div>
+                        <p className="font-body text-sm text-[#2D5446] leading-snug">{step.desc}</p>
                       </div>
-                      <p className="font-body text-[15px] text-[#2D5446] leading-relaxed">
-                        {step.desc}
-                      </p>
                     </div>
+
+                    {idx < FIDELIZACION_STEPS.length - 1 && (
+                      <div
+                        aria-hidden="true"
+                        className="flex items-center justify-center text-[#003B2A]/35 shrink-0"
+                      >
+                        <ArrowRight className="hidden md:block w-5 h-5" />
+                        <ArrowDown className="md:hidden w-4 h-4" />
+                      </div>
+                    )}
                   </div>
                 );
               })}
             </div>
-          </div>
+          </RevealOnScroll>
 
-          {/* 3 Monthly Launch Plan Cards: Precios de lanzamiento */}
-          <div className="text-center mb-7">
+          {/* 3 Monthly Launch Plan Cards — Tight Padding & Uniform Baseline */}
+          <div className="text-center mb-6">
             <h3 className="font-headline text-2xl sm:text-[26px] font-extrabold text-[#003B2A]">
               Precios de lanzamiento
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1120px] mx-auto items-stretch pt-2">
-            {FIDELIZACION_PLANS.map((plan) => {
-              if (plan.favorite) {
-                return (
-                  <article
-                    key={plan.id}
-                    className="relative bg-[#003B2A] text-white border-2 border-[#BBF43B] rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-xl shadow-[#003B2A]/20 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5"
-                  >
-                    <span className="badge-shimmer absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 inline-flex items-center px-4 py-1 rounded-full bg-[#BBF43B] text-[#003B2A] font-label font-extrabold text-[11px] tracking-wider uppercase whitespace-nowrap shadow-md">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-[1120px] mx-auto items-stretch pt-3">
+            {FIDELIZACION_PLANS.map((plan, idx) => (
+              <RevealOnScroll key={plan.id} delayMs={idx * 60} className="h-full">
+                <article
+                  className={`relative h-full rounded-3xl p-6 flex flex-col justify-between gap-5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 ${
+                    plan.favorite
+                      ? 'bg-[#003B2A] text-white border-2 border-[#BBF43B] shadow-xl shadow-[#003B2A]/20'
+                      : 'bg-white text-[#003B2A] border border-[#003B2A]/10 hover:shadow-xl hover:border-[#003B2A]/25'
+                  }`}
+                >
+                  {plan.favorite && (
+                    <span className="badge-shimmer absolute -top-3.5 right-5 z-10 inline-flex items-center px-3 py-1 rounded-full bg-[#BBF43B] text-[#003B2A] font-label font-extrabold text-[11px] tracking-wider uppercase whitespace-nowrap shadow-md">
                       EL FAVORITO
                     </span>
+                  )}
 
-                    <div className="pt-1">
-                      <h4 className="font-title text-[22px] font-bold text-white">{plan.name}</h4>
-                      <div className="mt-4">
-                        <p className="font-display text-[38px] font-extrabold leading-none text-[#BBF43B] tabular-nums tracking-tight">
-                          {plan.price}
-                        </p>
-                        <p className="font-label text-xs font-semibold text-[#9DD2BA] mt-1.5">
-                          + IVA / mes
-                        </p>
-                      </div>
-
-                      <div className="h-px w-full bg-white/12 my-5" />
-
-                      <p className="font-body text-[15px] text-white font-semibold mb-3">
-                        {plan.summary}
-                      </p>
-                      <p className="font-body text-sm text-[#CBE8DA] leading-relaxed">
-                        {plan.limit}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection('demo-maki-pos')}
-                      className="btn-sheen min-h-[46px] inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-[#BBF43B] hover:bg-[#c8fa52] text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-transform duration-200 hover:scale-[1.015] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BBF43B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#003B2A]"
-                    >
-                      <span>Activar fidelización</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    </button>
-                  </article>
-                );
-              }
-
-              return (
-                <article
-                  key={plan.id}
-                  className="bg-white text-[#003B2A] border border-[#003B2A]/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-xl hover:border-[#003B2A]/25"
-                >
                   <div>
-                    <h4 className="font-title text-[22px] font-bold text-[#003B2A]">{plan.name}</h4>
-                    <div className="mt-4">
-                      <p className="font-display text-[38px] font-extrabold leading-none text-[#003B2A] tabular-nums tracking-tight">
+                    <h4
+                      className={`font-title text-[22px] font-bold ${
+                        plan.favorite ? 'text-white' : 'text-[#003B2A]'
+                      }`}
+                    >
+                      {plan.name}
+                    </h4>
+
+                    <div className="mt-3.5">
+                      <p
+                        className={`font-display text-[36px] font-extrabold leading-none tabular-nums tracking-tight ${
+                          plan.favorite ? 'text-[#BBF43B]' : 'text-[#003B2A]'
+                        }`}
+                      >
                         {plan.price}
                       </p>
-                      <p className="font-label text-xs font-semibold text-[#2D5446]/75 mt-1.5">
+                      <p
+                        className={`font-label text-xs font-semibold mt-1.5 ${
+                          plan.favorite ? 'text-[#9DD2BA]' : 'text-[#2D5446]/75'
+                        }`}
+                      >
                         + IVA / mes
                       </p>
                     </div>
 
-                    <div className="h-px w-full bg-[#003B2A]/8 my-5" />
+                    <div
+                      className={`h-px w-full my-4 ${
+                        plan.favorite ? 'bg-white/12' : 'bg-[#003B2A]/8'
+                      }`}
+                    />
 
-                    <p className="font-body text-[15px] text-[#003B2A] font-semibold mb-3">
+                    <p
+                      className={`font-body text-[15px] font-semibold mb-2 ${
+                        plan.favorite ? 'text-white' : 'text-[#003B2A]'
+                      }`}
+                    >
                       {plan.summary}
                     </p>
-                    <p className="font-body text-sm text-[#2D5446] leading-relaxed">{plan.limit}</p>
+                    <p
+                      className={`font-body text-sm leading-relaxed ${
+                        plan.favorite ? 'text-[#CBE8DA]' : 'text-[#2D5446]'
+                      }`}
+                    >
+                      {plan.limit}
+                    </p>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => scrollToSection('demo-maki-pos')}
-                    className="min-h-[46px] inline-flex items-center justify-center w-full px-5 py-3 rounded-full border border-[#003B2A]/25 bg-white text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-all duration-200 hover:bg-[#003B2A] hover:text-white hover:border-[#003B2A] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2"
+                    className={
+                      plan.favorite
+                        ? 'btn-sheen min-h-[46px] inline-flex items-center justify-center gap-2 w-full px-5 py-2.5 rounded-full bg-[#BBF43B] hover:bg-[#c8fa52] text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-transform duration-200 hover:scale-[1.015] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BBF43B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#003B2A]'
+                        : 'min-h-[46px] inline-flex items-center justify-center w-full px-5 py-2.5 rounded-full border border-[#003B2A]/25 bg-white text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-all duration-200 hover:bg-[#003B2A] hover:text-white hover:border-[#003B2A] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2'
+                    }
                   >
-                    Elegir plan
+                    <span>{plan.favorite ? 'Activar fidelización' : 'Elegir plan'}</span>
+                    {plan.favorite && <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />}
                   </button>
                 </article>
-              );
-            })}
+              </RevealOnScroll>
+            ))}
           </div>
 
-          <p className="mt-8 max-w-4xl mx-auto text-center font-body text-xs sm:text-sm text-[#2D5446]/85 leading-relaxed">
+          <p className="mt-7 max-w-4xl mx-auto text-center font-body text-xs sm:text-sm text-[#2D5446]/85 leading-relaxed">
             Arranque (pago único): clientes Maki actuales $80 (Todo y Cashback) o $50 (Sellos). Clientes nuevos Silver, Gold, e-commerce o Maki App: $30 en Todo, gratis en los otros. Clientes nuevos Light, Smart o TPV: gratis pagando 3 meses por adelantado ($75 Todo, $60 Cashback, $36 Sellos).
           </p>
         </div>
       </section>
 
       {/* ============================================================
-          SECTION 8 — VIDEO EXPLICATIVO
+          SECTION 8 — VIDEO EXPLICATIVO (OPTICALLY CENTERED 16:9 + 7 PILLS)
          ============================================================ */}
-      <section className="bg-[#003B2A] text-white py-14 sm:py-16 lg:py-20">
-        <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="text-center max-w-3xl mx-auto mb-9">
+      <section className="bg-[#003B2A] text-white py-14 lg:py-18">
+        <div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealOnScroll className="text-center max-w-3xl mx-auto mb-8">
             <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#BBF43B]/15 border border-[#BBF43B]/35 text-[#BBF43B] font-label text-xs font-bold tracking-wider mb-3">
               Conoce Maki Pos
             </span>
@@ -1597,200 +1741,216 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
             <p className="font-body text-base sm:text-[17px] text-[#CBE8DA]">
               Desde abrir la caja hasta revisar tus reportes: así es un día de ventas con Maki Pos.
             </p>
-          </div>
+          </RevealOnScroll>
 
-          {/* 16:9 Interactive Video Showcase Card */}
-          <div className="relative rounded-3xl overflow-hidden border border-[#BBF43B]/30 bg-[#0D2E22] shadow-2xl shadow-black/40 mb-6">
-            <div className="relative aspect-video w-full">
-              {!videoImgFailed ? (
-                <img
-                  src={videoDemoPoster}
-                  alt="Demostración de un día de ventas con Maki Pos en mostrador comercial"
-                  referrerPolicy="no-referrer"
-                  onError={() => setVideoImgFailed(true)}
-                  className={`w-full h-full object-cover transition-transform duration-700 ${
-                    isTourPlaying ? 'scale-[1.03]' : 'scale-100'
+          {/* Optically Centered 16:9 Interactive Video Showcase */}
+          <RevealOnScroll className="max-w-[960px] mx-auto">
+            <div className="group relative rounded-3xl overflow-hidden border border-[#BBF43B]/30 bg-[#0D2E22] shadow-2xl shadow-black/40 mb-5">
+              <div className="relative aspect-video w-full">
+                <ShowcaseImage
+                  src={MEDIA.videoPoster}
+                  alt="Portada de video explicativo mostrando cómo funciona Maki Pos en menos de 2 minutos"
+                  className={`w-full h-full object-cover transition-transform duration-500 ${
+                    isTourPlaying ? 'scale-[1.03]' : 'group-hover:scale-[1.02]'
                   }`}
+                  fallbackTitle="Video Maki Pos"
                 />
-              ) : (
-                <div className="w-full h-full bg-gradient-to-br from-[#003B2A] via-[#1C4F3D] to-[#003B2A]" />
-              )}
 
-              {/* Measured readability scrim */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#003B2A]/95 via-[#003B2A]/45 to-[#003B2A]/35"
-              />
-
-              {/* Top chapter index & time */}
-              <div className="absolute top-4 sm:top-6 left-4 sm:left-6 right-4 sm:right-6 flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#003B2A]/85 backdrop-blur-md border border-white/15 font-label text-xs font-bold text-white">
-                  <MakiIsotipo bgColor="#BBF43B" markColor="#003B2A" className="w-4 h-4 shrink-0" />
-                  <span>
-                    Capítulo {activeChapterIdx + 1} de {VIDEO_CHAPTERS.length} · {activeChapter.label}
-                  </span>
-                </span>
-                <span className="px-3 py-1 rounded-full bg-[#003B2A]/85 backdrop-blur-md border border-white/15 font-label text-xs font-bold text-[#BBF43B] tabular-nums">
-                  {activeChapter.time} / 1:58
-                </span>
-              </div>
-
-              {/* Center Play/Pause Trigger */}
-              <div className="absolute inset-0 flex items-center justify-center">
+                {/* Clickable overlay surface */}
                 <button
                   type="button"
                   onClick={() => setIsTourPlaying((prev) => !prev)}
-                  aria-label={isTourPlaying ? 'Pausar recorrido de Maki Pos' : 'Reproducir recorrido de Maki Pos'}
-                  className="group w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#BBF43B] hover:bg-[#c8fa52] text-[#003B2A] inline-flex items-center justify-center shadow-2xl shadow-black/40 transition-transform duration-200 hover:scale-105 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60"
+                  aria-label={
+                    isTourPlaying
+                      ? 'Pausar recorrido interactivo de Maki Pos'
+                      : 'Reproducir recorrido interactivo de Maki Pos'
+                  }
+                  className="absolute inset-0 z-10 w-full h-full cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-[#BBF43B]"
                 >
-                  {isTourPlaying ? (
-                    <Pause className="w-7 h-7 sm:w-8 sm:h-8 fill-[#003B2A]" />
-                  ) : (
-                    <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-[#003B2A] translate-x-0.5" />
-                  )}
+                  <span className="sr-only">
+                    {isTourPlaying ? 'Pausar recorrido' : 'Reproducir recorrido'}
+                  </span>
                 </button>
-              </div>
 
-              {/* Bottom Active Chapter Copy & Scrubber */}
-              <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6">
-                <div className="max-w-2xl mb-3">
-                  <h3 className="font-title text-lg sm:text-2xl font-bold text-white leading-snug">
-                    {activeChapter.headline}
-                  </h3>
-                  <p className="hidden sm:block font-body text-sm text-[#CBE8DA] mt-1 leading-relaxed">
-                    {activeChapter.detail}
-                  </p>
-                </div>
-
-                {/* Progress bar across the 7 chapters */}
-                <div className="grid grid-cols-7 gap-1.5" aria-hidden="true">
-                  {VIDEO_CHAPTERS.map((ch, idx) => (
-                    <div
-                      key={ch.id}
-                      className="h-1.5 rounded-full bg-white/20 overflow-hidden"
-                    >
-                      <div
-                        className={`h-full rounded-full transition-all duration-300 ${
-                          idx <= activeChapterIdx ? 'w-full bg-[#BBF43B]' : 'w-0 bg-transparent'
-                        }`}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Mobile active chapter detail */}
-          <p className="sm:hidden font-body text-sm text-[#CBE8DA] text-center mb-5 px-2">
-            {activeChapter.detail}
-          </p>
-
-          {/* Interactive Chapter Selector Buttons */}
-          <div
-            role="tablist"
-            aria-label="Capítulos del recorrido de Maki Pos"
-            className="flex flex-wrap items-center justify-center gap-2 mb-9"
-          >
-            {VIDEO_CHAPTERS.map((chapter, idx) => {
-              const isSelected = idx === activeChapterIdx;
-              return (
-                <button
-                  key={chapter.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => {
-                    setActiveChapterIdx(idx);
-                    setIsTourPlaying(true);
-                  }}
-                  className={`min-h-[40px] px-4 py-2 rounded-full font-label text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BBF43B] ${
-                    isSelected
-                      ? 'bg-[#BBF43B] text-[#003B2A] shadow-md'
-                      : 'bg-[#1C4F3D] text-[#CBE8DA] border border-white/10 hover:text-white hover:border-[#BBF43B]/45'
+                {/* Active playing HUD overlay (fades in cleanly when user clicks play or a chapter) */}
+                <div
+                  className={`pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-6 transition-opacity duration-300 ${
+                    isTourPlaying
+                      ? 'opacity-100 bg-gradient-to-t from-[#003B2A]/95 via-[#003B2A]/55 to-[#003B2A]/45'
+                      : 'opacity-0 group-hover:opacity-100 bg-gradient-to-t from-[#003B2A]/75 via-transparent to-[#003B2A]/30'
                   }`}
                 >
-                  {chapter.label}
-                </button>
-              );
-            })}
-          </div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#003B2A]/90 backdrop-blur-md border border-white/15 font-label text-xs font-bold text-white">
+                      <MakiIsotipo bgColor="#BBF43B" markColor="#003B2A" className="w-4 h-4 shrink-0" />
+                      <span>
+                        Capítulo {activeChapterIdx + 1} de {VIDEO_CHAPTERS.length} ·{' '}
+                        {activeChapter.label}
+                      </span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#003B2A]/90 backdrop-blur-md border border-white/15 font-label text-xs font-bold text-[#BBF43B] tabular-nums">
+                      {isTourPlaying ? (
+                        <Pause className="w-3.5 h-3.5 fill-[#BBF43B]" aria-hidden="true" />
+                      ) : (
+                        <Play className="w-3.5 h-3.5 fill-[#BBF43B]" aria-hidden="true" />
+                      )}
+                      <span>{activeChapter.time} / 1:58</span>
+                    </span>
+                  </div>
 
-          <div className="text-center">
-            <button
-              type="button"
-              onClick={() => scrollToSection('demo-maki-pos')}
-              className="btn-sheen min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#BBF43B] hover:bg-[#c8fa52] text-[#003B2A] font-label text-[15px] font-bold whitespace-nowrap transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#003B2A]"
-            >
-              <span>Agendar demo gratis</span>
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          SECTION 9 — CÓMO EMPIEZAS EN 3 PASOS
-         ============================================================ */}
-      <section className="bg-white py-14 sm:py-16 lg:py-20">
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider uppercase mb-3">
-              ASÍ DE FÁCIL
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance">
-              Empieza a vender con Maki Pos en 3 pasos
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            {ONBOARDING_STEPS.map((step) => (
-              <article
-                key={step.num}
-                className="bg-[#FAFDFB] border border-[#003B2A]/10 rounded-3xl p-6 sm:p-7 flex flex-col gap-4"
-              >
-                <span className="w-12 h-12 rounded-2xl bg-[#003B2A] text-[#BBF43B] font-display text-lg font-extrabold tabular-nums inline-flex items-center justify-center shrink-0">
-                  {step.num}
-                </span>
-                <div>
-                  <h3 className="font-title text-xl font-bold text-[#003B2A] mb-2">
-                    {step.title}
-                  </h3>
-                  <p className="font-body text-[15px] text-[#2D5446] leading-relaxed">
-                    {step.desc}
-                  </p>
+                  <div>
+                    <div className="max-w-2xl mb-3">
+                      <h3 className="font-title text-base sm:text-xl font-bold text-white leading-snug">
+                        {activeChapter.headline}
+                      </h3>
+                      <p className="hidden sm:block font-body text-sm text-[#CBE8DA] mt-1 leading-relaxed">
+                        {activeChapter.detail}
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-7 gap-1.5" aria-hidden="true">
+                      {VIDEO_CHAPTERS.map((ch, idx) => (
+                        <div key={ch.id} className="h-1.5 rounded-full bg-white/20 overflow-hidden">
+                          <div
+                            className={`h-full rounded-full transition-all duration-300 ${
+                              idx <= activeChapterIdx ? 'w-full bg-[#BBF43B]' : 'w-0'
+                            }`}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="flex justify-center">
-            <div className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl sm:rounded-full bg-[#F4FAF5] border border-[#003B2A]/12 text-[#003B2A] text-sm font-body">
-              <ShieldCheck className="w-5 h-5 text-[#003B2A] shrink-0" aria-hidden="true" />
-              <span>
-                <strong className="font-label font-bold">Qué necesitas:</strong> RUC activo, firma electrónica vigente y un correo para tus comprobantes.
-              </span>
+              </div>
             </div>
+
+            {isTourPlaying && (
+              <p className="sm:hidden font-body text-sm text-[#CBE8DA] text-center mb-4 px-2">
+                {activeChapter.detail}
+              </p>
+            )}
+
+            {/* 7 Optically Centered Chapter Pills */}
+            <div
+              role="tablist"
+              aria-label="Capítulos del recorrido de Maki Pos"
+              className="flex flex-wrap items-center justify-center gap-2 mb-7"
+            >
+              {VIDEO_CHAPTERS.map((chapter, idx) => {
+                const isSelected = idx === activeChapterIdx;
+                return (
+                  <button
+                    key={chapter.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => {
+                      setActiveChapterIdx(idx);
+                      setIsTourPlaying(true);
+                    }}
+                    className={`min-h-[40px] px-4 py-2 rounded-full font-label text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BBF43B] ${
+                      isSelected
+                        ? 'bg-[#BBF43B] text-[#003B2A] shadow-md'
+                        : 'bg-[#1C4F3D] text-[#CBE8DA] border border-white/10 hover:text-white hover:border-[#BBF43B]/45'
+                    }`}
+                  >
+                    {chapter.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={() => scrollToSection('demo-maki-pos')}
+                className="btn-sheen min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#BBF43B] hover:bg-[#c8fa52] text-[#003B2A] font-label text-[15px] font-bold whitespace-nowrap transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#003B2A]"
+              >
+                <span>Agendar demo gratis</span>
+                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </button>
+            </div>
+          </RevealOnScroll>
+        </div>
+      </section>
+
+      {/* ============================================================
+          SECTION 9 — EMPIEZA EN 3 PASOS (2-COL PHOTO + VERTICAL TIMELINE)
+         ============================================================ */}
+      <section className="bg-white py-14 lg:py-20">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Framed Photo (09_empieza_3_pasos.jpg) */}
+            <RevealOnScroll className="lg:col-span-6">
+              <div className="group rounded-3xl overflow-hidden shadow-lg border border-[#003B2A]/10 bg-[#F4FAF5]">
+                <ShowcaseImage
+                  src={MEDIA.pasosPhoto}
+                  alt="Especialista Maki guiando la implementación en línea junto a un dueño de negocio"
+                  className="w-full h-auto block object-cover transition-transform duration-500 group-hover:scale-105"
+                  fallbackTitle="Implementación guiada Maki Pos"
+                />
+              </div>
+            </RevealOnScroll>
+
+            {/* Right Connected Vertical 3-Step Timeline */}
+            <RevealOnScroll delayMs={100} className="lg:col-span-6">
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider uppercase mb-3">
+                ASÍ DE FÁCIL
+              </span>
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance mb-7">
+                Empieza a vender con Maki Pos en 3 pasos
+              </h2>
+
+              <div className="relative space-y-6 mb-7">
+                {/* Continuous vertical connector line linking 01 -> 02 -> 03 */}
+                <div
+                  aria-hidden="true"
+                  className="absolute left-6 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[#BBF43B] via-[#13D066] to-[#003B2A]/20"
+                />
+
+                {ONBOARDING_STEPS.map((step) => (
+                  <div key={step.num} className="relative flex items-start gap-4 sm:gap-5">
+                    <span className="relative z-10 w-12 h-12 rounded-2xl bg-[#003B2A] text-[#BBF43B] font-display text-base font-extrabold tabular-nums inline-flex items-center justify-center shrink-0 shadow-md shadow-[#003B2A]/15 ring-4 ring-white">
+                      {step.num}
+                    </span>
+                    <div className="pt-1">
+                      <h3 className="font-title text-lg sm:text-xl font-bold text-[#003B2A] mb-1">
+                        {step.title}
+                      </h3>
+                      <p className="font-body text-[15px] text-[#2D5446] leading-relaxed">
+                        {step.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Qué necesitas Requirement Pill */}
+              <div className="inline-flex items-start sm:items-center gap-3 px-4 sm:px-5 py-3 rounded-2xl bg-[#F4FAF5] border border-[#003B2A]/12 text-[#003B2A] text-sm font-body">
+                <ShieldCheck className="w-5 h-5 text-[#003B2A] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+                <span>
+                  <strong className="font-label font-bold">Qué necesitas:</strong> RUC activo, firma electrónica vigente y un correo para tus comprobantes.
+                </span>
+              </div>
+            </RevealOnScroll>
           </div>
         </div>
       </section>
 
       {/* ============================================================
-          SECTION 10 — EQUIPOS (CARRUSEL) E INTEGRACIONES
+          SECTION 10 — EQUIPOS E INTEGRACIONES (BANNER + UNIFIED CARDS)
          ============================================================ */}
-      <section className="bg-[#F4FAF5] py-14 sm:py-16 lg:py-20 border-t border-[#003B2A]/8">
+      <section className="bg-[#F4FAF5] py-14 lg:py-20 border-t border-[#003B2A]/8">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8">
-            <div className="max-w-2xl">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-7">
+            <RevealOnScroll className="max-w-2xl">
               <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider uppercase mb-3">
                 EQUIPOS E INTEGRACIONES
               </span>
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance">
                 Funciona con tus equipos y se conecta con lo que ya usas
               </h2>
-            </div>
+            </RevealOnScroll>
 
-            {/* Carousel Controls */}
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
@@ -1811,39 +1971,54 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
             </div>
           </div>
 
-          {/* Interactive Horizontal Equipment Carousel */}
+          {/* Crisp Wide Product Showcase Banner (10_equipos_integraciones.jpg) */}
+          <RevealOnScroll className="mb-6">
+            <div className="group rounded-3xl bg-white p-4 border border-[#003B2A]/10 shadow-sm overflow-hidden">
+              <ShowcaseImage
+                src={MEDIA.equiposBanner}
+                alt="Línea completa de equipos compatibles con Maki Pos: terminales de escritorio, kiosco, portátil, impresora térmica, cajón de dinero y lector de código de barras"
+                className="w-full max-h-[300px] sm:max-h-[340px] object-contain mx-auto transition-transform duration-500 group-hover:scale-[1.02]"
+                fallbackTitle="Equipos compatibles Maki Pos"
+              />
+            </div>
+          </RevealOnScroll>
+
+          {/* Compact Unified Horizontal Equipment Carousel */}
           <div
             ref={carouselRef}
-            className="flex gap-4 sm:gap-5 overflow-x-auto pb-4 scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex gap-4 overflow-x-auto pb-3 scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {HARDWARE_ITEMS.map((device) => (
               <article
                 key={device.key}
-                className="snap-start shrink-0 w-[268px] sm:w-[290px] bg-white border border-[#003B2A]/10 rounded-3xl p-5 flex flex-col justify-between gap-4 transition-all duration-200 hover:border-[#003B2A]/25 hover:shadow-md"
+                className="snap-start shrink-0 w-[240px] sm:w-[258px] bg-white border border-[#003B2A]/10 rounded-3xl p-4 flex flex-col justify-between gap-3.5 transition-all duration-200 hover:border-[#003B2A]/25 hover:shadow-md"
               >
                 <div>
-                  <div className="h-[132px] rounded-2xl bg-[#FAFDFB] border border-[#003B2A]/8 p-3 mb-4 flex items-center justify-center">
+                  <div className="h-[108px] rounded-2xl bg-[#FAFDFB] border border-[#003B2A]/8 p-2.5 mb-3 flex items-center justify-center">
                     <MakiPosHardwareArt device={device.key} />
                   </div>
-                  <h3 className="font-title text-lg font-bold text-[#003B2A]">{device.name}</h3>
-                  <p className="font-body text-sm text-[#2D5446] mt-1">{device.category}</p>
+                  <h3 className="font-title text-base font-bold text-[#003B2A]">{device.name}</h3>
                 </div>
 
-                {device.note && (
-                  <p className="font-label text-xs font-semibold text-[#003B2A] bg-[#E8FAD8] rounded-xl px-3 py-2 leading-snug">
-                    {device.note}
-                  </p>
-                )}
+                <span
+                  className={`inline-flex items-center w-fit max-w-full px-3 py-1.5 rounded-xl font-label text-xs font-semibold leading-snug ${
+                    device.highlighted
+                      ? 'bg-[#BBF43B]/45 text-[#003B2A]'
+                      : 'bg-[#F4FAF5] text-[#2D5446]'
+                  }`}
+                >
+                  {device.pillText}
+                </span>
               </article>
             ))}
           </div>
 
-          <p className="mt-3 mb-12 font-body text-sm sm:text-[15px] text-[#2D5446] text-center sm:text-left">
+          <p className="mt-3 mb-10 font-body text-sm sm:text-[15px] text-[#2D5446] text-center sm:text-left">
             ¿No tienes equipo? Te asesoramos para elegir el ideal para tu negocio.
           </p>
 
-          {/* Official Integrations Row */}
-          <div className="pt-8 border-t border-[#003B2A]/10">
+          {/* Official Integrations Row — Uniform h-10 Logo Box Baseline & Immediate SVG Rendering */}
+          <RevealOnScroll className="pt-8 border-t border-[#003B2A]/10">
             <h3 className="font-label text-xs font-extrabold tracking-[0.1em] uppercase text-[#2D5446] mb-5">
               Integraciones oficiales
             </h3>
@@ -1851,11 +2026,11 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
               {OFFICIAL_INTEGRATIONS.map((item) => (
                 <article
                   key={item.id}
-                  className="bg-white border border-[#003B2A]/10 rounded-2xl p-5 flex flex-col justify-between gap-4"
+                  className="bg-white border border-[#003B2A]/10 rounded-2xl p-5 flex flex-col"
                 >
-                  <div className="h-12 flex items-center gap-3">
+                  <div className="h-10 flex items-center justify-start gap-2.5 mb-3 shrink-0">
                     {item.logos.map((logo, logoIdx) => (
-                      <div key={logo.src} className="inline-flex items-center gap-3">
+                      <div key={logo.src} className="inline-flex items-center gap-2.5">
                         {logoIdx > 0 && (
                           <span aria-hidden="true" className="h-5 w-px bg-[#003B2A]/15" />
                         )}
@@ -1868,87 +2043,106 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
                       </div>
                     ))}
                   </div>
-                  <div>
-                    <h4 className="font-title text-base font-bold text-[#003B2A]">{item.title}</h4>
-                    <p className="font-body text-xs sm:text-[13px] text-[#2D5446] mt-1 leading-snug">
-                      {item.subtitle}
-                    </p>
-                  </div>
+                  <h4 className="font-title text-base font-bold text-[#003B2A] leading-snug">
+                    {item.title}
+                  </h4>
+                  <p className="font-body text-xs sm:text-[13px] text-[#2D5446] mt-1 leading-snug">
+                    {item.subtitle}
+                  </p>
                 </article>
               ))}
             </div>
-          </div>
+          </RevealOnScroll>
         </div>
       </section>
 
       {/* ============================================================
-          SECTION 11 — PREGUNTAS FRECUENTES (INTERACTIVE ACCORDION)
+          SECTION 11 — PREGUNTAS FRECUENTES (2-COLUMN STICKY LAYOUT)
          ============================================================ */}
-      <section className="bg-white py-14 sm:py-16 lg:py-20 border-t border-[#003B2A]/8">
-        <div className="w-full max-w-[960px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider uppercase mb-3">
-              RESUELVE TUS DUDAS
-            </span>
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance">
-              Preguntas frecuentes
-            </h2>
-          </div>
+      <section className="bg-white py-14 lg:py-20 border-t border-[#003B2A]/8">
+        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Sticky Column */}
+            <RevealOnScroll className="lg:col-span-4 lg:sticky lg:top-28">
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider uppercase mb-3">
+                RESUELVE TUS DUDAS
+              </span>
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance mb-3">
+                Preguntas frecuentes
+              </h2>
+              <p className="font-body text-[15px] text-[#2D5446] leading-relaxed mb-6">
+                ¿Tienes alguna duda puntual sobre planes, equipos o migración de tus productos? Nuestro equipo te responde rápido.
+              </p>
+              <a
+                href="https://wa.me/593984462763"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#F4FAF5] hover:bg-[#E8FAD8] border border-[#003B2A]/15 text-[#003B2A] font-label text-sm font-bold whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A]"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0 text-[#003B2A]" aria-hidden="true" />
+                <span>Consultar por WhatsApp</span>
+              </a>
+            </RevealOnScroll>
 
-          <div className="space-y-3">
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaqIdx === idx;
-              const panelId = `faq-panel-${idx}`;
-              const buttonId = `faq-button-${idx}`;
-              return (
-                <div
-                  key={item.q}
-                  className={`rounded-2xl border transition-colors duration-200 ${
-                    isOpen
-                      ? 'bg-[#FAFDFB] border-[#003B2A]/25'
-                      : 'bg-white border-[#003B2A]/10 hover:border-[#003B2A]/20'
-                  }`}
-                >
-                  <h3>
-                    <button
-                      id={buttonId}
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => setOpenFaqIdx((prev) => (prev === idx ? null : idx))}
-                      className="w-full min-h-[56px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] rounded-2xl"
-                    >
-                      <span className="font-title text-base sm:text-[17px] font-bold text-[#003B2A]">
-                        {item.q}
-                      </span>
-                      <span
-                        className={`w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                          isOpen
-                            ? 'bg-[#003B2A] text-[#BBF43B] rotate-180'
-                            : 'bg-[#F4FAF5] text-[#003B2A]'
-                        }`}
-                        aria-hidden="true"
-                      >
-                        <ChevronDown className="w-4 h-4" />
-                      </span>
-                    </button>
-                  </h3>
-
-                  {isOpen && (
+            {/* Right Accordion Column */}
+            <div className="lg:col-span-8 space-y-3">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openFaqIdx === idx;
+                const panelId = `faq-panel-${idx}`;
+                const buttonId = `faq-button-${idx}`;
+                return (
+                  <RevealOnScroll key={item.q} delayMs={Math.min(idx * 45, 240)}>
                     <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={buttonId}
-                      className="px-5 sm:px-6 pb-5 pt-0"
+                      className={`rounded-2xl border transition-colors duration-200 ${
+                        isOpen
+                          ? 'bg-[#FAFDFB] border-[#003B2A]/25 shadow-sm'
+                          : 'bg-white border-[#003B2A]/10 hover:border-[#003B2A]/25'
+                      }`}
                     >
-                      <p className="font-body text-[15px] text-[#2D5446] leading-relaxed">
-                        {item.a}
-                      </p>
+                      <h3>
+                        <button
+                          id={buttonId}
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={panelId}
+                          onClick={() => setOpenFaqIdx((prev) => (prev === idx ? null : idx))}
+                          className="w-full min-h-[56px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] rounded-2xl"
+                        >
+                          <span className="font-title text-base sm:text-[17px] font-bold text-[#003B2A]">
+                            {item.q}
+                          </span>
+                          <span
+                            className={`w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                              isOpen
+                                ? 'bg-[#003B2A] text-[#BBF43B] rotate-180'
+                                : 'bg-[#F4FAF5] text-[#003B2A]'
+                            }`}
+                            aria-hidden="true"
+                          >
+                            <ChevronDown className="w-4 h-4" />
+                          </span>
+                        </button>
+                      </h3>
+
+                      <div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={buttonId}
+                        className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
+                          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <p className="px-5 sm:px-6 pb-5 pt-0 font-body text-[15px] text-[#2D5446] leading-relaxed">
+                            {item.a}
+                          </p>
+                        </div>
+                      </div>
                     </div>
-                  )}
-                </div>
-              );
-            })}
+                  </RevealOnScroll>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -1958,12 +2152,12 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
          ============================================================ */}
       <section
         id="demo-maki-pos"
-        className="bg-gradient-to-b from-[#FAFDFB] to-white py-14 sm:py-16 lg:py-20 border-t border-[#003B2A]/10"
+        className="bg-gradient-to-b from-[#FAFDFB] to-white py-14 lg:py-20 border-t border-[#003B2A]/10"
       >
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left Column: Title, Subtitle, WhatsApp CTA & Privacy Note */}
-            <div className="lg:col-span-5 flex flex-col gap-5 lg:pt-2">
+            {/* Left Column: Header + Warm Advisor Card + WhatsApp CTA + Privacy Note */}
+            <RevealOnScroll className="lg:col-span-5 flex flex-col gap-5">
               <div>
                 <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-xs font-bold tracking-wider uppercase mb-3">
                   ASESORÍA PERSONALIZADA
@@ -1976,7 +2170,27 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
                 </p>
               </div>
 
-              <div className="pt-1">
+              {/* Warm Advisor Card featuring 12_formulario_asesora.jpg */}
+              <div className="group flex items-center gap-4 p-3.5 rounded-2xl bg-[#F4FAF5] border border-[#003B2A]/10">
+                <div className="w-20 h-20 rounded-2xl overflow-hidden shrink-0 border border-[#003B2A]/10 bg-white">
+                  <ShowcaseImage
+                    src={MEDIA.asesoraPhoto}
+                    alt="Especialista Maki brindando asesoría personalizada en vivo"
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    fallbackTitle="Asesora Maki"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-title text-base font-bold text-[#003B2A] leading-snug">
+                    Asesoría personalizada en vivo
+                  </p>
+                  <p className="font-body text-sm text-[#2D5446] mt-0.5 leading-snug">
+                    Te mostramos Maki Pos con los flujos reales de tu negocio en Ecuador o Perú.
+                  </p>
+                </div>
+              </div>
+
+              <div>
                 <a
                   href="https://wa.me/593984462763"
                   target="_blank"
@@ -1984,19 +2198,19 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
                   className="btn-sheen min-h-[48px] w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-[#13D066] hover:bg-[#11be5d] text-[#003B2A] font-label text-sm sm:text-[15px] font-bold transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2"
                 >
                   <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
-                  <span>o escríbenos por WhatsApp (+593 98 446 2763)</span>
+                  <span>Escríbenos por WhatsApp (+593 98 446 2763)</span>
                 </a>
               </div>
 
               <p className="font-body text-sm text-[#2D5446]/80 leading-relaxed max-w-md">
                 Te contactamos por WhatsApp en horario laboral. Tus datos solo se usan para atender tu solicitud.
               </p>
-            </div>
+            </RevealOnScroll>
 
-            {/* Right Column: Official Clientify 311924 Embed */}
-            <div className="lg:col-span-7 w-full min-w-0">
+            {/* Right Column: Official Clientify 311924 Embed (430px initial, 400-480px clamp) */}
+            <RevealOnScroll delayMs={100} className="lg:col-span-7 w-full min-w-0">
               <MakiPosClientifyForm />
-            </div>
+            </RevealOnScroll>
           </div>
         </div>
       </section>
