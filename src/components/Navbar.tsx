@@ -4,6 +4,8 @@ import { useScrollProgress } from '../hooks/useScrollProgress';
 
 interface NavbarProps {
   onOpenLogin: () => void;
+  currentRoute?: 'home' | 'maki-pos';
+  onNavigateHome?: (sectionId?: string) => void;
 }
 
 const NAV_ITEMS = [
@@ -17,23 +19,28 @@ const NAV_ITEMS = [
 
 const NAV_IDS = NAV_ITEMS.map((item) => item.id);
 
-export function Navbar({ onOpenLogin }: NavbarProps) {
+export function Navbar({
+  onOpenLogin,
+  currentRoute = 'home',
+  onNavigateHome,
+}: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { progress, isScrolled, activeSection, setActiveSection } = useScrollProgress(NAV_IDS, 24);
+  const effectiveActiveSection = currentRoute === 'maki-pos' ? 'servicios' : activeSection;
 
   const navContainerRef = useRef<HTMLElement | null>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
 
   const updateIndicator = useCallback(() => {
-    const activeEl = linkRefs.current[activeSection];
+    const activeEl = linkRefs.current[effectiveActiveSection];
     if (!activeEl) return;
     setIndicator({
       left: activeEl.offsetLeft,
       width: activeEl.offsetWidth,
       ready: true,
     });
-  }, [activeSection]);
+  }, [effectiveActiveSection]);
 
   useEffect(() => {
     updateIndicator();
@@ -50,10 +57,34 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
-  const handleMobileLinkClick = (id?: string) => {
-    if (id) setActiveSection(id);
+  const handleNavClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     setMobileMenuOpen(false);
+    setActiveSection(id);
+    if (currentRoute !== 'home' && onNavigateHome) {
+      event.preventDefault();
+      onNavigateHome(id);
+    }
   };
+
+  const handleDemoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    setMobileMenuOpen(false);
+    if (currentRoute === 'maki-pos') {
+      event.preventDefault();
+      const target = document.getElementById('demo-maki-pos');
+      if (target) {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const top = target.getBoundingClientRect().top + window.scrollY - 64;
+        window.scrollTo({
+          top: Math.max(0, top),
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      }
+    } else {
+      setActiveSection('contacto');
+    }
+  };
+
+  const demoHref = currentRoute === 'maki-pos' ? '#demo-maki-pos' : '#contacto';
 
   return (
     <header
@@ -65,8 +96,8 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
     >
       <div className="w-full max-w-[1520px] mx-auto h-full px-4 sm:px-6 lg:px-8 xl:px-10 flex items-center justify-between gap-4">
         <a
-          href="#inicio"
-          onClick={() => handleMobileLinkClick('inicio')}
+          href={currentRoute === 'home' ? '#inicio' : '#/'}
+          onClick={(e) => handleNavClick(e, 'inicio')}
           className="shrink-0 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-electric rounded-sm"
           aria-label="Maki Pos Inicio"
         >
@@ -92,15 +123,15 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
             </span>
           )}
           {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+            const isActive = effectiveActiveSection === item.id;
             return (
               <a
                 key={item.id}
                 ref={(el) => {
                   linkRefs.current[item.id] = el;
                 }}
-                href={`#${item.id}`}
-                onClick={() => setActiveSection(item.id)}
+                href={currentRoute === 'home' ? `#${item.id}` : '#/'}
+                onClick={(e) => handleNavClick(e, item.id)}
                 className={`relative z-10 px-3.5 py-1.5 rounded-full font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-200 ${
                   isActive
                     ? 'text-lime-electric'
@@ -123,7 +154,8 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
             Ingresar
           </button>
           <a
-            href="#contacto"
+            href={demoHref}
+            onClick={handleDemoClick}
             className="btn-sheen inline-flex items-center justify-center px-4 lg:px-5 py-2 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-surface-white"
           >
             Agendar demo
@@ -177,16 +209,16 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
           {NAV_ITEMS.map((item, idx) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
+              href={currentRoute === 'home' ? `#${item.id}` : '#/'}
               tabIndex={mobileMenuOpen ? 0 : -1}
-              onClick={() => handleMobileLinkClick(item.id)}
+              onClick={(e) => handleNavClick(e, item.id)}
               style={{
                 transitionDelay: mobileMenuOpen ? `${idx * 35}ms` : '0ms',
               }}
               className={`min-h-[44px] flex items-center px-3 rounded-md font-label text-label-lg transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 mobileMenuOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2'
               } ${
-                activeSection === item.id
+                effectiveActiveSection === item.id
                   ? 'text-lime-electric bg-forest-card/70'
                   : 'text-sage-muted hover:text-surface-white hover:bg-forest-card/40'
               }`}
@@ -213,9 +245,9 @@ export function Navbar({ onOpenLogin }: NavbarProps) {
             Ingresar
           </button>
           <a
-            href="#contacto"
+            href={demoHref}
             tabIndex={mobileMenuOpen ? 0 : -1}
-            onClick={() => handleMobileLinkClick('contacto')}
+            onClick={handleDemoClick}
             className="btn-sheen min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg text-center"
           >
             Agendar demo

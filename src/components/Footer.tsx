@@ -3,15 +3,45 @@ import { MakiLogo } from './MakiLogo';
 interface FooterProps {
   onOpenPrivacy: () => void;
   onOpenTerms: () => void;
+  currentRoute?: 'home' | 'maki-pos';
+  onNavigateHome?: (sectionId?: string) => void;
 }
 
-export function Footer({ onOpenPrivacy, onOpenTerms }: FooterProps) {
+const FOOTER_LINKS = [
+  { id: 'inicio', label: 'Inicio' },
+  { id: 'servicios', label: 'Servicios' },
+  { id: 'nosotros', label: 'Nosotros' },
+  { id: 'planes', label: 'Planes' },
+  { id: 'integraciones', label: 'Integraciones' },
+  { id: 'contacto', label: 'Contacto' },
+] as const;
+
+export function Footer({
+  onOpenPrivacy,
+  onOpenTerms,
+  currentRoute = 'home',
+  onNavigateHome,
+}: FooterProps) {
+  const handleLinkClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (currentRoute !== 'home' && onNavigateHome) {
+      event.preventDefault();
+      onNavigateHome(id);
+    }
+  };
+
   return (
     <footer className="bg-forest-deep text-surface-white border-t border-dark-outline py-10 sm:py-12">
       <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-dark-outline">
           <div className="md:col-span-5 flex flex-col gap-gutter-sm">
-            <MakiLogo variant="footer" />
+            <a
+              href={currentRoute === 'home' ? '#inicio' : '#/'}
+              onClick={(e) => handleLinkClick(e, 'inicio')}
+              className="w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-electric rounded-sm"
+              aria-label="Volver al inicio de Maki"
+            >
+              <MakiLogo variant="footer" />
+            </a>
             <p className="font-body text-body-md text-sage-muted max-w-sm">
               Tu negocio bajo control, en la palma de tu mano. Punto de venta, facturación electrónica y gestión comercial de Grupo Fenix Corp.
             </p>
@@ -22,36 +52,17 @@ export function Footer({ onOpenPrivacy, onOpenTerms }: FooterProps) {
               Navegación
             </h3>
             <ul className="grid grid-cols-2 gap-2 font-body text-body-md text-sage-muted">
-              <li>
-                <a href="#inicio" className="hover:text-surface-white transition-colors">
-                  Inicio
-                </a>
-              </li>
-              <li>
-                <a href="#servicios" className="hover:text-surface-white transition-colors">
-                  Servicios
-                </a>
-              </li>
-              <li>
-                <a href="#nosotros" className="hover:text-surface-white transition-colors">
-                  Nosotros
-                </a>
-              </li>
-              <li>
-                <a href="#planes" className="hover:text-surface-white transition-colors">
-                  Planes
-                </a>
-              </li>
-              <li>
-                <a href="#integraciones" className="hover:text-surface-white transition-colors">
-                  Integraciones
-                </a>
-              </li>
-              <li>
-                <a href="#contacto" className="hover:text-surface-white transition-colors">
-                  Contacto
-                </a>
-              </li>
+              {FOOTER_LINKS.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={currentRoute === 'home' ? `#${item.id}` : '#/'}
+                    onClick={(e) => handleLinkClick(e, item.id)}
+                    className="hover:text-surface-white transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 

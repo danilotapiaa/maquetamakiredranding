@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ClientsMarquee } from './components/ClientsMarquee';
 import { ContactSection } from './components/ContactSection';
@@ -12,8 +12,26 @@ import { PromoHardwareSection } from './components/PromoHardwareSection';
 import { PromoWorkshopSection } from './components/PromoWorkshopSection';
 import { ServicesSection } from './components/ServicesSection';
 import { PLAN_OPTIONS, PlanCategory } from './data/makiData';
+import { MakiPosPage } from './pages/MakiPosPage';
+
+type AppRoute = 'home' | 'maki-pos';
+
+function parseRouteFromHash(hash: string): AppRoute {
+  const normalized = hash.replace(/^#/, '').trim().toLowerCase();
+  if (
+    normalized === '/maki-pos' ||
+    normalized.startsWith('/maki-pos/') ||
+    normalized.startsWith('/maki-pos?')
+  ) {
+    return 'maki-pos';
+  }
+  return 'home';
+}
 
 export default function App() {
+  const [route, setRoute] = useState<AppRoute>(() =>
+    typeof window !== 'undefined' ? parseRouteFromHash(window.location.hash) : 'home',
+  );
   const [selectedPlan, setSelectedPlan] = useState<string>(PLAN_OPTIONS[0]);
   const [planPulseTick, setPlanPulseTick] = useState(0);
   const [requestedPlanCategory, setRequestedPlanCategory] = useState<{
@@ -21,6 +39,8 @@ export default function App() {
     tick: number;
   } | null>(null);
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
+
+  const pendingHomeSectionRef = useRef<string | null>(null);
 
   const handleSelectPlan = useCallback((planName: string) => {
     setSelectedPlan(planName);
@@ -34,6 +54,101 @@ export default function App() {
     }));
   }, []);
 
+  const scrollToElementById = useCallback((targetId: string) => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+    if (targetId === 'inicio') {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+
+    const section = document.getElementById(targetId);
+    if (!section) return;
+
+    const navOffset = 64;
+    const top = section.getBoundingClientRect().top + window.scrollY - navOffset;
+    window.scrollTo({ top: Math.max(0, top), behavior });
+  }, []);
+
+  const navigateToMakiPos = useCallback(() => {
+    pendingHomeSectionRef.current = null;
+    setRoute('maki-pos');
+    try {
+      if (window.location.hash !== '#/maki-pos') {
+        window.location.hash = '#/maki-pos';
+      }
+    } catch {
+      // Ignore hash restrictions in sandboxed iframes
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  const navigateToHome = useCallback(
+    (sectionId?: string) => {
+      const targetSection = sectionId ?? 'inicio';
+      if (route === 'home') {
+        try {
+          if (window.location.hash !== '#/') {
+            window.history.replaceState(null, '', '#/');
+          }
+        } catch {
+          // Ignore history API restrictions in sandboxed iframes
+        }
+        scrollToElementById(targetSection);
+        return;
+      }
+
+      pendingHomeSectionRef.current = targetSection;
+      setRoute('home');
+      try {
+        if (window.location.hash !== '#/') {
+          window.location.hash = '#/';
+        }
+      } catch {
+        // Ignore hash restrictions in sandboxed iframes
+      }
+    },
+    [route, scrollToElementById],
+  );
+
+  // Sync route with browser back/forward and manual hash edits
+  useEffect(() => {
+    const handleHashChange = () => {
+      const nextRoute = parseRouteFromHash(window.location.hash);
+      setRoute((prevRoute) => {
+        if (nextRoute === 'maki-pos' && prevRoute !== 'maki-pos') {
+          window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+        }
+        return nextRoute;
+      });
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  // Scroll to requested Home section after transitioning back from subpage
+  useEffect(() => {
+    if (route !== 'home' || !pendingHomeSectionRef.current) return;
+    const targetId = pendingHomeSectionRef.current;
+    pendingHomeSectionRef.current = null;
+
+    if (targetId === 'inicio') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      return;
+    }
+
+    const rafId = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        scrollToElementById(targetId);
+      });
+    });
+
+    return () => window.cancelAnimationFrame(rafId);
+  }, [route, scrollToElementById]);
+
+  // Smooth internal anchor scrolling that respects hash routes
   useEffect(() => {
     const handleInternalAnchorClick = (event: MouseEvent) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
@@ -45,7 +160,9 @@ export default function App() {
       if (!anchor) return;
 
       const rawHref = anchor.getAttribute('href');
-      if (!rawHref || !rawHref.startsWith('#') || rawHref.length <= 1) return;
+      if (!rawHref || !rawHref.startsWith('#') || rawHref.length <= 1 || rawHref.startsWith('#/')) {
+        return;
+      }
 
       const targetId = rawHref.slice(1);
       const section = document.getElementById(targetId);
@@ -53,58 +170,63 @@ export default function App() {
 
       // Prevent embedded preview environments (<base target="_blank">) from opening a new tab
       event.preventDefault();
+      scrollToElementById(targetId);
 
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
-
-      if (targetId === 'inicio') {
-        window.scrollTo({ top: 0, behavior });
-      } else {
-        const navOffset = 64;
-        const top = section.getBoundingClientRect().top + window.scrollY - navOffset;
-        window.scrollTo({ top: Math.max(0, top), behavior });
-      }
-
-      try {
-        window.history.replaceState(null, '', `#${targetId}`);
-      } catch {
-        // Ignore history API restrictions in sandboxed iframes
+      if (route === 'home') {
+        try {
+          window.history.replaceState(null, '', `#${targetId}`);
+        } catch {
+          // Ignore history API restrictions in sandboxed iframes
+        }
       }
     };
 
     document.addEventListener('click', handleInternalAnchorClick, true);
     return () => document.removeEventListener('click', handleInternalAnchorClick, true);
-  }, []);
+  }, [route, scrollToElementById]);
 
   return (
     <div className="min-h-screen bg-light-surface text-light-on-surface font-body">
-      <Navbar onOpenLogin={() => setActiveModal('login')} />
+      <Navbar
+        onOpenLogin={() => setActiveModal('login')}
+        currentRoute={route}
+        onNavigateHome={navigateToHome}
+      />
 
       <main>
-        <HeroSection />
-        <ClientsMarquee />
-        <ServicesSection
-          onSelectPlan={handleSelectPlan}
-          onSelectPlanCategory={handleSelectPlanCategory}
-        />
-        <PromoHardwareSection onSelectPlan={handleSelectPlan} />
-        <AboutSection />
-        <PlansSection
-          onSelectPlan={handleSelectPlan}
-          requestedCategory={requestedPlanCategory}
-        />
-        <PromoWorkshopSection onSelectPlan={handleSelectPlan} />
-        <IntegrationsSection />
-        <ContactSection
-          selectedPlan={selectedPlan}
-          planPulseTick={planPulseTick}
-          onChangeSelectedPlan={setSelectedPlan}
-        />
+        {route === 'maki-pos' ? (
+          <MakiPosPage onNavigateHome={navigateToHome} />
+        ) : (
+          <>
+            <HeroSection />
+            <ClientsMarquee />
+            <ServicesSection
+              onSelectPlan={handleSelectPlan}
+              onSelectPlanCategory={handleSelectPlanCategory}
+              onNavigateMakiPos={navigateToMakiPos}
+            />
+            <PromoHardwareSection onSelectPlan={handleSelectPlan} />
+            <AboutSection />
+            <PlansSection
+              onSelectPlan={handleSelectPlan}
+              requestedCategory={requestedPlanCategory}
+            />
+            <PromoWorkshopSection onSelectPlan={handleSelectPlan} />
+            <IntegrationsSection />
+            <ContactSection
+              selectedPlan={selectedPlan}
+              planPulseTick={planPulseTick}
+              onChangeSelectedPlan={setSelectedPlan}
+            />
+          </>
+        )}
       </main>
 
       <Footer
         onOpenPrivacy={() => setActiveModal('privacidad')}
         onOpenTerms={() => setActiveModal('terminos')}
+        currentRoute={route}
+        onNavigateHome={navigateToHome}
       />
 
       <Modals activeModal={activeModal} onClose={() => setActiveModal(null)} />
