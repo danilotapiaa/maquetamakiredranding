@@ -1,4 +1,5 @@
-import { useState, useRef, useLayoutEffect, useCallback, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, Check, ReceiptText, Truck, UtensilsCrossed } from 'lucide-react';
 import {
   FACTURACION_PLANS,
   RESTAURANTE_PLANS,
@@ -7,7 +8,6 @@ import {
   PlanCategory,
   TierPlan,
 } from '../data/makiData';
-import { useInteractiveTilt } from '../hooks/useInteractiveTilt';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface PlansSectionProps {
@@ -15,10 +15,40 @@ interface PlansSectionProps {
   requestedCategory?: { category: PlanCategory; tick: number } | null;
 }
 
-const PLAN_TABS: { key: PlanCategory; label: string }[] = [
-  { key: 'facturacion', label: 'Facturación' },
-  { key: 'restaurante', label: 'Restaurante' },
-  { key: 'vendor', label: 'Vendor' },
+interface CategoryOption {
+  key: PlanCategory;
+  title: string;
+  description: string;
+  startingPrice: string;
+  accent: 'lime' | 'mint';
+  icon: typeof ReceiptText;
+}
+
+const CATEGORY_OPTIONS: CategoryOption[] = [
+  {
+    key: 'facturacion',
+    title: 'Facturación Electrónica',
+    description: 'Emprendedores y comercios que emiten al SRI',
+    startingPrice: 'Desde $4,99/año',
+    accent: 'lime',
+    icon: ReceiptText,
+  },
+  {
+    key: 'restaurante',
+    title: 'Restaurantes y Cafeterías',
+    description: 'Mesas, comandas a cocina, caja e inventario',
+    startingPrice: 'Desde $150/año',
+    accent: 'lime',
+    icon: UtensilsCrossed,
+  },
+  {
+    key: 'vendor',
+    title: 'Maki Vendor',
+    description: 'Distribuidoras y vendedores en ruta con pedidos',
+    startingPrice: 'Desde $140/usuario',
+    accent: 'mint',
+    icon: Truck,
+  },
 ];
 
 function FacturacionCard({
@@ -30,91 +60,111 @@ function FacturacionCard({
   withFirma: boolean;
   onSelectPlan: (planName: string) => void;
 }) {
-  const { ref: cardRef, tiltHandlers } = useInteractiveTilt<HTMLElement>({
-    maxTilt: 2.2,
-    enableTilt: false,
-  });
   const displayPrice = withFirma ? plan.firmaPrice : plan.soloPrice;
+  const priceKey = `${plan.id}-${withFirma ? 'firma' : 'solo'}`;
 
   if (plan.popular) {
     return (
-      <article
-        ref={cardRef}
-        {...tiltHandlers}
-        className="spotlight-card bg-forest-deep text-surface-white border-2 border-lime-electric rounded-lg p-5 flex flex-col justify-between gap-5 shadow-xl relative transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,59,42,0.28)]"
-      >
-        <div>
-          <span className="badge-shimmer inline-block px-3 py-1 rounded-full bg-lime-electric text-forest-deep font-label text-label-sm mb-2">
-            MÁS POPULAR
-          </span>
-          <h3 className="font-title text-title-md text-surface-white">{plan.name}</h3>
-          <p className="font-body text-label-sm text-sage-muted mb-3">{plan.subtitle}</p>
-          <p className="font-display text-3xl xl:text-[32px] leading-tight text-lime-electric tabular-nums whitespace-nowrap">
-            <span key={`${plan.id}-${withFirma ? 'firma' : 'solo'}`} className="animate-price-pop">
-              {displayPrice}
-            </span>
-          </p>
-          <p className="font-label text-label-sm text-sage-muted mb-4">+ IVA / año</p>
-          <ul className="space-y-2 text-body-md text-sage-muted">
+      <article className="relative bg-[#003B2A] text-white border-2 border-[#BBF43B] rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-xl shadow-[#003B2A]/20 md:-translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2.5 hover:shadow-2xl hover:shadow-[#003B2A]/30">
+        {/* Subtle inner ambient sheen clipped to card radius */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[22px] overflow-hidden"
+        >
+          <div className="absolute -top-20 -right-16 w-48 h-48 rounded-full bg-[#BBF43B]/12 blur-2xl" />
+        </div>
+
+        {/* Floating spotlight pill */}
+        <span className="badge-shimmer absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 inline-flex items-center px-4 py-1 rounded-full bg-[#BBF43B] text-[#003B2A] font-label font-extrabold text-[11px] tracking-wider uppercase whitespace-nowrap shadow-md">
+          MÁS ELEGIDO
+        </span>
+
+        <div className="relative z-10 pt-1">
+          <h3 className="font-title text-[21px] font-bold text-white tracking-tight">
+            {plan.name}
+          </h3>
+          <p className="font-body text-sm text-[#9DD2BA] mt-1">{plan.subtitle}</p>
+
+          <div className="mt-5">
+            <p className="font-display text-[36px] xl:text-[40px] font-extrabold leading-none text-[#BBF43B] tabular-nums tracking-tight whitespace-nowrap">
+              <span key={priceKey} className="animate-price-pop">
+                {displayPrice}
+              </span>
+            </p>
+            <p className="font-label text-xs font-semibold text-[#9DD2BA] mt-1.5">
+              + IVA / año
+            </p>
+          </div>
+
+          <div className="h-px w-full bg-white/12 my-5" />
+
+          <ul className="space-y-3 text-[15px] text-white/90">
             {plan.features.map((feat) => (
-              <li key={feat} className="flex items-start gap-2">
+              <li key={feat} className="flex items-start gap-2.5">
                 <span
-                  className="material-symbols-outlined text-[16px] text-lime-electric shrink-0 mt-1"
+                  className="mt-0.5 w-5 h-5 rounded-full bg-[#BBF43B]/18 text-[#BBF43B] inline-flex items-center justify-center shrink-0"
                   aria-hidden="true"
                 >
-                  check
+                  <Check className="w-3.5 h-3.5 stroke-[2.75]" />
                 </span>
-                <span>{feat}</span>
+                <span className="leading-snug">{feat}</span>
               </li>
             ))}
           </ul>
         </div>
+
         <a
           href="#contacto"
           onClick={() => onSelectPlan(plan.preselectValue)}
-          className="btn-sheen min-h-[44px] inline-flex items-center justify-center w-full text-center py-2.5 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+          className="btn-sheen relative z-10 min-h-[46px] inline-flex items-center justify-center gap-2 w-full text-center px-5 py-3 rounded-full bg-[#BBF43B] hover:bg-[#c8fa52] text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-all duration-200 hover:scale-[1.015] active:scale-[0.985] shadow-md shadow-black/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BBF43B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#003B2A]"
         >
-          Elegir plan
+          <span>Elegir plan</span>
+          <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
         </a>
       </article>
     );
   }
 
   return (
-    <article
-      ref={cardRef}
-      {...tiltHandlers}
-      className="spotlight-card spotlight-card-light bg-surface-white border border-light-outline rounded-lg p-5 flex flex-col justify-between gap-5 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-lg hover:border-emerald-brand/60"
-    >
+    <article className="relative bg-white text-[#003B2A] border border-[#003B2A]/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-xl hover:border-[#003B2A]/25">
       <div>
-        <h3 className="font-title text-title-md text-forest-deep">{plan.name}</h3>
-        <p className="font-body text-label-sm text-light-on-surface-variant mb-3">
-          {plan.subtitle}
-        </p>
-        <p className="font-display text-3xl xl:text-[32px] leading-tight text-forest-deep tabular-nums whitespace-nowrap">
-          <span key={`${plan.id}-${withFirma ? 'firma' : 'solo'}`} className="animate-price-pop">
-            {displayPrice}
-          </span>
-        </p>
-        <p className="font-label text-label-sm text-light-on-surface-variant mb-4">+ IVA / año</p>
-        <ul className="space-y-2 text-body-md text-light-on-surface-variant">
+        <h3 className="font-title text-[21px] font-bold text-[#003B2A] tracking-tight">
+          {plan.name}
+        </h3>
+        <p className="font-body text-sm text-[#2D5446] mt-1">{plan.subtitle}</p>
+
+        <div className="mt-5">
+          <p className="font-display text-[36px] xl:text-[40px] font-extrabold leading-none text-[#003B2A] tabular-nums tracking-tight whitespace-nowrap">
+            <span key={priceKey} className="animate-price-pop">
+              {displayPrice}
+            </span>
+          </p>
+          <p className="font-label text-xs font-semibold text-[#2D5446]/75 mt-1.5">
+            + IVA / año
+          </p>
+        </div>
+
+        <div className="h-px w-full bg-[#003B2A]/8 my-5" />
+
+        <ul className="space-y-3 text-[15px] text-[#2D5446]">
           {plan.features.map((feat) => (
-            <li key={feat} className="flex items-start gap-2">
+            <li key={feat} className="flex items-start gap-2.5">
               <span
-                className="material-symbols-outlined text-[16px] text-forest-deep shrink-0 mt-1"
+                className="mt-0.5 w-5 h-5 rounded-full bg-[#E8FAD8] text-[#003B2A] inline-flex items-center justify-center shrink-0"
                 aria-hidden="true"
               >
-                check
+                <Check className="w-3.5 h-3.5 stroke-[2.75]" />
               </span>
-              <span>{feat}</span>
+              <span className="leading-snug">{feat}</span>
             </li>
           ))}
         </ul>
       </div>
+
       <a
         href="#contacto"
         onClick={() => onSelectPlan(plan.preselectValue)}
-        className="min-h-[44px] inline-flex items-center justify-center w-full text-center py-2.5 rounded-full border border-forest-deep text-forest-deep font-label text-label-lg hover:bg-surface-mint transition-colors"
+        className="min-h-[46px] inline-flex items-center justify-center w-full text-center px-5 py-3 rounded-full border border-[#003B2A]/25 bg-white text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-all duration-200 hover:bg-[#003B2A] hover:text-white hover:border-[#003B2A] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2"
       >
         Elegir plan
       </a>
@@ -124,91 +174,141 @@ function FacturacionCard({
 
 function TierCard({
   plan,
+  accent,
   onSelectPlan,
 }: {
   plan: TierPlan;
+  accent: 'lime' | 'mint';
   onSelectPlan: (planName: string) => void;
 }) {
-  const { ref: cardRef, tiltHandlers } = useInteractiveTilt<HTMLElement>({
-    maxTilt: 2.2,
-    enableTilt: false,
-  });
+  const isMint = accent === 'mint';
 
   if (plan.highlighted) {
     return (
       <article
-        ref={cardRef}
-        {...tiltHandlers}
-        className="spotlight-card bg-forest-deep text-surface-white border-2 border-lime-electric rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-6 shadow-xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,59,42,0.28)]"
+        className={`relative bg-[#003B2A] text-white border-2 ${
+          isMint ? 'border-[#68EAC8]' : 'border-[#BBF43B]'
+        } rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-xl shadow-[#003B2A]/20 md:-translate-y-1 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2.5 hover:shadow-2xl hover:shadow-[#003B2A]/30`}
       >
-        <div>
-          {plan.badgeText && (
-            <span className="badge-shimmer inline-block px-3 py-1 rounded-full bg-lime-electric text-forest-deep font-label text-label-sm mb-2">
-              {plan.badgeText}
-            </span>
-          )}
-          <h3 className="font-title text-title-lg text-surface-white">{plan.name}</h3>
-          <p className="font-body text-body-md text-sage-muted mb-4">{plan.subtitle}</p>
-          <p className="font-display text-3xl xl:text-[34px] leading-tight text-lime-electric tabular-nums whitespace-nowrap">
-            {plan.price}
-          </p>
-          <p className="font-label text-label-sm text-sage-muted mb-5">{plan.priceSuffix}</p>
-          <ul className="space-y-2.5 text-body-md text-sage-muted">
+        {/* Subtle inner ambient sheen clipped to card radius */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[22px] overflow-hidden"
+        >
+          <div
+            className={`absolute -top-20 -right-16 w-48 h-48 rounded-full blur-2xl ${
+              isMint ? 'bg-[#68EAC8]/14' : 'bg-[#BBF43B]/12'
+            }`}
+          />
+        </div>
+
+        {/* Floating spotlight pill */}
+        <span
+          className={`badge-shimmer absolute -top-3.5 left-1/2 -translate-x-1/2 z-10 inline-flex items-center px-4 py-1 rounded-full ${
+            isMint ? 'bg-[#68EAC8]' : 'bg-[#BBF43B]'
+          } text-[#003B2A] font-label font-extrabold text-[11px] tracking-wider uppercase whitespace-nowrap shadow-md`}
+        >
+          MÁS ELEGIDO
+        </span>
+
+        <div className="relative z-10 pt-1">
+          <h3 className="font-title text-[22px] font-bold text-white tracking-tight">
+            {plan.name}
+          </h3>
+          <p className="font-body text-sm text-[#9DD2BA] mt-1">{plan.subtitle}</p>
+
+          <div className="mt-5">
+            <p
+              className={`font-display text-[32px] xl:text-[36px] font-extrabold leading-none tabular-nums tracking-tight whitespace-nowrap ${
+                isMint ? 'text-[#68EAC8]' : 'text-[#BBF43B]'
+              }`}
+            >
+              {plan.price}
+            </p>
+            <p className="font-label text-xs font-semibold text-[#9DD2BA] mt-1.5">
+              {plan.priceSuffix}
+            </p>
+          </div>
+
+          <div className="h-px w-full bg-white/12 my-5" />
+
+          <ul className="space-y-3 text-[15px] text-white/90">
             {plan.features.map((feat) => (
-              <li key={feat} className="flex items-start gap-2">
+              <li key={feat} className="flex items-start gap-2.5">
                 <span
-                  className="material-symbols-outlined text-[18px] text-lime-electric shrink-0 mt-0.5"
+                  className={`mt-0.5 w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 ${
+                    isMint
+                      ? 'bg-[#68EAC8]/20 text-[#68EAC8]'
+                      : 'bg-[#BBF43B]/18 text-[#BBF43B]'
+                  }`}
                   aria-hidden="true"
                 >
-                  check
+                  <Check className="w-3.5 h-3.5 stroke-[2.75]" />
                 </span>
-                <span>{feat}</span>
+                <span className="leading-snug">{feat}</span>
               </li>
             ))}
           </ul>
         </div>
+
         <a
           href="#contacto"
           onClick={() => onSelectPlan(plan.preselectValue)}
-          className="btn-sheen min-h-[44px] inline-flex items-center justify-center w-full text-center py-3 rounded-full bg-lime-electric text-forest-deep font-label text-label-lg transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+          className={`btn-sheen relative z-10 min-h-[46px] inline-flex items-center justify-center gap-2 w-full text-center px-5 py-3 rounded-full ${
+            isMint
+              ? 'bg-[#68EAC8] hover:bg-[#82f2d5] focus-visible:ring-[#68EAC8]'
+              : 'bg-[#BBF43B] hover:bg-[#c8fa52] focus-visible:ring-[#BBF43B]'
+          } text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-all duration-200 hover:scale-[1.015] active:scale-[0.985] shadow-md shadow-black/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#003B2A]`}
         >
-          Solicitar demo
+          <span>Solicitar demo</span>
+          <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
         </a>
       </article>
     );
   }
 
   return (
-    <article
-      ref={cardRef}
-      {...tiltHandlers}
-      className="spotlight-card spotlight-card-light bg-surface-white border border-light-outline rounded-lg p-5 sm:p-6 flex flex-col justify-between gap-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-lg hover:border-emerald-brand/60"
-    >
+    <article className="relative bg-white text-[#003B2A] border border-[#003B2A]/10 rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6 shadow-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-xl hover:border-[#003B2A]/25">
       <div>
-        <h3 className="font-title text-title-lg text-forest-deep">{plan.name}</h3>
-        <p className="font-body text-body-md text-light-on-surface-variant mb-4">{plan.subtitle}</p>
-        <p className="font-display text-3xl xl:text-[34px] leading-tight text-forest-deep tabular-nums whitespace-nowrap">
-          {plan.price}
-        </p>
-        <p className="font-label text-label-sm text-light-on-surface-variant mb-5">{plan.priceSuffix}</p>
-        <ul className="space-y-2.5 text-body-md text-light-on-surface-variant">
+        <h3 className="font-title text-[22px] font-bold text-[#003B2A] tracking-tight">
+          {plan.name}
+        </h3>
+        <p className="font-body text-sm text-[#2D5446] mt-1">{plan.subtitle}</p>
+
+        <div className="mt-5">
+          <p className="font-display text-[32px] xl:text-[36px] font-extrabold leading-none text-[#003B2A] tabular-nums tracking-tight whitespace-nowrap">
+            {plan.price}
+          </p>
+          <p className="font-label text-xs font-semibold text-[#2D5446]/75 mt-1.5">
+            {plan.priceSuffix}
+          </p>
+        </div>
+
+        <div className="h-px w-full bg-[#003B2A]/8 my-5" />
+
+        <ul className="space-y-3 text-[15px] text-[#2D5446]">
           {plan.features.map((feat) => (
-            <li key={feat} className="flex items-start gap-2">
+            <li key={feat} className="flex items-start gap-2.5">
               <span
-                className="material-symbols-outlined text-[18px] text-forest-deep shrink-0 mt-0.5"
+                className={`mt-0.5 w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 ${
+                  isMint
+                    ? 'bg-[#68EAC8]/25 text-[#003B2A]'
+                    : 'bg-[#E8FAD8] text-[#003B2A]'
+                }`}
                 aria-hidden="true"
               >
-                check
+                <Check className="w-3.5 h-3.5 stroke-[2.75]" />
               </span>
-              <span>{feat}</span>
+              <span className="leading-snug">{feat}</span>
             </li>
           ))}
         </ul>
       </div>
+
       <a
         href="#contacto"
         onClick={() => onSelectPlan(plan.preselectValue)}
-        className="min-h-[44px] inline-flex items-center justify-center w-full text-center py-3 rounded-full border border-forest-deep text-forest-deep font-label text-label-lg hover:bg-surface-mint transition-colors"
+        className="min-h-[46px] inline-flex items-center justify-center w-full text-center px-5 py-3 rounded-full border border-[#003B2A]/25 bg-white text-[#003B2A] font-label font-bold text-sm whitespace-nowrap transition-all duration-200 hover:bg-[#003B2A] hover:text-white hover:border-[#003B2A] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2"
       >
         Solicitar demo
       </a>
@@ -218,247 +318,193 @@ function TierCard({
 
 export function PlansSection({ onSelectPlan, requestedCategory }: PlansSectionProps) {
   const [activeCategory, setActiveCategory] = useState<PlanCategory>('facturacion');
-  const [direction, setDirection] = useState<'right' | 'left'>('right');
   const [withFirma, setWithFirma] = useState(false);
   const reveal = useScrollReveal();
 
   useEffect(() => {
     if (!requestedCategory) return;
-    setActiveCategory((prev) => {
-      if (prev === requestedCategory.category) return prev;
-      const prevIdx = PLAN_TABS.findIndex((t) => t.key === prev);
-      const nextIdx = PLAN_TABS.findIndex((t) => t.key === requestedCategory.category);
-      setDirection(nextIdx >= prevIdx ? 'right' : 'left');
-      return requestedCategory.category;
-    });
+    setActiveCategory(requestedCategory.category);
   }, [requestedCategory]);
 
-  // Sliding active tab indicator for the 3 categories
-  const catListRef = useRef<HTMLDivElement | null>(null);
-  const catRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const [catPill, setCatPill] = useState({ left: 0, top: 0, width: 0, height: 0, ready: false });
-
-  const updateCatPill = useCallback(() => {
-    const el = catRefs.current[activeCategory];
-    if (!el) return;
-    setCatPill({
-      left: el.offsetLeft,
-      top: el.offsetTop,
-      width: el.offsetWidth,
-      height: el.offsetHeight,
-      ready: true,
-    });
-  }, [activeCategory]);
-
-  useLayoutEffect(() => {
-    updateCatPill();
-    let cancelled = false;
-    if (typeof document !== 'undefined' && 'fonts' in document) {
-      document.fonts.ready.then(() => {
-        if (!cancelled) updateCatPill();
-      });
-    }
-
-    const listEl = catListRef.current;
-    if (!listEl || typeof ResizeObserver === 'undefined') {
-      window.addEventListener('resize', updateCatPill);
-      return () => {
-        cancelled = true;
-        window.removeEventListener('resize', updateCatPill);
-      };
-    }
-
-    const ro = new ResizeObserver(updateCatPill);
-    ro.observe(listEl);
-    PLAN_TABS.forEach((tab) => {
-      const btn = catRefs.current[tab.key];
-      if (btn) ro.observe(btn);
-    });
-
-    return () => {
-      cancelled = true;
-      ro.disconnect();
-    };
-  }, [updateCatPill]);
-
-  // Sliding thumb for Solo Facturación vs Facturación + Firma Electrónica
-  const toggleRef = useRef<HTMLDivElement | null>(null);
-  const soloBtnRef = useRef<HTMLButtonElement | null>(null);
-  const firmaBtnRef = useRef<HTMLButtonElement | null>(null);
-  const [toggleThumb, setToggleThumb] = useState({
-    left: 0,
-    top: 0,
-    width: 0,
-    height: 0,
-    ready: false,
-  });
-
-  const updateToggleThumb = useCallback(() => {
-    const activeBtn = withFirma ? firmaBtnRef.current : soloBtnRef.current;
-    if (!activeBtn) return;
-    setToggleThumb({
-      left: activeBtn.offsetLeft,
-      top: activeBtn.offsetTop,
-      width: activeBtn.offsetWidth,
-      height: activeBtn.offsetHeight,
-      ready: true,
-    });
-  }, [withFirma]);
-
-  useLayoutEffect(() => {
-    if (activeCategory !== 'facturacion') return;
-    updateToggleThumb();
-    let cancelled = false;
-    if (typeof document !== 'undefined' && 'fonts' in document) {
-      document.fonts.ready.then(() => {
-        if (!cancelled) updateToggleThumb();
-      });
-    }
-
-    const el = toggleRef.current;
-    if (!el || typeof ResizeObserver === 'undefined') {
-      window.addEventListener('resize', updateToggleThumb);
-      return () => {
-        cancelled = true;
-        window.removeEventListener('resize', updateToggleThumb);
-      };
-    }
-
-    const ro = new ResizeObserver(updateToggleThumb);
-    ro.observe(el);
-    if (soloBtnRef.current) ro.observe(soloBtnRef.current);
-    if (firmaBtnRef.current) ro.observe(firmaBtnRef.current);
-
-    return () => {
-      cancelled = true;
-      ro.disconnect();
-    };
-  }, [activeCategory, updateToggleThumb]);
-
-  const currentIdx = PLAN_TABS.findIndex((t) => t.key === activeCategory);
-
-  const handleCategoryChange = (nextKey: PlanCategory, nextIdx: number) => {
-    if (nextKey === activeCategory) return;
-    setDirection(nextIdx > currentIdx ? 'right' : 'left');
-    setActiveCategory(nextKey);
-  };
+  const isVendorActive = activeCategory === 'vendor';
 
   return (
-    <section id="planes" className="bg-surface-neutral py-10 sm:py-14 lg:py-16">
-      <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+    <section
+      id="planes"
+      className="relative overflow-hidden bg-gradient-to-b from-[#F4FAF5] via-[#FAFDFB] to-white py-14 sm:py-16 lg:py-20"
+    >
+      {/* Soft radial lime/mint ambient glow behind the pricing grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-[240px] flex justify-center"
+      >
+        <div
+          className={`w-[980px] max-w-[92vw] h-[520px] rounded-full blur-[110px] transition-colors duration-500 ${
+            isVendorActive
+              ? 'bg-[radial-gradient(ellipse_at_center,rgba(104,234,200,0.24)_0%,rgba(187,244,59,0.1)_48%,transparent_75%)]'
+              : 'bg-[radial-gradient(ellipse_at_center,rgba(187,244,59,0.22)_0%,rgba(104,234,200,0.13)_48%,transparent_75%)]'
+          }`}
+        />
+      </div>
+
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+        {/* Section header */}
         <div
           ref={reveal.ref}
-          className={`reveal-item ${reveal.isVisible ? 'is-visible' : ''} text-center max-w-2xl mx-auto mb-7 sm:mb-8`}
+          className={`reveal-item ${reveal.isVisible ? 'is-visible' : ''} text-center max-w-2xl mx-auto mb-8 sm:mb-10`}
         >
-          <span className="inline-block px-3.5 py-1 rounded-full bg-surface-mint text-forest-deep font-label text-label-sm mb-2">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-[#E8FAD8] text-[#003B2A] font-label text-label-sm tracking-wider uppercase mb-3">
             PLANES CLAROS
           </span>
-          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-deep text-balance mb-2.5">
+          <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-[#003B2A] text-balance mb-3">
             Elige el plan ideal para la etapa de tu negocio
           </h2>
-          <p className="font-body text-body-md text-light-on-surface-variant">
-            Precios anuales en USD (+ IVA). Cambia de categoría para comparar Facturación Electrónica, Restaurante o Vendor.
+          <p className="font-body text-body-md text-[#2D5446]">
+            Precios anuales en USD (+ IVA). Selecciona tu tipo de operación para ver los planes diseñados para ti.
           </p>
+        </div>
 
-          {/* 3 Plan Tabs with pixel-exact gliding active pill */}
-          <div
-            ref={catListRef}
-            role="tablist"
-            aria-label="Categorías de planes"
-            className="relative isolate flex flex-wrap justify-center sm:inline-flex items-center gap-1.5 bg-surface-white p-1.5 rounded-2xl sm:rounded-full border border-light-outline shadow-sm mt-6 w-full sm:w-auto max-w-full"
-          >
-            {catPill.ready && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute left-0 z-0 rounded-xl sm:rounded-full bg-forest-deep shadow-sm transition-[transform,width,top,height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                style={{
-                  top: `${catPill.top}px`,
-                  width: `${catPill.width}px`,
-                  height: `${catPill.height}px`,
-                  transform: `translateX(${catPill.left}px)`,
-                }}
-              />
-            )}
-            {PLAN_TABS.map((tab, idx) => {
-              const isSelected = tab.key === activeCategory;
-              return (
-                <button
-                  key={tab.key}
-                  ref={(el) => {
-                    catRefs.current[tab.key] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => handleCategoryChange(tab.key, idx)}
-                  className={`relative z-10 flex-1 sm:flex-initial min-h-[42px] px-5 py-2 rounded-xl sm:rounded-full font-label text-xs sm:text-label-lg text-center whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-deep ${
-                    isSelected
-                      ? 'text-surface-white'
-                      : 'text-light-on-surface-variant hover:text-forest-deep'
+        {/* 3 Guided Visual Category Selector Cards */}
+        <div
+          role="tablist"
+          aria-label="Categorías de planes"
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8"
+        >
+          {CATEGORY_OPTIONS.map((category) => {
+            const isSelected = activeCategory === category.key;
+            const isMint = category.accent === 'mint';
+            const IconComponent = category.icon;
+
+            return (
+              <button
+                key={category.key}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveCategory(category.key)}
+                className={`group text-left rounded-2xl p-5 border transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2 ${
+                  isSelected
+                    ? `bg-[#003B2A] text-white border-[#003B2A] shadow-lg shadow-[#003B2A]/15 ${
+                        isMint
+                          ? 'ring-1 ring-[#68EAC8]/50'
+                          : 'ring-1 ring-[#BBF43B]/45'
+                      }`
+                    : 'bg-white text-[#003B2A] border-[#003B2A]/12 hover:border-[#003B2A]/30 hover:-translate-y-0.5 hover:shadow-md'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <span
+                    className={`w-11 h-11 rounded-xl inline-flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                      isSelected
+                        ? isMint
+                          ? 'bg-[#68EAC8] text-[#003B2A]'
+                          : 'bg-[#BBF43B] text-[#003B2A]'
+                        : 'bg-[#EFF8F2] text-[#003B2A] group-hover:bg-[#E4F6EA]'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <IconComponent className="w-5 h-5 stroke-[2.2]" />
+                  </span>
+
+                  <span
+                    className={`inline-flex items-center px-2.5 py-1 rounded-full font-label text-[11px] font-bold whitespace-nowrap tabular-nums transition-colors duration-200 ${
+                      isSelected
+                        ? isMint
+                          ? 'bg-[#68EAC8]/18 text-[#68EAC8]'
+                          : 'bg-[#BBF43B]/18 text-[#BBF43B]'
+                        : 'bg-[#F2F8F4] text-[#003B2A]/85'
+                    }`}
+                  >
+                    {category.startingPrice}
+                  </span>
+                </div>
+
+                <h3
+                  className={`font-title text-[17px] font-bold leading-snug tracking-tight ${
+                    isSelected ? 'text-white' : 'text-[#003B2A]'
                   }`}
                 >
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+                  {category.title}
+                </h3>
+                <p
+                  className={`font-body text-[13px] leading-relaxed mt-1 ${
+                    isSelected ? 'text-[#CBE8DA]' : 'text-[#2D5446]/85'
+                  }`}
+                >
+                  {category.description}
+                </p>
+              </button>
+            );
+          })}
         </div>
 
         {/* PANEL 1: FACTURACIÓN */}
         {activeCategory === 'facturacion' && (
-          <div
-            key="panel-facturacion"
-            className={direction === 'right' ? 'animate-panel-right' : 'animate-panel-left'}
-          >
-            {/* Fluid Sliding Toggle: Solo facturación vs Con firma electrónica */}
-            <div className="flex justify-center mb-7 sm:mb-8">
-              <div
-                ref={toggleRef}
-                className="relative isolate flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center gap-1.5 sm:gap-2 bg-surface-white p-1.5 rounded-2xl sm:rounded-full border border-light-outline shadow-sm"
-              >
-                {toggleThumb.ready && (
+          <div key="panel-facturacion" className="animate-pricing-enter">
+            {/* Sleek SaaS Toggle Switch: Solo facturación / Con firma electrónica */}
+            <div className="flex justify-center mb-10">
+              <div className="bg-white/90 border border-[#003B2A]/10 rounded-full px-4 sm:px-5 py-2.5 shadow-sm inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-3 sm:gap-4 max-w-full">
+                <button
+                  type="button"
+                  onClick={() => setWithFirma(false)}
+                  className={`font-label text-sm whitespace-nowrap transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:underline ${
+                    !withFirma
+                      ? 'font-bold text-[#003B2A]'
+                      : 'font-medium text-[#2D5446]/65 hover:text-[#003B2A]'
+                  }`}
+                >
+                  Solo facturación
+                </button>
+
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={withFirma}
+                  aria-label="Alternar entre Solo facturación y Con firma electrónica"
+                  onClick={() => setWithFirma((prev) => !prev)}
+                  className={`relative inline-flex h-7 w-13 shrink-0 items-center rounded-full p-1 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#003B2A] focus-visible:ring-offset-2 ${
+                    withFirma ? 'bg-[#BBF43B]' : 'bg-[#003B2A]'
+                  }`}
+                >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-0 z-0 rounded-xl sm:rounded-full bg-lime-electric shadow-sm transition-[transform,width,top,height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                    style={{
-                      top: `${toggleThumb.top}px`,
-                      width: `${toggleThumb.width}px`,
-                      height: `${toggleThumb.height}px`,
-                      transform: `translateX(${toggleThumb.left}px)`,
-                    }}
+                    className={`pointer-events-none inline-block h-5 w-5 rounded-full shadow-sm transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      withFirma
+                        ? 'translate-x-6 bg-[#003B2A]'
+                        : 'translate-x-0 bg-white'
+                    }`}
                   />
-                )}
-                <button
-                  ref={soloBtnRef}
-                  type="button"
-                  aria-pressed={!withFirma}
-                  onClick={() => setWithFirma(false)}
-                  className={`relative z-10 w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-5 py-2.5 sm:py-2 rounded-xl sm:rounded-full font-label text-label-lg text-center sm:whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                    !withFirma
-                      ? 'text-forest-deep'
-                      : 'text-light-on-surface-variant hover:text-forest-deep'
-                  }`}
-                >
-                  <span className="relative z-10">Solo facturación</span>
                 </button>
+
                 <button
-                  ref={firmaBtnRef}
                   type="button"
-                  aria-pressed={withFirma}
                   onClick={() => setWithFirma(true)}
-                  className={`relative z-10 w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-5 py-2.5 sm:py-2 rounded-xl sm:rounded-full font-label text-label-lg text-center sm:whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer ${
-                    withFirma
-                      ? 'text-forest-deep'
-                      : 'text-light-on-surface-variant hover:text-forest-deep'
-                  }`}
+                  className="inline-flex items-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:underline"
                 >
-                  <span className="relative z-10">Con firma electrónica</span>
+                  <span
+                    className={`font-label text-sm transition-colors duration-150 ${
+                      withFirma
+                        ? 'font-bold text-[#003B2A]'
+                        : 'font-medium text-[#2D5446]/65 hover:text-[#003B2A]'
+                    }`}
+                  >
+                    Con firma electrónica
+                  </span>
+                  <span
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full font-label text-[11px] font-bold whitespace-nowrap transition-colors duration-200 ${
+                      withFirma
+                        ? 'bg-[#BBF43B] text-[#003B2A]'
+                        : 'bg-[#E8FAD8] text-[#003B2A]'
+                    }`}
+                  >
+                    Incluye firma
+                  </span>
                 </button>
               </div>
             </div>
 
             {/* 6 Facturación Cards in a balanced 3x2 grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-2 items-stretch max-w-[1200px] mx-auto">
               {FACTURACION_PLANS.map((plan) => (
                 <FacturacionCard
                   key={plan.id}
@@ -469,7 +515,7 @@ export function PlansSection({ onSelectPlan, requestedCategory }: PlansSectionPr
               ))}
             </div>
 
-            <p className="mt-6 text-center font-body text-label-sm text-light-on-surface-variant">
+            <p className="mt-8 text-center font-body text-label-sm text-[#2D5446]/80">
               Usuario adicional $15 + IVA (pago anual). Aplican términos y condiciones.
             </p>
           </div>
@@ -477,30 +523,37 @@ export function PlansSection({ onSelectPlan, requestedCategory }: PlansSectionPr
 
         {/* PANEL 2: RESTAURANTE (4 cards) */}
         {activeCategory === 'restaurante' && (
-          <div
-            key="panel-restaurante"
-            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch ${
-              direction === 'right' ? 'animate-panel-right' : 'animate-panel-left'
-            }`}
-          >
-            {RESTAURANTE_PLANS.map((plan) => (
-              <TierCard key={plan.id} plan={plan} onSelectPlan={onSelectPlan} />
-            ))}
+          <div key="panel-restaurante" className="animate-pricing-enter">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4 items-stretch max-w-[1320px] mx-auto">
+              {RESTAURANTE_PLANS.map((plan) => (
+                <TierCard
+                  key={plan.id}
+                  plan={plan}
+                  accent="lime"
+                  onSelectPlan={onSelectPlan}
+                />
+              ))}
+            </div>
+            <p className="mt-8 text-center font-body text-label-sm text-[#2D5446]/80">
+              Usuario adicional $15 + IVA (pago anual). Aplican términos y condiciones.
+            </p>
           </div>
         )}
 
         {/* PANEL 3: VENDOR (3 cards + footnote) */}
         {activeCategory === 'vendor' && (
-          <div
-            key="panel-vendor"
-            className={direction === 'right' ? 'animate-panel-right' : 'animate-panel-left'}
-          >
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+          <div key="panel-vendor" className="animate-pricing-enter">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 items-stretch max-w-[1120px] mx-auto">
               {VENDOR_PLANS.map((plan) => (
-                <TierCard key={plan.id} plan={plan} onSelectPlan={onSelectPlan} />
+                <TierCard
+                  key={plan.id}
+                  plan={plan}
+                  accent="mint"
+                  onSelectPlan={onSelectPlan}
+                />
               ))}
             </div>
-            <p className="mt-6 text-center font-body text-label-sm text-light-on-surface-variant">
+            <p className="mt-8 text-center font-body text-label-sm text-[#2D5446]/80">
               El precio varía según el número de ítems. Arranque único de $200 a $500 + IVA.
             </p>
           </div>

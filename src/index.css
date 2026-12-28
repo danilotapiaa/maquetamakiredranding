@@ -340,6 +340,21 @@ section {
   animation: pricePop 320ms var(--ease-apple) both;
 }
 
+@keyframes pricingGridEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-pricing-enter {
+  animation: pricingGridEnter 300ms ease-out both;
+}
+
 @keyframes pillWordSwap {
   0% {
     opacity: 0;
@@ -811,6 +826,7 @@ section {
   .marquee-track-right,
   .badge-shimmer::after,
   .animate-price-pop,
+  .animate-pricing-enter,
   .animate-pill-swap,
   .animate-panel-right,
   .animate-panel-left,
