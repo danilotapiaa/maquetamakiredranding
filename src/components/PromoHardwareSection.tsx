@@ -345,33 +345,38 @@ export function PromoHardwareSection({ onSelectPlan }: PromoHardwareSectionProps
                 </span>
               </a>
 
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#2D5446]/80">
-                  Compatible con
-                </span>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="bg-white border border-[#B8D2C6]/70 rounded-xl px-3.5 py-2 shadow-xs flex items-center gap-2 hover:-translate-y-0.5 hover:shadow-sm transition-all">
-                    <img
-                      src="https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Wallet_Icon.svg"
-                      alt="Apple Wallet"
-                      className="h-5 w-auto object-contain"
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                    />
-                    <span className="text-xs sm:text-sm font-bold text-[#003B2A]">
+              <div className="flex items-center gap-3 flex-wrap">
+                <div className="bg-black border border-white/15 rounded-[10px] px-3.5 py-2 inline-flex items-center gap-2.5 shadow-sm h-[44px] hover:opacity-90 transition-opacity">
+                  <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Wallet_Icon.svg"
+                    alt="Apple Wallet"
+                    className="h-6 w-auto object-contain shrink-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="flex flex-col leading-tight text-left">
+                    <span className="text-[10px] text-white/90 font-normal leading-none">
+                      Agregar a
+                    </span>
+                    <span className="text-[14px] text-white font-semibold tracking-tight leading-tight">
                       Apple Wallet
                     </span>
                   </div>
+                </div>
 
-                  <div className="bg-white border border-[#B8D2C6]/70 rounded-xl px-3.5 py-2 shadow-xs flex items-center gap-2 hover:-translate-y-0.5 hover:shadow-sm transition-all">
-                    <img
-                      src="https://commons.wikimedia.org/wiki/Special:FilePath/Google_Wallet_icon.svg"
-                      alt="Google Wallet"
-                      className="h-5 w-auto object-contain"
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                    />
-                    <span className="text-xs sm:text-sm font-bold text-[#003B2A]">
+                <div className="bg-[#1F1F1F] border border-white/15 rounded-full px-4 py-2 inline-flex items-center gap-2.5 shadow-sm h-[44px] hover:opacity-90 transition-opacity">
+                  <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Google_Wallet_icon.svg"
+                    alt="Google Wallet"
+                    className="h-6 w-auto object-contain shrink-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="flex flex-col leading-tight text-left">
+                    <span className="text-[10px] text-white/90 font-normal leading-none">
+                      Agregar a
+                    </span>
+                    <span className="text-[14px] text-white font-semibold tracking-tight leading-tight">
                       Google Wallet
                     </span>
                   </div>

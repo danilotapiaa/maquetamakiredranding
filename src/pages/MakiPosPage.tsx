@@ -1523,30 +1523,42 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
                   Cashback, sellos, gift cards y cupones en Apple Wallet, Google Wallet o tarjeta física, integrados a tu Maki Pos.
                 </p>
 
-                {/* Official Apple Wallet & Google Wallet Badge */}
-                <div className="inline-flex items-center gap-4 px-4 py-2.5 rounded-2xl bg-[#FAFDFB] border border-[#003B2A]/10 w-fit">
-                  <div className="inline-flex items-center gap-2">
-                    <LogoWithFallback
+                {/* Official Apple Wallet & Google Wallet Badges */}
+                <div className="flex items-center gap-3 flex-wrap">
+                  <div className="bg-black border border-white/15 rounded-[10px] px-3.5 py-2 inline-flex items-center gap-2.5 shadow-sm h-[44px] hover:opacity-90 transition-opacity">
+                    <img
                       src="https://commons.wikimedia.org/wiki/Special:FilePath/Apple_Wallet_Icon.svg"
-                      alt="Logo oficial de Apple Wallet"
-                      label="Apple Wallet"
-                      className="h-6 w-auto object-contain"
+                      alt="Apple Wallet"
+                      className="h-6 w-auto object-contain shrink-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
                     />
-                    <span className="font-label text-xs font-bold text-[#003B2A] whitespace-nowrap">
-                      Apple Wallet
-                    </span>
+                    <div className="flex flex-col leading-tight text-left">
+                      <span className="text-[10px] text-white/90 font-normal leading-none">
+                        Agregar a
+                      </span>
+                      <span className="text-[14px] text-white font-semibold tracking-tight leading-tight">
+                        Apple Wallet
+                      </span>
+                    </div>
                   </div>
-                  <span aria-hidden="true" className="h-4 w-px bg-[#003B2A]/15" />
-                  <div className="inline-flex items-center gap-2">
-                    <LogoWithFallback
+
+                  <div className="bg-[#1F1F1F] border border-white/15 rounded-full px-4 py-2 inline-flex items-center gap-2.5 shadow-sm h-[44px] hover:opacity-90 transition-opacity">
+                    <img
                       src="https://commons.wikimedia.org/wiki/Special:FilePath/Google_Wallet_icon.svg"
-                      alt="Logo oficial de Google Wallet"
-                      label="Google Wallet"
-                      className="h-5 w-auto object-contain"
+                      alt="Google Wallet"
+                      className="h-6 w-auto object-contain shrink-0"
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
                     />
-                    <span className="font-label text-xs font-bold text-[#003B2A] whitespace-nowrap">
-                      Google Wallet
-                    </span>
+                    <div className="flex flex-col leading-tight text-left">
+                      <span className="text-[10px] text-white/90 font-normal leading-none">
+                        Agregar a
+                      </span>
+                      <span className="text-[14px] text-white font-semibold tracking-tight leading-tight">
+                        Google Wallet
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
