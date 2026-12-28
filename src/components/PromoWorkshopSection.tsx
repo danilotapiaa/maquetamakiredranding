@@ -17,6 +17,10 @@ const ASSET_BASE = (() => {
 
 const LUMORA_LOGO_SRC = `${ASSET_BASE}assets/aistudio/Lumora_c07b9560.png`;
 
+const ORDERED_PROMO2_SLIDES = [...PROMO2_SLIDES].sort((a, b) =>
+  a.id === 1 ? -1 : b.id === 1 ? 1 : 0,
+);
+
 function MakiGrowthVisual({ slideId }: { slideId: number }) {
   const isLumora = slideId === 1;
 
@@ -168,7 +172,7 @@ export function PromoWorkshopSection({ onSelectPlan }: PromoWorkshopSectionProps
   const tabRefs = useRef<Record<number, HTMLButtonElement | null>>({});
   const [pillStyle, setPillStyle] = useState({ left: 0, top: 0, width: 0, height: 0, ready: false });
 
-  const activeSlide = PROMO2_SLIDES[activeIndex] ?? PROMO2_SLIDES[0];
+  const activeSlide = ORDERED_PROMO2_SLIDES[activeIndex] ?? ORDERED_PROMO2_SLIDES[0];
   const isLumora = activeSlide.id === 1;
 
   const updatePill = useCallback(() => {
@@ -202,7 +206,7 @@ export function PromoWorkshopSection({ onSelectPlan }: PromoWorkshopSectionProps
     }
     const ro = new ResizeObserver(updatePill);
     ro.observe(listEl);
-    PROMO2_SLIDES.forEach((_, idx) => {
+    ORDERED_PROMO2_SLIDES.forEach((_, idx) => {
       const btn = tabRefs.current[idx];
       if (btn) ro.observe(btn);
     });
@@ -300,7 +304,7 @@ export function PromoWorkshopSection({ onSelectPlan }: PromoWorkshopSectionProps
                   }}
                 />
               )}
-              {PROMO2_SLIDES.map((slide, idx) => {
+              {ORDERED_PROMO2_SLIDES.map((slide, idx) => {
                 const isSelected = idx === activeIndex;
                 return (
                   <button
