@@ -35,7 +35,7 @@ export interface IndustryVertical {
 }
 
 export type ServiceTabKey = 'pos' | 'vendor' | 'contable' | 'app' | 'delivery' | 'reseller';
-export type PlanCategory = 'facturacion' | 'restaurante' | 'vendor';
+export type PlanCategory = 'facturacion' | 'restaurante' | 'vendor' | 'fidelizacion';
 
 export interface ServiceItem {
   key: ServiceTabKey;
@@ -95,6 +95,32 @@ export interface TierPlan {
   highlighted?: boolean;
   badgeText?: string;
   preselectValue: string;
+}
+
+export interface FidelizacionPlanFeature {
+  label: string;
+  included: boolean;
+}
+
+export interface FidelizacionPlan {
+  id: string;
+  eyebrow: string;
+  name: string;
+  subtitle: string;
+  price: string;
+  priceSuffix: string;
+  features: FidelizacionPlanFeature[];
+  limitNote: string;
+  highlighted?: boolean;
+  badgeText?: string;
+  preselectValue: string;
+}
+
+export interface FidelizacionArranqueRow {
+  label: string;
+  inicia: string;
+  crece: string;
+  impulsa: string;
 }
 
 export interface Promo2Slide {
@@ -745,6 +771,70 @@ export const VENDOR_PLANS: TierPlan[] = [
       '3 horas de capacitación virtual',
     ],
     preselectValue: 'Vendor',
+  },
+];
+
+export const FIDELIZACION_PLANS: FidelizacionPlan[] = [
+  {
+    id: 'fid-inicia',
+    eyebrow: 'PLAN',
+    name: 'Inicia',
+    subtitle: 'Sellos de lealtad',
+    price: '$12',
+    priceSuffix: '+ IVA / mes',
+    features: [
+      { label: 'Sellos de lealtad', included: true },
+      { label: 'No necesita Maki Pos', included: true },
+    ],
+    limitNote: 'Hasta 500 tarjetas y 4 tarjetas diferentes',
+    preselectValue: 'Fidelización',
+  },
+  {
+    id: 'fid-crece',
+    eyebrow: 'PLAN',
+    name: 'Crece',
+    subtitle: 'Cashback por puntos',
+    price: '$20',
+    priceSuffix: '+ IVA / mes',
+    features: [
+      { label: 'Cashback por puntos', included: true },
+      { label: 'Sellos, gift cards y cupones', included: false },
+    ],
+    limitNote: 'Hasta 500 clientes con cashback',
+    preselectValue: 'Fidelización',
+  },
+  {
+    id: 'fid-impulsa',
+    eyebrow: 'PLAN',
+    name: 'Impulsa',
+    subtitle: 'Todo incluido',
+    price: '$25',
+    priceSuffix: '+ IVA / mes',
+    features: [
+      { label: 'Cashback por puntos', included: true },
+      { label: 'Sellos de lealtad', included: true },
+      { label: 'Gift cards', included: true },
+      { label: 'Cupones', included: true },
+    ],
+    limitNote: 'Hasta 500 clientes, 500 tarjetas, 500 gift cards y 500 cupones',
+    highlighted: true,
+    badgeText: 'MÁS COMPLETO',
+    preselectValue: 'Fidelización',
+  },
+];
+
+export const FIDELIZACION_ARRANQUE_ROWS: FidelizacionArranqueRow[] = [
+  {
+    label: 'Ya eres cliente Maki',
+    inicia: '$50',
+    crece: '$80',
+    impulsa: '$80',
+  },
+  {
+    label: 'Cliente nuevo · Silver, Gold, E-commerce o Maki App',
+    inicia: 'Gratis',
+    crece: 'Gratis',
+    impulsa: '$30',
   },
 ];
 
