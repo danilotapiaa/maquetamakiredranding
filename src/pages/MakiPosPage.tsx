@@ -2167,7 +2167,7 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
         className="bg-gradient-to-b from-[#FAFDFB] to-white py-14 lg:py-20 border-t border-[#003B2A]/10"
       >
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Column: Header + Warm Advisor Card + WhatsApp CTA + Privacy Note */}
             <RevealOnScroll className="lg:col-span-5 flex flex-col gap-5">
               <div>
@@ -2219,7 +2219,7 @@ export function MakiPosPage({ onNavigateHome }: MakiPosPageProps) {
               </p>
             </RevealOnScroll>
 
-            {/* Right Column: Official Clientify 311924 Embed (430px initial, 400-480px clamp) */}
+            {/* Right Column: Official Clientify 311924 Embed (responsive auto-height 440-950px) */}
             <RevealOnScroll delayMs={100} className="lg:col-span-7 w-full min-w-0">
               <MakiPosClientifyForm />
             </RevealOnScroll>

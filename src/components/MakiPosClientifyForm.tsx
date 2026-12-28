@@ -10,15 +10,17 @@ html,
 body {
   margin: 0 !important;
   padding: 0 !important;
+  width: 100% !important;
   background: transparent !important;
   color: #003B2A !important;
-  overflow: hidden !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
   height: auto !important;
   min-height: 0 !important;
 }
 
-#clientify-root,
-#clientify-root [id^="_form_embedformselectorc"],
+#clientify-measure,
+#clientify-measure [id^="_form_embedformselectorc"],
 form,
 .form-group,
 .field-wrapper,
@@ -34,7 +36,7 @@ form,
   width: 100% !important;
 }
 
-#clientify-root form,
+#clientify-measure form,
 form {
   padding: 0 0 8px 0 !important;
   margin: 0 !important;
@@ -47,7 +49,7 @@ form {
 }
 
 label,
-#clientify-root label,
+#clientify-measure label,
 form label {
   color: #003B2A !important;
   font-weight: 700 !important;
@@ -61,9 +63,9 @@ form label {
 input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
 select,
 textarea,
-#clientify-root input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
-#clientify-root select,
-#clientify-root textarea {
+#clientify-measure input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+#clientify-measure select,
+#clientify-measure textarea {
   width: 100% !important;
   height: 42px !important;
   background: #FFFFFF !important;
@@ -79,7 +81,7 @@ textarea,
 }
 
 textarea,
-#clientify-root textarea {
+#clientify-measure textarea {
   height: auto !important;
   min-height: 84px !important;
 }
@@ -87,9 +89,9 @@ textarea,
 input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):focus,
 select:focus,
 textarea:focus,
-#clientify-root input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):focus,
-#clientify-root select:focus,
-#clientify-root textarea:focus {
+#clientify-measure input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):focus,
+#clientify-measure select:focus,
+#clientify-measure textarea:focus {
   border-color: #003B2A !important;
   box-shadow: 0 0 0 3px rgba(187, 244, 59, 0.45) !important;
   outline: none !important;
@@ -107,8 +109,8 @@ textarea::placeholder {
 
 .iti input,
 .iti input[type="tel"],
-#clientify-root .iti input,
-#clientify-root .iti input[type="tel"] {
+#clientify-measure .iti input,
+#clientify-measure .iti input[type="tel"] {
   padding-left: 52px !important;
 }
 
@@ -136,11 +138,11 @@ input[type="submit"],
 button.btn,
 .btn-primary,
 form button:not(.iti__selected-flag):not([class*="iti__"]),
-#clientify-root button[type="submit"],
-#clientify-root input[type="submit"],
-#clientify-root button.btn,
-#clientify-root .btn-primary,
-#clientify-root form button:not(.iti__selected-flag):not([class*="iti__"]) {
+#clientify-measure button[type="submit"],
+#clientify-measure input[type="submit"],
+#clientify-measure button.btn,
+#clientify-measure .btn-primary,
+#clientify-measure form button:not(.iti__selected-flag):not([class*="iti__"]) {
   width: 100% !important;
   max-width: 100% !important;
   height: 46px !important;
@@ -169,11 +171,11 @@ input[type="submit"]:hover,
 button.btn:hover,
 .btn-primary:hover,
 form button:not(.iti__selected-flag):not([class*="iti__"]):hover,
-#clientify-root button[type="submit"]:hover,
-#clientify-root input[type="submit"]:hover,
-#clientify-root button.btn:hover,
-#clientify-root .btn-primary:hover,
-#clientify-root form button:not(.iti__selected-flag):not([class*="iti__"]):hover {
+#clientify-measure button[type="submit"]:hover,
+#clientify-measure input[type="submit"]:hover,
+#clientify-measure button.btn:hover,
+#clientify-measure .btn-primary:hover,
+#clientify-measure form button:not(.iti__selected-flag):not([class*="iti__"]):hover {
   background: #004E38 !important;
   background-color: #004E38 !important;
   transform: translateY(-1px) !important;
@@ -259,12 +261,23 @@ const CLIENTIFY_311924_SRCDOC = `<!DOCTYPE html>
     <style id="maki-pos-theme-override">${MAKI_POS_OVERRIDE_CSS}</style>
   </head>
   <body>
-    <div id="clientify-root"><script type="text/javascript" src="https://api.clientify.net/web-marketing/superforms/script/311924.js"></script></div>
+    <div id="clientify-measure" style="display: flow-root; width: 100%; padding-bottom: 20px;">
+      <script type="text/javascript" src="https://api.clientify.net/web-marketing/superforms/script/311924.js"></script>
+    </div>
     <script>
       (function () {
+        var FORM_ID = '311924';
         var STYLE_ID = 'maki-pos-theme-override';
         var overrideCss = ${JSON.stringify(MAKI_POS_OVERRIDE_CSS)};
         var lastHeight = 0;
+        var isRestyling = false;
+        var syncScheduled = false;
+
+        function setIfChanged(el, prop, val) {
+          if (el.style.getPropertyValue(prop) !== val || el.style.getPropertyPriority(prop) !== 'important') {
+            el.style.setProperty(prop, val, 'important');
+          }
+        }
 
         function ensureStyleInRoot(container) {
           if (!container) return;
@@ -303,84 +316,100 @@ const CLIENTIFY_311924_SRCDOC = `<!DOCTYPE html>
             ) {
               continue;
             }
-            btn.style.setProperty('width', '100%', 'important');
-            btn.style.setProperty('height', '46px', 'important');
-            btn.style.setProperty('background', '#003B2A', 'important');
-            btn.style.setProperty('background-color', '#003B2A', 'important');
-            btn.style.setProperty('color', '#BBF43B', 'important');
-            btn.style.setProperty('border-radius', '9999px', 'important');
-            btn.style.setProperty('font-family', "'Outfit', 'Mulish', sans-serif", 'important');
-            btn.style.setProperty('font-weight', '700', 'important');
-            btn.style.setProperty('font-size', '15px', 'important');
-            btn.style.setProperty('border', 'none', 'important');
+            setIfChanged(btn, 'width', '100%');
+            setIfChanged(btn, 'height', '46px');
+            setIfChanged(btn, 'background', '#003B2A');
+            setIfChanged(btn, 'background-color', '#003B2A');
+            setIfChanged(btn, 'color', '#BBF43B');
+            setIfChanged(btn, 'border-radius', '9999px');
+            setIfChanged(btn, 'font-family', "'Outfit', 'Mulish', sans-serif");
+            setIfChanged(btn, 'font-weight', '700');
+            setIfChanged(btn, 'font-size', '15px');
+            setIfChanged(btn, 'border', 'none');
           }
 
           var inputs = scope.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input:not([type]), select');
           for (var j = 0; j < inputs.length; j++) {
             var inp = inputs[j];
             if (!inp) continue;
-            inp.style.setProperty('border-radius', '12px', 'important');
-            inp.style.setProperty('height', '42px', 'important');
-            inp.style.setProperty('border', '1.5px solid rgba(0, 59, 42, 0.16)', 'important');
+            setIfChanged(inp, 'border-radius', '12px');
+            setIfChanged(inp, 'height', '42px');
+            setIfChanged(inp, 'border', '1.5px solid rgba(0, 59, 42, 0.16)');
             if (inp.closest && inp.closest('.iti')) {
-              inp.style.setProperty('padding-left', '52px', 'important');
+              setIfChanged(inp, 'padding-left', '52px');
             }
           }
         }
 
-        function findInnerForm(roots) {
-          for (var i = 0; i < roots.length; i++) {
-            var form = roots[i].querySelector('form');
-            if (form) return form;
+        function measureAndPost() {
+          var measureEl = document.getElementById('clientify-measure');
+          if (!measureEl) return;
+          var newHeight = Math.ceil(measureEl.offsetHeight);
+          if (newHeight > 60 && Math.abs(newHeight - lastHeight) > 4) {
+            lastHeight = newHeight;
+            window.parent.postMessage({ type: 'clientify-height', formId: FORM_ID, height: newHeight }, '*');
           }
-          return null;
         }
 
         function syncForm() {
-          ensureStyleInRoot(document.head);
-          var roots = collectRoots(document, []);
-          for (var i = 0; i < roots.length; i++) {
-            restyleRoot(roots[i]);
-          }
-
-          var form = findInnerForm(roots);
-          var rootEl = document.getElementById('clientify-root');
-          var measureEl = form || rootEl;
-          if (!measureEl) return;
-
-          var rect = measureEl.getBoundingClientRect();
-          var scrollH = Math.max(
-            Math.ceil(rect.height),
-            document.body ? document.body.scrollHeight : 0,
-            rootEl ? rootEl.scrollHeight : 0
-          );
-
-          if (scrollH > 80) {
-            var clamped = Math.max(400, Math.min(scrollH + 10, 480));
-            if (Math.abs(clamped - lastHeight) > 2) {
-              lastHeight = clamped;
-              window.parent.postMessage({ type: 'clientify-maki-pos-height', height: clamped }, '*');
+          if (isRestyling) return;
+          isRestyling = true;
+          try {
+            ensureStyleInRoot(document.head);
+            var roots = collectRoots(document, []);
+            for (var i = 0; i < roots.length; i++) {
+              restyleRoot(roots[i]);
             }
+          } finally {
+            isRestyling = false;
           }
+          measureAndPost();
         }
 
-        syncForm();
-        window.addEventListener('load', syncForm);
+        function scheduleSync() {
+          if (syncScheduled) return;
+          syncScheduled = true;
+          window.requestAnimationFrame(function () {
+            syncScheduled = false;
+            syncForm();
+          });
+        }
 
-        if (typeof ResizeObserver !== 'undefined') {
+        var measureContainer = document.getElementById('clientify-measure');
+
+        if (measureContainer && typeof ResizeObserver !== 'undefined') {
           try {
             var ro = new ResizeObserver(function () {
-              syncForm();
+              measureAndPost();
             });
-            ro.observe(document.body);
+            ro.observe(measureContainer);
           } catch (_) {}
         }
+
+        if (measureContainer && typeof MutationObserver !== 'undefined') {
+          try {
+            var mo = new MutationObserver(function () {
+              if (!isRestyling) {
+                scheduleSync();
+              }
+            });
+            mo.observe(measureContainer, { childList: true, subtree: true, attributes: true });
+          } catch (_) {}
+        }
+
+        window.addEventListener('resize', measureAndPost);
+        document.addEventListener('click', function () {
+          window.setTimeout(syncForm, 150);
+        });
+        window.addEventListener('load', syncForm);
+
+        syncForm();
 
         var elapsed = 0;
         var intervalId = window.setInterval(function () {
           elapsed += 250;
           syncForm();
-          if (elapsed >= 6000) {
+          if (elapsed >= 5000) {
             window.clearInterval(intervalId);
           }
         }, 250);
@@ -390,20 +419,27 @@ const CLIENTIFY_311924_SRCDOC = `<!DOCTYPE html>
 </html>`;
 
 export function MakiPosClientifyForm() {
-  const [iframeHeight, setIframeHeight] = useState(430);
+  const [iframeHeight, setIframeHeight] = useState<number>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 520 : 480
+  );
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
       const data = event.data;
-      if (!data || typeof data !== 'object' || data.type !== 'clientify-maki-pos-height') {
+      if (
+        !data ||
+        typeof data !== 'object' ||
+        data.type !== 'clientify-height' ||
+        data.formId !== '311924'
+      ) {
         return;
       }
       const rawHeight = Number(data.height);
       if (!Number.isFinite(rawHeight) || rawHeight <= 0) {
         return;
       }
-      const nextHeight = Math.max(400, Math.min(Math.ceil(rawHeight), 480));
+      const nextHeight = Math.max(440, Math.min(Math.ceil(rawHeight) + 16, 950));
       setIframeHeight(nextHeight);
       setIsLoaded(true);
     };
@@ -421,12 +457,12 @@ export function MakiPosClientifyForm() {
   }, []);
 
   return (
-    <div className="relative w-full overflow-hidden bg-[#F4F9F5] border border-[#003B2A]/12 rounded-[24px] p-5 sm:p-6 shadow-sm">
+    <div className="relative w-full rounded-[24px] p-4 sm:p-6 md:p-7 bg-[#F4F9F5] border border-[#003B2A]/12 shadow-sm">
       {!isLoaded && (
         <div
           role="status"
           aria-live="polite"
-          className="absolute inset-0 z-10 bg-[#F4F9F5]/95 backdrop-blur-[1px] flex flex-col items-center justify-center gap-4 p-5 sm:p-6"
+          className="absolute inset-0 z-10 rounded-[24px] bg-[#F4F9F5]/95 backdrop-blur-[1px] flex flex-col items-center justify-center gap-4 p-4 sm:p-6 md:p-7"
         >
           <div className="w-full max-w-md space-y-3 opacity-60" aria-hidden="true">
             <div className="h-[42px] rounded-[12px] bg-[#003B2A]/8 animate-pulse" />
@@ -452,7 +488,6 @@ export function MakiPosClientifyForm() {
         title="Formulario de solicitud de demo Maki Pos"
         className="w-full border-0 bg-transparent block transition-[height] duration-200"
         style={{ height: `${iframeHeight}px` }}
-        scrolling="no"
       />
     </div>
   );
