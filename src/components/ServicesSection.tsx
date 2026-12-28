@@ -9,6 +9,7 @@ interface ServicesSectionProps {
   onSelectPlan: (planName: string) => void;
   onSelectPlanCategory?: (category: PlanCategory) => void;
   onNavigateMakiPos?: () => void;
+  onNavigateMakiVendor?: () => void;
 }
 
 function getPrefersReducedMotion(): boolean {
@@ -32,6 +33,7 @@ export function ServicesSection({
   onSelectPlan,
   onSelectPlanCategory,
   onNavigateMakiPos,
+  onNavigateMakiVendor,
 }: ServicesSectionProps) {
   const [activeKey, setActiveKey] = useState<ServiceTabKey>('pos');
   const [direction, setDirection] = useState<'right' | 'left'>('right');
@@ -189,6 +191,11 @@ export function ServicesSection({
     if (currentService.key === 'pos' && onNavigateMakiPos) {
       event.preventDefault();
       onNavigateMakiPos();
+      return;
+    }
+    if (currentService.key === 'vendor' && onNavigateMakiVendor) {
+      event.preventDefault();
+      onNavigateMakiVendor();
       return;
     }
     const { planCategory, preselectValue } = currentService.rightCard;
@@ -551,7 +558,13 @@ export function ServicesSection({
                   </h3>
 
                   <a
-                    href={currentService.key === 'pos' && onNavigateMakiPos ? '#/maki-pos' : currentService.rightCard.ctaHref}
+                    href={
+                      currentService.key === 'pos' && onNavigateMakiPos
+                        ? '#/maki-pos'
+                        : currentService.key === 'vendor' && onNavigateMakiVendor
+                          ? '#/maki-vendor'
+                          : currentService.rightCard.ctaHref
+                    }
                     onClick={handleRightCardCta}
                     className="btn-sheen min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-forest-deep font-label text-label-lg font-bold whitespace-nowrap shrink-0 transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.03] active:scale-[0.98]"
                     style={{

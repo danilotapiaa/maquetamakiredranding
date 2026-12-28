@@ -4,7 +4,7 @@ import { useScrollProgress } from '../hooks/useScrollProgress';
 
 interface NavbarProps {
   onOpenLogin: () => void;
-  currentRoute?: 'home' | 'maki-pos';
+  currentRoute?: 'home' | 'maki-pos' | 'maki-vendor';
   onNavigateHome?: (sectionId?: string) => void;
 }
 
@@ -26,7 +26,7 @@ export function Navbar({
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { progress, isScrolled, activeSection, setActiveSection } = useScrollProgress(NAV_IDS, 24);
-  const effectiveActiveSection = currentRoute === 'maki-pos' ? 'servicios' : activeSection;
+  const effectiveActiveSection = currentRoute !== 'home' ? 'servicios' : activeSection;
 
   const navContainerRef = useRef<HTMLElement | null>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
@@ -68,9 +68,10 @@ export function Navbar({
 
   const handleDemoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     setMobileMenuOpen(false);
-    if (currentRoute === 'maki-pos') {
+    if (currentRoute === 'maki-pos' || currentRoute === 'maki-vendor') {
       event.preventDefault();
-      const target = document.getElementById('demo-maki-pos');
+      const targetId = currentRoute === 'maki-pos' ? 'demo-maki-pos' : 'demo-maki-vendor';
+      const target = document.getElementById(targetId);
       if (target) {
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const top = target.getBoundingClientRect().top + window.scrollY - 64;
@@ -84,7 +85,12 @@ export function Navbar({
     }
   };
 
-  const demoHref = currentRoute === 'maki-pos' ? '#demo-maki-pos' : '#contacto';
+  const demoHref =
+    currentRoute === 'maki-pos'
+      ? '#demo-maki-pos'
+      : currentRoute === 'maki-vendor'
+        ? '#demo-maki-vendor'
+        : '#contacto';
 
   return (
     <header

@@ -13,8 +13,9 @@ import { PromoWorkshopSection } from './components/PromoWorkshopSection';
 import { ServicesSection } from './components/ServicesSection';
 import { PLAN_OPTIONS, PlanCategory } from './data/makiData';
 import { MakiPosPage } from './pages/MakiPosPage';
+import { MakiVendorPage } from './pages/MakiVendorPage';
 
-type AppRoute = 'home' | 'maki-pos';
+type AppRoute = 'home' | 'maki-pos' | 'maki-vendor';
 
 function parseRouteFromHash(hash: string): AppRoute {
   const normalized = hash.replace(/^#/, '').trim().toLowerCase();
@@ -24,6 +25,13 @@ function parseRouteFromHash(hash: string): AppRoute {
     normalized.startsWith('/maki-pos?')
   ) {
     return 'maki-pos';
+  }
+  if (
+    normalized === '/maki-vendor' ||
+    normalized.startsWith('/maki-vendor/') ||
+    normalized.startsWith('/maki-vendor?')
+  ) {
+    return 'maki-vendor';
   }
   return 'home';
 }
@@ -84,6 +92,19 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, []);
 
+  const navigateToMakiVendor = useCallback(() => {
+    pendingHomeSectionRef.current = null;
+    setRoute('maki-vendor');
+    try {
+      if (window.location.hash !== '#/maki-vendor') {
+        window.location.hash = '#/maki-vendor';
+      }
+    } catch {
+      // Ignore hash restrictions in sandboxed iframes
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
   const navigateToHome = useCallback(
     (sectionId?: string) => {
       const targetSection = sectionId ?? 'inicio';
@@ -117,7 +138,7 @@ export default function App() {
     const handleHashChange = () => {
       const nextRoute = parseRouteFromHash(window.location.hash);
       setRoute((prevRoute) => {
-        if (nextRoute === 'maki-pos' && prevRoute !== 'maki-pos') {
+        if (nextRoute !== 'home' && prevRoute !== nextRoute) {
           window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
         }
         return nextRoute;
@@ -196,6 +217,8 @@ export default function App() {
       <main>
         {route === 'maki-pos' ? (
           <MakiPosPage onNavigateHome={navigateToHome} />
+        ) : route === 'maki-vendor' ? (
+          <MakiVendorPage onNavigateHome={navigateToHome} />
         ) : (
           <>
             <HeroSection />
@@ -204,6 +227,7 @@ export default function App() {
               onSelectPlan={handleSelectPlan}
               onSelectPlanCategory={handleSelectPlanCategory}
               onNavigateMakiPos={navigateToMakiPos}
+              onNavigateMakiVendor={navigateToMakiVendor}
             />
             <PromoHardwareSection onSelectPlan={handleSelectPlan} />
             <AboutSection />

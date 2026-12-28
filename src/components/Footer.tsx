@@ -3,7 +3,7 @@ import { MakiLogo } from './MakiLogo';
 interface FooterProps {
   onOpenPrivacy: () => void;
   onOpenTerms: () => void;
-  currentRoute?: 'home' | 'maki-pos';
+  currentRoute?: 'home' | 'maki-pos' | 'maki-vendor';
   onNavigateHome?: (sectionId?: string) => void;
 }
 
