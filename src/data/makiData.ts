@@ -177,6 +177,7 @@ export const IMAGES = {
   promoHardwareMerchant: 'assets/aistudio/promo-kit-hardware.jpg',
   aboutIsometricHub: 'assets/aistudio/nosotros-ecosistema.jpg',
   promoWorkshopMerchant: 'assets/aistudio/promo-taller-virtual.jpg',
+  promoLumoraAi: 'assets/aistudio/promo-lumora-ia.jpg',
 };
 
 export const FALLBACK_IMAGES = {
@@ -192,6 +193,8 @@ export const FALLBACK_IMAGES = {
     'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1200&q=85',
   promoWorkshopMerchant:
     'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=85',
+  promoLumoraAi:
+    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
   ecoPos:
     'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=1200&q=85',
   ecoVendor:
