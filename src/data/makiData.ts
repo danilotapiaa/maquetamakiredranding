@@ -882,17 +882,32 @@ export const INTEGRATIONS: IntegrationItem[] = [
     desc: 'Facturación electrónica e importación de documentos',
   },
   {
-    slug: 'deuna',
+    slug: 'fenix',
     logos: [
       {
-        src: 'https://www.deuna.ec/_astro/logo-deuna-new.NKgWk8TW.svg',
-        alt: 'Logo oficial de Deuna, Banco Pichincha',
-        className: 'h-6 w-auto max-w-[110px] object-contain',
-        fallbackLabel: 'Deuna',
+        src: 'https://fenixcorp.fenixerp.com/web/image/website/1/logo/ADS%20SOFTWARE%20CIA.%20LTDA?unique=b9ed220',
+        alt: 'Logo oficial de FENIX',
+        className: 'h-7 w-auto max-w-[120px] object-contain',
+        fallbackLabel: 'FENIX',
       },
     ],
-    title: 'Deuna, Banco Pichincha',
-    desc: 'Cobra con Deuna directo desde tu caja',
+    title: 'FENIX',
+    desc: 'Integra tus ventas Maki con tu contabilidad',
+  },
+  {
+    slug: 'fenix-erp-odoo',
+    badgeContainerClass:
+      'bg-white px-4 h-12 rounded-full shadow-sm inline-flex items-center justify-center w-fit',
+    logos: [
+      {
+        src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Odoo_logo.svg',
+        alt: 'Odoo',
+        className: 'max-h-7 w-auto object-contain',
+        fallbackLabel: 'Odoo',
+      },
+    ],
+    title: 'FENIX ERP Odoo',
+    desc: 'Sincroniza tus ventas, inventario y facturación con FENIX ERP y Odoo',
   },
   {
     slug: 'whatsapp',
@@ -914,34 +929,6 @@ export const INTEGRATIONS: IntegrationItem[] = [
     ],
     title: 'WhatsApp',
     desc: 'Envía comprobantes y recibe pedidos de tus clientes',
-  },
-  {
-    slug: 'fenix',
-    logos: [
-      {
-        src: 'https://fenixcorp.fenixerp.com/web/image/website/1/logo/ADS%20SOFTWARE%20CIA.%20LTDA?unique=b9ed220',
-        alt: 'Logo oficial de FENIX',
-        className: 'h-7 w-auto max-w-[120px] object-contain',
-        fallbackLabel: 'FENIX',
-      },
-    ],
-    title: 'FENIX',
-    desc: 'Integra tus ventas Maki con tu contabilidad',
-  },
-  {
-    slug: 'hardware-pos',
-    badgeContainerClass:
-      'bg-white px-4 h-12 rounded-full shadow-sm inline-flex items-center justify-center w-fit',
-    logos: [
-      {
-        src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlQ-2B8sOoDkThhVZGgQQXjii_VbBWFp3h9G2ebTAWmASRk-ze0X3_zBo&s=10',
-        alt: 'iMin Mobile Pos',
-        className: 'max-h-8 max-w-[130px] w-auto object-contain',
-        fallbackLabel: 'iMin Mobile Pos',
-      },
-    ],
-    title: 'Hardware Pos',
-    desc: 'iMin, impresoras térmicas, lectores, cajón y balanza',
   },
   {
     slug: 'wallet',
@@ -989,19 +976,32 @@ export const INTEGRATIONS: IntegrationItem[] = [
     desc: 'Gestiona tu negocio desde iPhone y iPad',
   },
   {
-    slug: 'fenix-erp-odoo',
+    slug: 'hardware-pos',
     badgeContainerClass:
       'bg-white px-4 h-12 rounded-full shadow-sm inline-flex items-center justify-center w-fit',
     logos: [
       {
-        src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Odoo_logo.svg',
-        alt: 'Odoo',
-        className: 'max-h-7 w-auto object-contain',
-        fallbackLabel: 'Odoo',
+        src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlQ-2B8sOoDkThhVZGgQQXjii_VbBWFp3h9G2ebTAWmASRk-ze0X3_zBo&s=10',
+        alt: 'iMin Mobile Pos',
+        className: 'max-h-8 max-w-[130px] w-auto object-contain',
+        fallbackLabel: 'iMin Mobile Pos',
       },
     ],
-    title: 'FENIX ERP Odoo',
-    desc: 'Sincroniza tus ventas, inventario y facturación con FENIX ERP y Odoo',
+    title: 'Hardware Pos',
+    desc: 'iMin, impresoras térmicas, lectores, cajón y balanza',
+  },
+  {
+    slug: 'deuna',
+    logos: [
+      {
+        src: 'https://www.deuna.ec/_astro/logo-deuna-new.NKgWk8TW.svg',
+        alt: 'Logo oficial de Deuna, Banco Pichincha',
+        className: 'h-6 w-auto max-w-[110px] object-contain',
+        fallbackLabel: 'Deuna',
+      },
+    ],
+    title: 'Deuna, Banco Pichincha',
+    desc: 'Cobra con Deuna directo desde tu caja',
   },
   {
     slug: 'datafast',
