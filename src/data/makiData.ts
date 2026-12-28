@@ -170,43 +170,30 @@ const ASSET_BASE = (() => {
 })();
 
 export const IMAGES = {
-  heroMerchantPos: 'assets/aistudio/hero-pos-sri.jpg',
-  heroRestaurants: 'assets/aistudio/hero-restaurantes.jpg',
-  heroEcosystemIso: 'assets/aistudio/hero-omnicanal.jpg',
-  heroFenixCloud: 'assets/aistudio/hero-fenix-cloud.jpg',
-  promoHardwareMerchant: 'assets/aistudio/promo-kit-hardware.jpg',
-  aboutIsometricHub: 'assets/aistudio/nosotros-ecosistema.jpg',
-  promoWorkshopMerchant: 'assets/aistudio/promo-taller-virtual.jpg',
-  promoLumoraAi: 'assets/aistudio/promo-lumora-ia.jpg',
+  heroMerchantPos: 'assets/aistudio/01_hero_factura_sin_internet_6be21a80.jpg',
+  heroRestaurants: 'assets/aistudio/02_hero_comandas_mesas_cocina_MOCKUP_1cc493fe.jpg',
+  heroEcosystemIso: 'assets/aistudio/03_hero_pos_app_ecommerce_853afaa3.jpg',
+  heroFenixCloud: 'assets/aistudio/04_hero_integrado_fenix_MOCKUP_94b21c6e.jpg',
+  promoHardwareMerchant: 'assets/aistudio/fidelizacion_cashback_sellos_MOCKUP_d12cfbbf.jpg',
+  aboutIsometricHub: 'assets/aistudio/galeria_equipos_crecimiento_1134ef25.jpg',
+  promoWorkshopMerchant: 'assets/aistudio/implementacion_acompanamiento_6caf946a.jpg',
+  promoLumoraAi: 'assets/aistudio/lumora_ia_MOCKUP_53321f82.jpg',
 };
 
 export const FALLBACK_IMAGES = {
-  heroMerchantPos:
-    'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=85',
-  heroRestaurants:
-    'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=85',
-  heroEcosystemIso:
-    'https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1400&q=85',
-  heroFenixCloud:
-    'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=85',
-  promoHardwareMerchant:
-    'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1200&q=85',
-  promoWorkshopMerchant:
-    'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=85',
-  promoLumoraAi:
-    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
-  ecoPos:
-    'https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?auto=format&fit=crop&w=1200&q=85',
-  ecoVendor:
-    'https://images.unsplash.com/photo-1556740758-90de374c12ad?auto=format&fit=crop&w=1200&q=85',
-  ecoContable:
-    'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85',
-  ecoApp:
-    'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=85',
-  ecoDelivery:
-    'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=1200&q=85',
-  ecoReseller:
-    'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=85',
+  heroMerchantPos: `${ASSET_BASE}assets/aistudio/01_hero_factura_sin_internet_6be21a80.jpg`,
+  heroRestaurants: `${ASSET_BASE}assets/aistudio/02_hero_comandas_mesas_cocina_MOCKUP_1cc493fe.jpg`,
+  heroEcosystemIso: `${ASSET_BASE}assets/aistudio/03_hero_pos_app_ecommerce_853afaa3.jpg`,
+  heroFenixCloud: `${ASSET_BASE}assets/aistudio/04_hero_integrado_fenix_MOCKUP_94b21c6e.jpg`,
+  promoHardwareMerchant: `${ASSET_BASE}assets/aistudio/fidelizacion_cashback_sellos_MOCKUP_d12cfbbf.jpg`,
+  promoWorkshopMerchant: `${ASSET_BASE}assets/aistudio/implementacion_acompanamiento_6caf946a.jpg`,
+  promoLumoraAi: `${ASSET_BASE}assets/aistudio/lumora_ia_MOCKUP_53321f82.jpg`,
+  ecoPos: `${ASSET_BASE}assets/aistudio/eco_maki_pos_MOCKUP_6365684b.jpg`,
+  ecoVendor: `${ASSET_BASE}assets/aistudio/eco_maki_vendor_4b58689d.jpg`,
+  ecoContable: `${ASSET_BASE}assets/aistudio/eco_maki_contable_MOCKUP_0749f8ab.jpg`,
+  ecoApp: `${ASSET_BASE}assets/aistudio/eco_maki_app_c9ce601f.jpg`,
+  ecoDelivery: `${ASSET_BASE}assets/aistudio/eco_maki_delivery_MOCKUP_bd076b85.jpg`,
+  ecoReseller: `${ASSET_BASE}assets/aistudio/eco_maki_reseller_aa9c0fe7.jpg`,
 };
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -238,7 +225,7 @@ export const HERO_SLIDES: HeroSlide[] = [
       'Toma pedidos en mesa, envía comandas a cocina, divide cuentas y cobra con efectivo, tarjeta, transferencia o Deuna.',
     img: IMAGES.heroRestaurants,
     fallbackImg: FALLBACK_IMAGES.heroRestaurants,
-    imgPositionClass: 'object-[50%_25%]',
+    imgPositionClass: 'object-contain object-center bg-[#F4FAF5]',
     alt: 'Mapa de mesas, comandas y monitor de cocina Maki Restaurante',
     chip1Icon: 'restaurant',
     chip1Label: 'MONITOR COCINA',
@@ -255,7 +242,7 @@ export const HERO_SLIDES: HeroSlide[] = [
       'Tu caja, tu tienda online y tu app de pedidos con tu marca trabajan con el mismo inventario, precios y reportes.',
     img: IMAGES.heroEcosystemIso,
     fallbackImg: FALLBACK_IMAGES.heroEcosystemIso,
-    imgPositionClass: 'object-[50%_22%]',
+    imgPositionClass: 'object-[50%_20%]',
     alt: 'Ecosistema Maki conectando caja Pos, contabilidad, tienda online y app de pedidos',
     chip1Icon: 'cloud_done',
     chip1Label: 'EN LA NUBE',
@@ -272,7 +259,7 @@ export const HERO_SLIDES: HeroSlide[] = [
       'Si ya usas FENIX, conecta punto de venta, restaurante, ventas en ruta y app de pedidos con tu contabilidad.',
     img: IMAGES.heroFenixCloud,
     fallbackImg: FALLBACK_IMAGES.heroFenixCloud,
-    imgPositionClass: 'object-[50%_20%]',
+    imgPositionClass: 'object-contain object-center bg-[#F4FAF5]',
     alt: 'Integración de Maki con FENIX para conectar ventas móviles y contabilidad en Ecuador y Perú',
     chip1Icon: 'hub',
     chip1Label: 'INTEGRACIÓN',
@@ -417,10 +404,10 @@ export const SERVICES: ServiceItem[] = [
       },
     ],
     rightCard: {
-      imageSrc: `${ASSET_BASE}assets/ecosystem/pos.jpg`,
+      imageSrc: `${ASSET_BASE}assets/aistudio/eco_maki_pos_MOCKUP_6365684b.jpg`,
       fallbackImageSrc: FALLBACK_IMAGES.ecoPos,
       imageAlt: 'Punto de venta Maki Pos operando en caja comercial',
-      imagePositionClass: 'object-center',
+      imagePositionClass: 'object-cover object-center',
       headline: 'Maki Pos crece contigo y te da el control de tu negocio.',
       ctaLabel: 'Explorar planes Pos',
       ctaHref: '#planes',
@@ -453,7 +440,7 @@ export const SERVICES: ServiceItem[] = [
       },
     ],
     rightCard: {
-      imageSrc: `${ASSET_BASE}assets/ecosystem/vendor.jpg`,
+      imageSrc: `${ASSET_BASE}assets/aistudio/eco_maki_vendor_4b58689d.jpg`,
       fallbackImageSrc: FALLBACK_IMAGES.ecoVendor,
       imageAlt: 'Vendedor tomando pedidos móviles en ruta con Maki Vendor',
       imagePositionClass: 'object-[50%_20%]',
@@ -490,10 +477,10 @@ export const SERVICES: ServiceItem[] = [
       },
     ],
     rightCard: {
-      imageSrc: `${ASSET_BASE}assets/ecosystem/contable.jpg`,
+      imageSrc: `${ASSET_BASE}assets/aistudio/eco_maki_contable_MOCKUP_0749f8ab.jpg`,
       fallbackImageSrc: FALLBACK_IMAGES.ecoContable,
       imageAlt: 'Gestión financiera y contabilidad multiempresa con Maki Contable',
-      imagePositionClass: 'object-center',
+      imagePositionClass: 'object-cover object-center',
       headline: 'Maki Contable ordena tus finanzas y conecta tu operación.',
       ctaLabel: 'Conocer Maki Contable',
       ctaHref: '#contacto',
@@ -526,7 +513,7 @@ export const SERVICES: ServiceItem[] = [
       },
     ],
     rightCard: {
-      imageSrc: `${ASSET_BASE}assets/ecosystem/app.jpg`,
+      imageSrc: `${ASSET_BASE}assets/aistudio/eco_maki_app_c9ce601f.jpg`,
       fallbackImageSrc: FALLBACK_IMAGES.ecoApp,
       imageAlt: 'Pedidos desde celular con Maki App y tienda online marca blanca',
       imagePositionClass: 'object-center',
@@ -562,10 +549,10 @@ export const SERVICES: ServiceItem[] = [
       },
     ],
     rightCard: {
-      imageSrc: `${ASSET_BASE}assets/ecosystem/delivery.jpg`,
+      imageSrc: `${ASSET_BASE}assets/aistudio/eco_maki_delivery_MOCKUP_bd076b85.jpg`,
       fallbackImageSrc: FALLBACK_IMAGES.ecoDelivery,
       imageAlt: 'Repartidor y control de entregas a domicilio con Maki Delivery',
-      imagePositionClass: 'object-center',
+      imagePositionClass: 'object-cover object-center',
       headline: 'Maki Delivery controla cada envío y motorizado en vivo.',
       ctaLabel: 'Activar Maki Delivery',
       ctaHref: '#contacto',
@@ -592,7 +579,7 @@ export const SERVICES: ServiceItem[] = [
       ],
     },
     rightCard: {
-      imageSrc: `${ASSET_BASE}assets/ecosystem/reseller.jpg`,
+      imageSrc: `${ASSET_BASE}assets/aistudio/eco_maki_reseller_aa9c0fe7.jpg`,
       fallbackImageSrc: FALLBACK_IMAGES.ecoReseller,
       imageAlt: 'Alianza comercial de distribuidores autorizados Maki Reseller',
       imagePositionClass: 'object-[50%_20%]',
@@ -789,36 +776,32 @@ export const PROMO2_SLIDES: Promo2Slide[] = [
 export const FIDELIZACION_SLIDES: FidelizacionSlide[] = [
   {
     id: 0,
-    src: `${ASSET_BASE}assets/fidelizacion/slide-1.jpg`,
-    fallbackSrc:
-      'https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=1000&q=85',
-    alt: 'Cliente pagando sin contacto con su billetera digital en caja con Maki',
-    positionClass: 'object-center',
+    src: `${ASSET_BASE}assets/aistudio/fidelizacion_cashback_sellos_MOCKUP_d12cfbbf.jpg`,
+    fallbackSrc: `${ASSET_BASE}assets/aistudio/fidelizacion_cashback_sellos_MOCKUP_d12cfbbf.jpg`,
+    alt: 'Tarjeta digital de cashback y sellos en Apple Wallet y Google Wallet con Maki',
+    positionClass: 'object-cover object-center',
     pills: { topLeft: 'OPTIMIZA', topRight: 'CRECE', bottomRight: 'GESTIONA' },
   },
   {
     id: 1,
-    src: `${ASSET_BASE}assets/fidelizacion/slide-2.jpg`,
-    fallbackSrc:
-      'https://images.unsplash.com/photo-1556742208-999815fca738?auto=format&fit=crop&w=1000&q=85',
+    src: `${ASSET_BASE}assets/aistudio/fidelizacion_cashback_sellos_60ecf6b6.jpg`,
+    fallbackSrc: `${ASSET_BASE}assets/aistudio/fidelizacion_cashback_sellos_60ecf6b6.jpg`,
     alt: 'Escaneo de código QR en tienda para acumular cashback y sellos digitales',
-    positionClass: 'object-[50%_25%]',
+    positionClass: 'object-[50%_20%]',
     pills: { topLeft: 'FIDELIZA', topRight: 'PREMIA', bottomRight: 'CONECTA' },
   },
   {
     id: 2,
-    src: `${ASSET_BASE}assets/fidelizacion/slide-3.jpg`,
-    fallbackSrc:
-      'https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1000&q=85',
-    alt: 'Cliente frecuente sonriendo en caja al canjear beneficios de fidelización',
-    positionClass: 'object-[50%_18%]',
+    src: `${ASSET_BASE}assets/aistudio/galeria_cafeterias_e51c2fa2.jpg`,
+    fallbackSrc: `${ASSET_BASE}assets/aistudio/galeria_cafeterias_e51c2fa2.jpg`,
+    alt: 'Cliente frecuente sonriendo en cafetería al canjear beneficios de fidelización',
+    positionClass: 'object-[50%_20%]',
     pills: { topLeft: 'CASHBACK', topRight: 'SELLOS', bottomRight: 'CUPONES' },
   },
   {
     id: 3,
-    src: `${ASSET_BASE}assets/fidelizacion/slide-4.jpg`,
-    fallbackSrc:
-      'https://images.unsplash.com/photo-1556740772-1a741367b93e?auto=format&fit=crop&w=1000&q=85',
+    src: `${ASSET_BASE}assets/aistudio/03_hero_pos_app_ecommerce_853afaa3.jpg`,
+    fallbackSrc: `${ASSET_BASE}assets/aistudio/03_hero_pos_app_ecommerce_853afaa3.jpg`,
     alt: 'Experiencia de recompensas y tarjetas digitales en comercio local',
     positionClass: 'object-[50%_20%]',
     pills: { topLeft: 'ESCANEA', topRight: 'ACUMULA', bottomRight: 'VUELVE' },
@@ -829,65 +812,58 @@ export const COMMUNITY_PHOTOS: CommunityPhotoItem[] = [
   {
     id: 'cafeterias',
     caption: 'Cafeterías',
-    src: `${ASSET_BASE}assets/comunidad/cafeterias.jpg`,
-    fallbackSrc:
-      'https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=640&q=80',
+    src: `${ASSET_BASE}assets/aistudio/galeria_cafeterias_e51c2fa2.jpg`,
+    fallbackSrc: `${ASSET_BASE}assets/aistudio/galeria_cafeterias_e51c2fa2.jpg`,
     alt: 'Barista atendiendo pedidos en cafetería',
     positionClass: 'object-[50%_20%]',
   },
   {
     id: 'retail',
     caption: 'Retail',
-    src: `${ASSET_BASE}assets/comunidad/retail.jpg`,
-    fallbackSrc:
-      'https://images.unsplash.com/photo-1556742393-d75f468bfcb0?auto=format&fit=crop&w=640&q=80',
+    src: `${ASSET_BASE}assets/aistudio/galeria_retail_b59f05f2.jpg`,
+    fallbackSrc: `${ASSET_BASE}assets/aistudio/galeria_retail_b59f05f2.jpg`,
     alt: 'Emprendedora en punto de venta retail',
     positionClass: 'object-[50%_18%]',
   },
   {
     id: 'restaurantes',
     caption: 'Restaurantes',
-    src: `${ASSET_BASE}assets/comunidad/restaurantes.jpg`,
-    fallbackSrc:
-      'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=640&q=80',
+    src: `${ASSET_BASE}assets/aistudio/galeria_restaurantes_c60d089b.jpg`,
+    fallbackSrc: `${ASSET_BASE}assets/aistudio/galeria_restaurantes_c60d089b.jpg`,
     alt: 'Equipo de cocina y salón en restaurante',
     positionClass: 'object-[50%_22%]',
   },
   {
-    id: 'distribuidoras',
-    caption: 'Distribuidoras',
-    src: `${ASSET_BASE}assets/comunidad/distribuidoras.jpg`,
-    fallbackSrc:
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=640&q=80',
-    alt: 'Operación logística en bodega distribuidora',
-    positionClass: 'object-center',
+    id: 'minimarkets',
+    caption: 'Minimarkets',
+    src: `${ASSET_BASE}assets/aistudio/galeria_minimarkets_33689bc1.jpg`,
+    fallbackSrc: `${ASSET_BASE}assets/aistudio/galeria_minimarkets_33689bc1.jpg`,
+    alt: 'Atención y cobro rápido en minimarket con Maki Pos',
+    positionClass: 'object-[50%_20%]',
   },
   {
     id: 'panaderias',
     caption: 'Panaderías',
-    src: `${ASSET_BASE}assets/comunidad/panaderias.jpg`,
-    fallbackSrc:
-      'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=640&q=80',
+    src: `${ASSET_BASE}assets/aistudio/galeria_panaderias_10412f73.jpg`,
+    fallbackSrc: `${ASSET_BASE}assets/aistudio/galeria_panaderias_10412f73.jpg`,
     alt: 'Mostrador artesanal de panadería',
-    positionClass: 'object-center',
+    positionClass: 'object-[50%_20%]',
   },
   {
     id: 'comercio-local',
     caption: 'Comercio local',
-    src: `${ASSET_BASE}assets/comunidad/comercio-local.jpg`,
-    fallbackSrc:
-      'https://images.unsplash.com/photo-1556741533-411cf82e4e2d?auto=format&fit=crop&w=640&q=80',
+    src: `${ASSET_BASE}assets/aistudio/galeria_comercio_local_56b98bad.jpg`,
+    fallbackSrc: `${ASSET_BASE}assets/aistudio/galeria_comercio_local_56b98bad.jpg`,
     alt: 'Comerciante sonriendo al atender a sus clientes',
     positionClass: 'object-[50%_20%]',
   },
   {
     id: 'equipos',
     caption: 'Equipos en crecimiento',
-    src: `${ASSET_BASE}assets/comunidad/equipos.jpg`,
-    fallbackSrc:
-      'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=640&q=80',
+    src: `${ASSET_BASE}assets/aistudio/galeria_equipos_crecimiento_1134ef25.jpg`,
+    fallbackSrc: `${ASSET_BASE}assets/aistudio/galeria_equipos_crecimiento_1134ef25.jpg`,
     alt: 'Equipo empresarial colaborando con herramientas digitales',
-    positionClass: 'object-[50%_25%]',
+    positionClass: 'object-[50%_20%]',
   },
 ];
 

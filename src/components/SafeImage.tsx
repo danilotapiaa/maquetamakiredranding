@@ -102,6 +102,8 @@ export function SafeImage({
     );
   }
 
+  const hasObjectFit = /\bobject-(contain|cover|fill|none|scale-down)\b/.test(className);
+
   return (
     <img
       src={activeImgSrc}
@@ -114,7 +116,11 @@ export function SafeImage({
           setFallbackFailed(true);
         }
       }}
-      className={bare ? className.trim() : `object-cover w-full h-full ${className}`.trim()}
+      className={
+        bare
+          ? className.trim()
+          : `${hasObjectFit ? '' : 'object-cover '}w-full h-full ${className}`.trim()
+      }
     />
   );
 }
